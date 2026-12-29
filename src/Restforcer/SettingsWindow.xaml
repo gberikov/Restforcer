@@ -3,11 +3,11 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:Restforcer"
         Title="{x:Static local:Strings.SettingsTitle}" Icon="app.ico"
-        FontFamily="Bahnschrift" FontSize="15"
+        FontFamily="Segoe UI" FontSize="14"
         Width="700" Height="470" ResizeMode="NoResize" WindowStartupLocation="CenterScreen">
     <Window.Resources>
         <Style x:Key="Hint" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontSize" Value="12" />
             <Setter Property="Opacity" Value="0.7" />
             <Setter Property="TextWrapping" Value="Wrap" />
         </Style>

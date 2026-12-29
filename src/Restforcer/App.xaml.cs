@@ -142,7 +142,7 @@ public partial class App : Application
         _settingsItem.Click += (_, _) => OpenSettings();
         var menu = new ContextMenu
         {
-            FontFamily = new FontFamily("Bahnschrift"),
+            FontFamily = new FontFamily("Segoe UI"),
             Items = { _statusItem, new Separator(), _settingsItem, _quitItem },
         };
 
