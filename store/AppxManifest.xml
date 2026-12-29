@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- pack.ps1 fills in the {...} -->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:uap17="http://schemas.microsoft.com/appx/manifest/uap/windows10/17"
+  xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap uap17 desktop rescap">
+
+  <Identity Name="{Name}" Publisher="{Publisher}" Version="{Version}" ProcessorArchitecture="{Architecture}" />
+
+  <Properties>
+    <DisplayName>Restforcer</DisplayName>
+    <PublisherDisplayName>{PublisherDisplayName}</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+    <!-- Updates wait for a restart and don't interrupt work or a break. Windows 11 24H2 and later -->
+    <uap17:UpdateWhileInUse>defer</uap17:UpdateWhileInUse>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <Resources>
+    {Languages}
+  </Resources>
+
+  <Applications>
+    <Application Id="App" Executable="Restforcer.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="Restforcer" Description="Makes you take breaks: locks the screen, keyboard and mouse on a schedule"
+        BackgroundColor="transparent" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" />
+      <Extensions>
+        <!-- What the Run key in the registry does for the ordinary setup -->
+        <desktop:Extension Category="windows.startupTask" Executable="Restforcer.exe" EntryPoint="Windows.FullTrustApplication">
+          <desktop:StartupTask TaskId="Restforcer" Enabled="true" DisplayName="Restforcer" />
+        </desktop:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>

@@ -1,0 +1,148 @@
+# Makes the package to upload to the Microsoft Store and tries it out. Take it from the results of the run: "store".
+name: Store
+on:
+  push:
+    tags: ['[0-9]*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pack:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v7
+
+      # STORE_... are repository variables with the values from Partner Center, under Product identity
+      - name: Pack
+        env:
+          STORE_NAME: ${{ vars.STORE_NAME }}
+          STORE_PUBLISHER: ${{ vars.STORE_PUBLISHER }}
+          STORE_PUBLISHER_NAME: ${{ vars.STORE_PUBLISHER_NAME }}
+        run: |
+          $identity = @{}
+          if ($env:STORE_NAME) {
+            $identity = @{ Name = $env:STORE_NAME; Publisher = $env:STORE_PUBLISHER; PublisherDisplayName = $env:STORE_PUBLISHER_NAME }
+          } else { '::warning::The STORE_ variables are not set, so this package is only good for testing' }
+          ./store/pack.ps1 @identity -Output artifacts/store
+          ./store/pack.ps1 @identity -Output artifacts/next -Version 9.0.0.0 # To test updating
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: store
+          path: artifacts/store
+      - uses: actions/upload-artifact@v7
+        with:
+          name: next
+          path: artifacts/next
+
+  try:
+    needs: pack
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025, windows-11-arm]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/download-artifact@v8
+
+      - name: Install, update and remove it
+        run: |
+          $ErrorActionPreference = 'Stop'
+          function Assert($what, $ok) { if ($ok) { "ok: $what" } else { throw "FAILED: $what" } }
+          function Wait-For($what, $condition) {
+            foreach ($i in 1..60) { if (& $condition) { return "ok: $what" }; Start-Sleep 1 }
+            throw "FAILED: $what"
+          }
+          function Get-Paths { @(Get-Process Restforcer -ErrorAction Ignore).Path }
+
+          # Only this machine trusts the signature; the Store puts its own
+          $old, $new = (Get-Item store/*.msixbundle), (Get-Item next/*.msixbundle)
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $zip = [IO.Compression.ZipFile]::OpenRead($old)
+          $reader = [IO.StreamReader]::new($zip.GetEntry('AppxMetadata/AppxBundleManifest.xml').Open())
+          $identity = ([xml]$reader.ReadToEnd()).Bundle.Identity
+          $reader.Dispose(); $zip.Dispose()
+          $cert = New-SelfSignedCertificate -Type Custom -Subject $identity.Publisher -KeyUsage DigitalSignature `
+            -CertStoreLocation Cert:\CurrentUser\My -TextExtension '2.5.29.37={text}1.3.6.1.5.5.7.3.3', '2.5.29.19={text}'
+          $null = Export-Certificate -Cert $cert -FilePath test.cer
+          $null = Import-Certificate test.cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople
+          $signtool = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\10.*\x64\signtool.exe" | Select-Object -Last 1
+          & $signtool sign /fd SHA256 /sha1 $cert.Thumbprint $old $new
+          Assert 'signed for the test' ($LASTEXITCODE -eq 0)
+
+          Add-AppxPackage $old
+          $package = Get-AppxPackage $identity.Name
+          Assert 'installed' ($package.Version -eq $identity.Version)
+          $data = "$env:LOCALAPPDATA\Packages\$($package.PackageFamilyName)"
+          $task = "HKCU:\Software\Classes\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppModel\SystemAppData\$($package.PackageFamilyName)\Restforcer"
+          $open = { explorer.exe "shell:AppsFolder\$($package.PackageFamilyName)!App" }
+
+          & $open
+          Wait-For 'runs with its guard' { (Get-Paths).Count -eq 2 }
+          Assert 'from the package' (-not (Get-Paths | Where-Object { -not $_.StartsWith($package.InstallLocation) }))
+          Wait-For 'keeps its state inside the package' { Test-Path "$data\LocalCache\Roaming\Restforcer\state.json" }
+          Assert 'and not outside' (-not (Test-Path "$env:APPDATA\Restforcer"))
+          Assert 'no Run key outside' (-not (Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Run -ErrorAction Ignore).Restforcer)
+          Wait-For 'starts with Windows' { (Get-ItemProperty $task -ErrorAction Ignore).State -eq 2 }
+
+          $first = @(Get-Process Restforcer | Sort-Object StartTime)[0].Id
+          Stop-Process -Id $first -Force
+          Wait-For 'comes back when killed' { (Get-Paths).Count -eq 2 -and -not (Get-Process -Id $first -ErrorAction Ignore) }
+
+          Start-Sleep 5 # The one that came back starts a new guard
+          $before = @(Get-Process Restforcer).Id
+          Add-AppxPackage $new -DeferRegistrationWhenPackagesAreInUse
+          Start-Sleep 10
+          Assert 'an update does not stop it' (-not (Compare-Object $before @(Get-Process Restforcer).Id))
+          Assert 'and waits' ((Get-AppxPackage $identity.Name).Version -eq $identity.Version)
+          Get-Process Restforcer | Stop-Process -Force
+          Start-Sleep 3
+          & $open
+          Wait-For 'updated at the next start' { (Get-AppxPackage $identity.Name).Version -eq '9.0.0.0' }
+          Wait-For 'runs again with its guard' { (Get-Paths).Count -eq 2 -and -not (Get-Paths | Where-Object { $_ -notmatch '_9\.0\.0\.0_' }) }
+
+          Get-AppxPackage $identity.Name | Remove-AppxPackage
+          Start-Sleep 5
+          Assert 'removed' (-not (Get-AppxPackage $identity.Name))
+          Assert 'does not come back' (-not (Get-Paths))
+          Assert 'nothing left' (-not (Test-Path $data))
+
+      - name: Why it failed
+        if: failure()
+        run: |
+          Get-AppxPackage *Restforcer* | Format-List Name, Version, Status, InstallLocation
+          Get-Process Restforcer -ErrorAction Ignore | Format-List Id, Path, StartTime
+          Get-WinEvent -LogName Microsoft-Windows-AppXDeploymentServer/Operational -MaxEvents 25 -ErrorAction Ignore | Format-List TimeCreated, Message
+          Get-WinEvent -FilterHashtable @{ LogName = 'Application'; ProviderName = '.NET Runtime', 'Application Error' } -MaxEvents 5 -ErrorAction Ignore |
+            Format-List TimeCreated, Message
+          exit 0
+
+  # The checks that the Store runs first
+  certify:
+    needs: pack
+    runs-on: windows-2025
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: store
+          path: store
+      - name: Windows App Certification Kit
+        run: |
+          $kit = "${env:ProgramFiles(x86)}\Windows Kits\10\App Certification Kit\appcert.exe"
+          & $kit reset
+          & $kit test -appxpackagepath (Get-Item store/*.msixbundle).FullName -reportoutputpath "$pwd\report.xml"
+          $report = [xml](Get-Content report.xml)
+          "Overall: $($report.REPORT.OVERALL_RESULT)"
+          foreach ($test in $report.SelectNodes('//TEST')) {
+            $result = $test.RESULT.InnerText.Trim()
+            "${result}: $($test.NAME)$(if ($test.OPTIONAL -eq 'TRUE') { ' (optional)' })"
+            if ($result -ne 'PASS') { $test.MESSAGES.MESSAGE | ForEach-Object { "    $($_.TEXT)" } }
+          }
+          if ($report.REPORT.OVERALL_RESULT -eq 'FAIL') { exit 1 }
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: certification
+          path: report.xml

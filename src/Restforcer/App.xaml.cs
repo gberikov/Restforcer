@@ -56,6 +56,7 @@ public partial class App : Application
         base.OnStartup(e);
         _guard = Program.StartGuard();
 #if !DEBUG
+        // From the Store this lands in a private copy of the registry and does nothing: store/AppxManifest.xml starts the app
         using (var run = Registry.CurrentUser.CreateSubKey(Program.AutostartKey))
             run.SetValue("Restforcer", $"\"{Environment.ProcessPath}\"");
 #endif

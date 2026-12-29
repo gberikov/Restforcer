@@ -54,6 +54,7 @@ To try it safely, `dotnet run --project src/Restforcer -- --demo` works for 20 s
 
 To release a version, set it in `src/Restforcer/Restforcer.csproj` and push a tag with the same number. GitHub Actions
 builds the setups, tries installing and updating, and drafts the release. Installed copies get it once you publish it.
+The package for the Microsoft Store is made at the same time; see [store](store/README.md).
 
 ## Suggest an idea
 
@@ -62,7 +63,7 @@ characters, something to do away from the screen. Installed copies pick up the c
 
 The app goes online for two things only, both on GitHub: this list, once a day, and a new version, a few times a day. It sends
 nothing about you, though GitHub sees your IP address, as with any download. Offline, the app uses the last list it got or the
-built-in one.
+built-in one. See the [privacy policy](PRIVACY.md).
 
 ## Translate
 
