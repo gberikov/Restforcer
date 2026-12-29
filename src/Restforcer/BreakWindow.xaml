@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:Restforcer"
         Title="{x:Static local:Strings.BreakWindowTitle}"
-        FontFamily="Segoe UI"
+        FontFamily="/Restforcer;component/Fonts/#Roboto"
         WindowStyle="None" ResizeMode="NoResize" ShowInTaskbar="False" Topmost="True"
         WindowStartupLocation="Manual" Background="#151210" Cursor="None">
     <Window.Resources>
@@ -30,7 +30,7 @@
                 </Ellipse>
                 <StackPanel VerticalAlignment="Center">
                     <Image Source="{StaticResource Cup}" Width="120" Margin="22,0,0,0" />
-                    <TextBlock x:Name="Countdown" FontFamily="/Restforcer;component/Fonts/#Roboto" FontSize="150"
+                    <TextBlock x:Name="Countdown" FontSize="150"
                                Foreground="#F7EFE8" HorizontalAlignment="Center" />
                     <TextBlock x:Name="EndTime" FontSize="30" Foreground="#B3A69B" HorizontalAlignment="Center" Margin="0,0,0,28" />
                 </StackPanel>
