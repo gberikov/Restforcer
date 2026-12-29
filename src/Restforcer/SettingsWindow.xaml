@@ -28,7 +28,7 @@
                         <Grid>
                             <Border x:Name="Card" CornerRadius="8" BorderThickness="2" BorderBrush="Transparent"
                                     Background="{DynamicResource ControlFillColorDefaultBrush}" />
-                            <ContentPresenter x:Name="Content" Opacity="0.55" />
+                            <ContentPresenter x:Name="Content" Opacity="0.75" />
                             <Border x:Name="Check" Width="18" Height="18" CornerRadius="9" Margin="6" Background="#C2410C"
                                     HorizontalAlignment="Left" VerticalAlignment="Top" Visibility="Collapsed">
                                 <TextBlock Text="&#xE73E;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="11" Foreground="White"
@@ -103,8 +103,38 @@
         <!-- One page per item of Sections, in the same order -->
         <Grid x:Name="Pages" Margin="24,20,24,0">
             <DockPanel LastChildFill="False">
-                <Label DockPanel.Dock="Top" Target="{Binding ElementName=Schedule}" Content="{x:Static local:Strings.Schedule}" Padding="0,0,0,6" />
-                <ComboBox x:Name="Schedule" DockPanel.Dock="Top" HorizontalAlignment="Stretch" />
+                <TextBlock DockPanel.Dock="Top" Text="{x:Static local:Strings.Schedule}" Margin="0,0,0,8" />
+                <ItemsControl x:Name="ScheduleCards" DockPanel.Dock="Top" Focusable="False" Margin="0,0,-8,0">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Rows="1" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <RadioButton GroupName="Schedule" Style="{StaticResource Tile}" IsChecked="{Binding Selected}" Checked="ScheduleChosen"
+                                         AutomationProperties.Name="{Binding Description}" Height="184" Margin="0,0,8,0">
+                                <StackPanel VerticalAlignment="Center">
+                                    <Grid Width="84" Height="84">
+                                        <Ellipse Stroke="{DynamicResource TextFillColorDisabledBrush}" StrokeThickness="9" />
+                                        <!-- Starts at the top with work, like a clock hand -->
+                                        <Ellipse Stroke="#F0702A" StrokeThickness="9" StrokeDashArray="{Binding Dashes}" StrokeDashOffset="{Binding DashOffset}"
+                                                 RenderTransformOrigin="0.5,0.5">
+                                            <Ellipse.RenderTransform>
+                                                <RotateTransform Angle="-90" />
+                                            </Ellipse.RenderTransform>
+                                        </Ellipse>
+                                        <TextBlock Text="{Binding Numbers}" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Grid>
+                                    <TextBlock Text="{Binding Name}" HorizontalAlignment="Center" Margin="0,10,0,2" />
+                                    <TextBlock Style="{StaticResource Hint}" Text="{Binding WorkText}" HorizontalAlignment="Center" />
+                                    <TextBlock Style="{StaticResource Hint}" Text="{Binding BreakText}" HorizontalAlignment="Center" />
+                                </StackPanel>
+                            </RadioButton>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <TextBlock DockPanel.Dock="Top" Style="{StaticResource Hint}" Text="{x:Static local:Strings.ScheduleLegend}" Margin="0,8,0,0" />
                 <TextBlock DockPanel.Dock="Top" Text="{x:Static local:Strings.WhenToBreak}" Margin="0,24,0,2" />
                 <RadioButton x:Name="IdleCounting" DockPanel.Dock="Top" Content="{x:Static local:Strings.IdleCounting}" />
                 <TextBlock DockPanel.Dock="Top" Style="{StaticResource Hint}" Text="{x:Static local:Strings.IdleHint}" Margin="28,0,0,6" />

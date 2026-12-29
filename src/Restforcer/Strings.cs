@@ -45,6 +45,12 @@ public static class Strings
     public static string SectionAppearance => Get();
     public static string Schedule => Get();
     public static string ScheduleItem => Get();
+    public static string ScheduleShort => Get();
+    public static string ScheduleHourly => Get();
+    public static string ScheduleLong => Get();
+    public static string WorkMinutes => Get();
+    public static string BreakMinutes => Get();
+    public static string ScheduleLegend => Get();
     public static string WhenToBreak => Get();
     public static string IdleCounting => Get();
     public static string IdleHint => Get();

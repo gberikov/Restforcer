@@ -5,17 +5,33 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
+using System.Windows.Media;
 using Microsoft.Win32;
 
 namespace Restforcer;
 
+/// <summary>A schedule in the settings window, drawn as a ring of two hours, because all of them have the same share of rest.</summary>
+public sealed record ScheduleCard(int Work, int Break, string Name, string Clock)
+{
+    // Ring length in stroke widths, the unit of dashes, for the 84 px ring with a 9 px stroke
+    private const double Minute = Math.PI * (84 - 9) / 9 / 120;
+
+    public bool Selected { get; set; }
+    public DoubleCollection Dashes => [Break * Minute, Work * Minute];
+    public double DashOffset => Break * Minute;
+    public string Numbers => $"{Work}/{Break}";
+    public string WorkText => string.Format(Strings.WorkMinutes, Work);
+    public string BreakText => string.Format(Strings.BreakMinutes, Break);
+    public string Description => string.Format(Strings.ScheduleItem, Work, Break);
+}
+
 public partial class SettingsWindow : Window
 {
-    private readonly (int Work, int Break, string Clock)[] Schedules =
+    private readonly ScheduleCard[] _schedules =
     [
-        (25, 5, Strings.ClockHint25),
-        (50, 10, Strings.ClockHint50),
-        (100, 20, Strings.ClockHint100),
+        new(25, 5, Strings.ScheduleShort, Strings.ClockHint25),
+        new(50, 10, Strings.ScheduleHourly, Strings.ClockHint50),
+        new(100, 20, Strings.ScheduleLong, Strings.ClockHint100),
     ];
 
     private const int IconSize = 72; // Twice the size on the screen, for scaled displays
@@ -40,9 +56,10 @@ public partial class SettingsWindow : Window
         Sections.SelectedIndex = 0;
 
         var settings = _settings = state.Pending ?? state.Active;
-        Schedule.SelectionChanged += (_, _) => ClockHint.Text = Schedules[Schedule.SelectedIndex].Clock;
-        Schedule.ItemsSource = Schedules.Select(s => string.Format(Strings.ScheduleItem, s.Work, s.Break)).ToArray();
-        Schedule.SelectedIndex = Math.Max(0, Array.FindIndex(Schedules, s => s.Work == settings.Work.TotalMinutes));
+        var schedule = _schedules.FirstOrDefault(s => s.Work == settings.Work.TotalMinutes) ?? _schedules[0];
+        schedule.Selected = true;
+        ClockHint.Text = schedule.Clock;
+        ScheduleCards.ItemsSource = _schedules;
         IdleCounting.IsChecked = settings.Counting == Counting.Idle;
         ClockCounting.IsChecked = settings.Counting == Counting.Clock;
 
@@ -62,7 +79,7 @@ public partial class SettingsWindow : Window
 
     private void Save(object sender, RoutedEventArgs e)
     {
-        var schedule = Schedules[Schedule.SelectedIndex];
+        var schedule = _schedules.Single(s => s.Selected);
         var settings = CallApps.Apply(_settings, _tiles) with
         {
             Work = TimeSpan.FromMinutes(schedule.Work),
@@ -79,6 +96,9 @@ public partial class SettingsWindow : Window
         _save();
         Close();
     }
+
+    private void ScheduleChosen(object sender, RoutedEventArgs e) =>
+        ClockHint.Text = ((ScheduleCard)((RadioButton)sender).DataContext).Clock;
 
     private void OpenAddMenu(object sender, RoutedEventArgs e)
     {

@@ -19,8 +19,14 @@
   <data name="SectionBreaks" xml:space="preserve"><value>Breaks</value></data>
   <data name="SectionCalls" xml:space="preserve"><value>Calls</value></data>
   <data name="SectionAppearance" xml:space="preserve"><value>Appearance</value></data>
-  <data name="Schedule" xml:space="preserve"><value>_Work and break</value></data>
+  <data name="Schedule" xml:space="preserve"><value>Work and break</value></data>
   <data name="ScheduleItem" xml:space="preserve"><value>{0} minutes of work, {1} minutes of rest</value></data>
+  <data name="ScheduleShort" xml:space="preserve"><value>Short and often</value></data>
+  <data name="ScheduleHourly" xml:space="preserve"><value>Once an hour</value></data>
+  <data name="ScheduleLong" xml:space="preserve"><value>Long and rare</value></data>
+  <data name="WorkMinutes" xml:space="preserve"><value>{0} min of work</value></data>
+  <data name="BreakMinutes" xml:space="preserve"><value>{0} min of rest</value></data>
+  <data name="ScheduleLegend" xml:space="preserve"><value>Each circle is two hours. Orange is rest.</value></data>
   <data name="WhenToBreak" xml:space="preserve"><value>When to start a break</value></data>
   <data name="IdleCounting" xml:space="preserve"><value>After continuous work</value></data>
   <data name="IdleHint" xml:space="preserve"><value>Time away from the computer counts as rest</value></data>

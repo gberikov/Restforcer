@@ -19,8 +19,14 @@
   <data name="SectionBreaks" xml:space="preserve"><value>Перерывы</value></data>
   <data name="SectionCalls" xml:space="preserve"><value>Звонки</value></data>
   <data name="SectionAppearance" xml:space="preserve"><value>Внешний вид</value></data>
-  <data name="Schedule" xml:space="preserve"><value>_Работа и перерыв</value></data>
+  <data name="Schedule" xml:space="preserve"><value>Работа и перерыв</value></data>
   <data name="ScheduleItem" xml:space="preserve"><value>{0} минут работы, {1} минут отдыха</value></data>
+  <data name="ScheduleShort" xml:space="preserve"><value>Коротко и часто</value></data>
+  <data name="ScheduleHourly" xml:space="preserve"><value>Раз в час</value></data>
+  <data name="ScheduleLong" xml:space="preserve"><value>Долго и редко</value></data>
+  <data name="WorkMinutes" xml:space="preserve"><value>{0} мин работы</value></data>
+  <data name="BreakMinutes" xml:space="preserve"><value>{0} мин отдыха</value></data>
+  <data name="ScheduleLegend" xml:space="preserve"><value>Каждый круг показывает два часа. Оранжевым отмечен отдых.</value></data>
   <data name="WhenToBreak" xml:space="preserve"><value>Когда начинать перерыв</value></data>
   <data name="IdleCounting" xml:space="preserve"><value>После непрерывной работы</value></data>
   <data name="IdleHint" xml:space="preserve"><value>Время вдали от компьютера считается отдыхом</value></data>
