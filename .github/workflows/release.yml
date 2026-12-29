@@ -65,6 +65,15 @@ jobs:
           Assert 'no autostart left' (-not (Get-ItemProperty $run).Restforcer)
           Assert 'no settings left' (-not (Test-Path "$env:APPDATA\Restforcer"))
 
+      - name: Why it failed
+        if: failure()
+        run: |
+          Get-Process Restforcer -ErrorAction Ignore | Format-List Id, StartTime, MainWindowTitle, Responding
+          Get-ChildItem "$env:APPDATA\Restforcer" -ErrorAction Ignore
+          Get-WinEvent -FilterHashtable @{ LogName = 'Application'; ProviderName = '.NET Runtime', 'Application Error' } -MaxEvents 5 -ErrorAction Ignore |
+            Format-List TimeCreated, Message
+          exit 0
+
       - uses: actions/upload-artifact@v7
         with:
           name: installer-${{ matrix.arch }}
