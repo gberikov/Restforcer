@@ -14,7 +14,7 @@ keyboard and mouse until the break is over. The interface is in English or Russi
 - **Calls are not interrupted.** While an app from your list is using the microphone, the break waits. The list has
   Zoom, Teams, browsers, Telegram, WhatsApp, Discord and Slack, and you can edit it.
 - **Ideas for the break.** Below the countdown there is a new suggestion every minute: water the plants, stretch, call
-  a friend.
+  a friend. The lists are in [ideas](ideas); see [Suggest an idea](#suggest-an-idea).
 - **OLED-friendly mode.** The break screen is black, and its dim text moves once a minute. Moving the mouse makes the
   text brighter for a few seconds.
 - **Changes wait.** New settings and "quit" take effect after the next break. Only the first setup, the
@@ -36,10 +36,19 @@ Put `artifacts\Restforcer.exe` where it will stay, because Windows will start it
 
 To try it safely, `dotnet run --project src/Restforcer -- --demo` works for 20 seconds, blocks for 6 and quits.
 
+## Suggest an idea
+
+Edit [ideas/en.txt](ideas/en.txt) or [ideas/ru.txt](ideas/ru.txt) and open a pull request: one idea per line, up to 45
+characters, something to do away from the screen. Installed copies pick up the change within a day or so, without an update.
+
+This download is the only thing the app does online. It requests one text file from GitHub once a day and sends nothing
+about you, though GitHub sees your IP address, as with any download. Offline, the app uses the last list it got or the
+built-in one.
+
 ## Translate
 
 Copy `src/Restforcer/Strings.resx` to `Strings.<language code>.resx`, for example `Strings.de.resx`, and translate the
-values. Then add the code to `Languages` in `src/Restforcer/Strings.cs`. `dotnet test` checks that nothing is missing.
+values. Do the same with `ideas/en.txt`. Then add the code to `Languages` in `src/Restforcer/Strings.cs`. `dotnet test` checks that nothing is missing.
 
 ## Remove
 

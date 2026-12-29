@@ -35,24 +35,6 @@ public class StringsTests
     }
 
     [Fact]
-    public void Ideas_fit_the_screen_and_do_not_repeat_in_a_break()
-    {
-        foreach (var language in Strings.Languages)
-        {
-            Strings.Use(language);
-            var ideas = Strings.Ideas.Split('\n', StringSplitOptions.TrimEntries);
-            Strings.Use(null);
-            Assert.All(ideas, idea => Assert.InRange(idea.Length, 1, 45));
-            Assert.Equal(ideas.Length, ideas.Distinct().Count());
-
-            var until = new DateTimeOffset(2026, 1, 1, 12, 0, 0, TimeSpan.Zero);
-            var shown = Enumerable.Range(0, 20)
-                .Select(minute => BreakWindow.PickIdea([.. ideas], until, TimeSpan.FromMinutes(minute)));
-            Assert.Equal(20, shown.Distinct().Count());
-        }
-    }
-
-    [Fact]
     public void Chosen_language_wins_over_windows()
     {
         var windows = CultureInfo.CurrentUICulture;

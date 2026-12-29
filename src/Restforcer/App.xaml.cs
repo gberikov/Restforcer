@@ -14,10 +14,10 @@ namespace Restforcer;
 public partial class App : Application
 {
     private static readonly TimeSpan[] Warnings = [TimeSpan.FromMinutes(2), TimeSpan.FromSeconds(10)];
-    private static readonly TimeSpan SaveEvery = TimeSpan.FromSeconds(30);
+    private static readonly TimeSpan SaveEvery = TimeSpan.FromSeconds(30), RefreshIdeasEvery = TimeSpan.FromHours(1);
 
     private readonly EventWaitHandle _quit;
-    private readonly string _path;
+    private readonly string _path, _folder;
     private readonly State _state;
     private readonly Scheduler _scheduler;
     private readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromSeconds(1) };
@@ -28,7 +28,7 @@ public partial class App : Application
     private MenuItem _statusItem = null!, _settingsItem = null!, _quitItem = null!;
     private SettingsWindow? _settingsWindow;
     private Process _guard = null!;
-    private DateTimeOffset _savedAt;
+    private DateTimeOffset _savedAt, _ideasRefreshedAt;
     private TimeSpan _left = TimeSpan.MaxValue;
     private bool _blocking;
 
@@ -38,6 +38,7 @@ public partial class App : Application
         _path = Program.Demo
             ? Path.Combine(Path.GetTempPath(), "Restforcer.Demo", "state.json")
             : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Restforcer", "state.json");
+        _folder = Path.GetDirectoryName(_path)!;
         _state = State.Load(_path);
         Strings.Use(_state.Language);
         if (Program.Demo)
@@ -90,6 +91,14 @@ public partial class App : Application
             _savedAt = now;
         }
         _blocking = status.Blocking;
+
+        if (now - _ideasRefreshedAt >= RefreshIdeasEvery)
+        {
+            _ideasRefreshedAt = now;
+            var language = Strings.CurrentCode();
+            // Off this thread: it serves the input hooks, and the first request can stall on finding a proxy
+            Task.Run(() => Ideas.RefreshAsync(_folder, language));
+        }
         if (status.Quit) Quit();
     }
 
@@ -102,7 +111,8 @@ public partial class App : Application
             _breakWindows[^1].CloseForReal();
             _breakWindows.RemoveAt(_breakWindows.Count - 1);
         }
-        while (_breakWindows.Count < screens.Count) _breakWindows.Add(new BreakWindow(_state.Active.Break, _state.OledFriendly));
+        while (_breakWindows.Count < screens.Count)
+            _breakWindows.Add(new BreakWindow(_state.Active.Break, _state.OledFriendly, Ideas.Load(_folder, Strings.CurrentCode())));
 
         for (var i = 0; i < screens.Count; i++) _breakWindows[i].Cover(screens[i], until, now);
         // Low-level hooks get nothing while a window with admin rights has the focus, so take it

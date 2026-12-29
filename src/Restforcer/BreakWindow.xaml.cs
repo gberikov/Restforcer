@@ -19,12 +19,14 @@ public partial class BreakWindow : Window
     private DateTimeOffset _dimAt, _moveAt;
 
     private readonly TimeSpan _length;
+    private readonly string[] _ideas;
 
     /// <param name="length">A whole break, which is a full ring; after a call only a part of it may be left.</param>
-    public BreakWindow(TimeSpan length, bool oledFriendly)
+    public BreakWindow(TimeSpan length, bool oledFriendly, string[] ideas)
     {
         InitializeComponent();
         _length = length;
+        _ideas = ideas;
         _oledFriendly = oledFriendly;
         if (!oledFriendly) return;
         Background = Brushes.Black;
@@ -61,7 +63,7 @@ public partial class BreakWindow : Window
         Ring.StrokeDashArray = [share * around, around];
         EndTime.Text = string.Format(Strings.Until, until.LocalDateTime);
 
-        Idea.Text = PickIdea(Strings.Ideas.Split('\n', StringSplitOptions.TrimEntries), until, left);
+        Idea.Text = PickIdea(_ideas, until, left);
 
         if (_oledFriendly) ProtectPixels(now);
 
@@ -78,8 +80,9 @@ public partial class BreakWindow : Window
     /// <summary>A new idea every minute, without repeats in a break. Seeded, so all monitors show the same one.</summary>
     public static string PickIdea(string[] ideas, DateTimeOffset until, TimeSpan left)
     {
-        new Random(until.GetHashCode()).Shuffle(ideas);
-        return ideas[(int)left.TotalMinutes % ideas.Length];
+        string[] shuffled = [.. ideas];
+        new Random(until.GetHashCode()).Shuffle(shuffled);
+        return shuffled[(int)left.TotalMinutes % shuffled.Length];
     }
 
     private void ProtectPixels(DateTimeOffset now)

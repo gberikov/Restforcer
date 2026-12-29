@@ -22,6 +22,7 @@
     <PackageReference Include="H.NotifyIcon.Wpf" Version="2.4.1" />
     <Resource Include="app.ico" />
     <Resource Include="Fonts\*.ttf" />
+    <EmbeddedResource Include="..\..\ideas\*.txt" LogicalName="ideas.%(Filename).txt" />
   </ItemGroup>
 
 </Project>

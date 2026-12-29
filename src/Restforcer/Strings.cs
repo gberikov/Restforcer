@@ -6,7 +6,7 @@ namespace Restforcer;
 
 /// <summary>
 /// Interface texts. English is in Strings.resx and is the fallback; to add a language, translate a copy named
-/// Strings.&lt;code&gt;.resx and add the code to <see cref="Languages"/>.
+/// Strings.&lt;code&gt;.resx, add ideas/&lt;code&gt;.txt and add the code to <see cref="Languages"/>.
 /// </summary>
 public static class Strings
 {
@@ -21,6 +21,13 @@ public static class Strings
     public static void Use(string? language) =>
         _culture = Languages.Contains(language) ? new CultureInfo(language!) : null;
 
+    /// <summary>The language of the texts, one of <see cref="Languages"/>.</summary>
+    public static string CurrentCode()
+    {
+        var code = (_culture ?? CultureInfo.CurrentUICulture).TwoLetterISOLanguageName;
+        return Languages.Contains(code) ? code : "en";
+    }
+
     public static string BreakSoonTitle => Get();
     public static string BreakSoonText => Get();
     public static string QuitAfterBreak => Get();
@@ -32,8 +39,6 @@ public static class Strings
     public static string Seconds => Get();
     public static string BreakWindowTitle => Get();
     public static string Until => Get();
-    /// <summary>What to do during a break, one idea per line.</summary>
-    public static string Ideas => Get();
     public static string SettingsTitle => Get();
     public static string SectionBreaks => Get();
     public static string SectionCalls => Get();
