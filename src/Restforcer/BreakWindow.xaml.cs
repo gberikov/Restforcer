@@ -25,6 +25,9 @@ public partial class BreakWindow : Window
     public BreakWindow(TimeSpan length, bool oledFriendly, string[] ideas)
     {
         InitializeComponent();
+        // Not the whole window: the ring must not be mirrored
+        Strings.ApplyTo(EndTime);
+        Strings.ApplyTo(Idea);
         _length = length;
         _ideas = ideas;
         _oledFriendly = oledFriendly;

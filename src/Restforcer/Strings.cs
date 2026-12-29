@@ -1,6 +1,8 @@
 using System.Globalization;
 using System.Resources;
 using System.Runtime.CompilerServices;
+using System.Windows;
+using System.Windows.Markup;
 
 namespace Restforcer;
 
@@ -12,7 +14,12 @@ public static class Strings
 {
     public static readonly ResourceManager Resources = new("Restforcer.Strings", typeof(Strings).Assembly);
 
-    public static readonly string[] Languages = ["en", "ru"];
+    // In the order of the list in the settings: by the language's own name, scripts one after another
+    public static readonly string[] Languages =
+    [
+        "de", "en", "es", "fr", "id", "it", "nl", "pl", "pt", "vi", "tr",
+        "ru", "uk", "kk", "ar", "hi", "ja", "ko", "zh-Hans", "zh-Hant",
+    ];
 
     // Not CurrentUICulture: WPF restores that after each event handler
     private static CultureInfo? _culture;
@@ -24,8 +31,18 @@ public static class Strings
     /// <summary>The language of the texts, one of <see cref="Languages"/>.</summary>
     public static string CurrentCode()
     {
-        var code = (_culture ?? CultureInfo.CurrentUICulture).TwoLetterISOLanguageName;
-        return Languages.Contains(code) ? code : "en";
+        // From zh-TW to zh-Hant, from pt-BR to pt
+        for (var culture = _culture ?? CultureInfo.CurrentUICulture; culture.Name.Length > 0; culture = culture.Parent)
+            if (Languages.Contains(culture.Name)) return culture.Name;
+        return "en";
+    }
+
+    /// <summary>Sets the writing direction, and the language, which decides how Chinese characters look.</summary>
+    public static void ApplyTo(FrameworkElement element)
+    {
+        var culture = new CultureInfo(CurrentCode());
+        element.Language = XmlLanguage.GetLanguage(culture.Name);
+        element.FlowDirection = culture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
     }
 
     public static string BreakSoonTitle => Get();

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="BreakSoonTitle" xml:space="preserve"><value>Hora da pausa chegando</value></data>
+  <data name="BreakSoonText" xml:space="preserve"><value>A tela será bloqueada em {0}. Salve seu trabalho.</value></data>
+  <data name="QuitAfterBreak" xml:space="preserve"><value>_Sair após a próxima pausa</value></data>
+  <data name="OpenSettings" xml:space="preserve"><value>_Configurações…</value></data>
+  <data name="StatusOnBreak" xml:space="preserve"><value>Em pausa, faltam {0}</value></data>
+  <data name="StatusWaitingForCall" xml:space="preserve"><value>A pausa espera o fim da chamada</value></data>
+  <data name="StatusNextBreak" xml:space="preserve"><value>Próxima pausa em {0}</value></data>
+  <data name="Minutes" xml:space="preserve"><value>{0} min</value></data>
+  <data name="Seconds" xml:space="preserve"><value>{0} s</value></data>
+  <data name="BreakWindowTitle" xml:space="preserve"><value>Restforcer: pausa</value></data>
+  <data name="Until" xml:space="preserve"><value>Pausa até as {0:HH:mm}</value></data>
+  <data name="SettingsTitle" xml:space="preserve"><value>Configurações do Restforcer</value></data>
+  <data name="SectionBreaks" xml:space="preserve"><value>_Pausas</value></data>
+  <data name="SectionCalls" xml:space="preserve"><value>_Chamadas</value></data>
+  <data name="SectionAppearance" xml:space="preserve"><value>_Aparência</value></data>
+  <data name="Schedule" xml:space="preserve"><value>Trabalho e pausa</value></data>
+  <data name="ScheduleItem" xml:space="preserve"><value>{0} minutos de trabalho, {1} minutos de descanso</value></data>
+  <data name="ScheduleShort" xml:space="preserve"><value>_Muitas e curtas</value></data>
+  <data name="ScheduleHourly" xml:space="preserve"><value>A cada _hora</value></data>
+  <data name="ScheduleLong" xml:space="preserve"><value>Poucas e _longas</value></data>
+  <data name="WorkMinutes" xml:space="preserve"><value>{0} min de trabalho</value></data>
+  <data name="BreakMinutes" xml:space="preserve"><value>{0} min de pausa</value></data>
+  <data name="ScheduleLegend" xml:space="preserve"><value>Cada círculo representa duas horas. Laranja é descanso.</value></data>
+  <data name="Recommended" xml:space="preserve"><value>Recomendado</value></data>
+  <data name="WhenToBreak" xml:space="preserve"><value>Quando começar uma pausa</value></data>
+  <data name="IdleCounting" xml:space="preserve"><value>Após _trabalho contínuo</value></data>
+  <data name="IdleHint" xml:space="preserve"><value>O tempo longe do computador conta como descanso</value></data>
+  <data name="ClockCounting" xml:space="preserve"><value>Sempre em horários _fixos</value></data>
+  <data name="ClockHint25" xml:space="preserve"><value>Pausas nos minutos :25 e :55 de cada hora</value></data>
+  <data name="ClockHint50" xml:space="preserve"><value>Pausas no minuto :50 de cada hora</value></data>
+  <data name="ClockHint100" xml:space="preserve"><value>Pausas a cada duas horas: 09:40, 11:40, 13:40 e assim por diante</value></data>
+  <data name="CallsTitle" xml:space="preserve"><value>As pausas não interrompem chamadas</value></data>
+  <data name="CallsAndClock" xml:space="preserve"><value>Quando as pausas têm horários fixos, depois da chamada você só terá o que restar da pausa.</value></data>
+  <data name="CallsPrivacy" xml:space="preserve"><value>Uma chamada é quando um aplicativo selecionado abaixo está usando o microfone. O Restforcer só vê que ele está em uso: não ouve nem grava. Outros aplicativos não atrasam as pausas.</value></data>
+  <data name="CallApps" xml:space="preserve"><value>Quais aplicativos você usa para fazer chamadas?</value></data>
+  <data name="CallsHint" xml:space="preserve"><value>Se chegar a hora de descansar enquanto você conversa, a tela não será bloqueada. A pausa começa alguns segundos depois da chamada, sem outro aviso.</value></data>
+  <data name="AddApp" xml:space="preserve"><value>A_dicionar</value></data>
+  <data name="OpenApps" xml:space="preserve"><value>Abertos agora</value></data>
+  <data name="ChooseProgram" xml:space="preserve"><value>_Escolher um programa…</value></data>
+  <data name="Programs" xml:space="preserve"><value>Programas</value></data>
+  <data name="Rename" xml:space="preserve"><value>Re_nomear</value></data>
+  <data name="Remove" xml:space="preserve"><value>_Remover</value></data>
+  <data name="AppliesAfterBreak" xml:space="preserve"><value>As alterações nesta página entram em vigor após a próxima pausa.</value></data>
+  <data name="AppliesAtOnce" xml:space="preserve"><value>Nesta primeira vez, as configurações são aplicadas na hora. As próximas alterações vão esperar o fim da pausa seguinte.</value></data>
+  <data name="Language" xml:space="preserve"><value>_Idioma</value></data>
+  <data name="LanguageOfWindows" xml:space="preserve"><value>Igual ao do sistema</value></data>
+  <data name="OledFriendly" xml:space="preserve"><value>Tela de pausa ideal para _OLED</value></data>
+  <data name="OledHint" xml:space="preserve"><value>Fundo preto e texto suave que muda de lugar a cada minuto. Ao mover o mouse, ele fica mais claro por um instante.</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Ca_ncelar</value></data>
+  <data name="Save" xml:space="preserve"><value>_Salvar</value></data>
+</root>

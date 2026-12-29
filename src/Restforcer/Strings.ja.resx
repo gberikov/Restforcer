@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="BreakSoonTitle" xml:space="preserve"><value>まもなく休憩です</value></data>
+  <data name="BreakSoonText" xml:space="preserve"><value>{0}後に画面がロックされます。作業を保存してください。</value></data>
+  <data name="QuitAfterBreak" xml:space="preserve"><value>次の休憩のあとに終了(_Q)</value></data>
+  <data name="OpenSettings" xml:space="preserve"><value>設定(_S)…</value></data>
+  <data name="StatusOnBreak" xml:space="preserve"><value>休憩中、残り {0}</value></data>
+  <data name="StatusWaitingForCall" xml:space="preserve"><value>通話が終わりしだい休憩します</value></data>
+  <data name="StatusNextBreak" xml:space="preserve"><value>次の休憩まで {0}</value></data>
+  <data name="Minutes" xml:space="preserve"><value>{0} 分</value></data>
+  <data name="Seconds" xml:space="preserve"><value>{0} 秒</value></data>
+  <data name="BreakWindowTitle" xml:space="preserve"><value>Restforcer: 休憩</value></data>
+  <data name="Until" xml:space="preserve"><value>{0:HH:mm} まで休憩</value></data>
+  <data name="SettingsTitle" xml:space="preserve"><value>Restforcer の設定</value></data>
+  <data name="SectionBreaks" xml:space="preserve"><value>休憩(_B)</value></data>
+  <data name="SectionCalls" xml:space="preserve"><value>通話(_C)</value></data>
+  <data name="SectionAppearance" xml:space="preserve"><value>外観(_A)</value></data>
+  <data name="Schedule" xml:space="preserve"><value>作業と休憩</value></data>
+  <data name="ScheduleItem" xml:space="preserve"><value>作業 {0} 分、休憩 {1} 分</value></data>
+  <data name="ScheduleShort" xml:space="preserve"><value>短くこまめに(_H)</value></data>
+  <data name="ScheduleHourly" xml:space="preserve"><value>1 時間に 1 回(_O)</value></data>
+  <data name="ScheduleLong" xml:space="preserve"><value>長くまとめて(_L)</value></data>
+  <data name="WorkMinutes" xml:space="preserve"><value>作業 {0} 分</value></data>
+  <data name="BreakMinutes" xml:space="preserve"><value>休憩 {0} 分</value></data>
+  <data name="ScheduleLegend" xml:space="preserve"><value>1 つの円が 2 時間を表します。オレンジ色が休憩です。</value></data>
+  <data name="Recommended" xml:space="preserve"><value>おすすめ</value></data>
+  <data name="WhenToBreak" xml:space="preserve"><value>休憩を始めるタイミング</value></data>
+  <data name="IdleCounting" xml:space="preserve"><value>続けて作業したあと(_W)</value></data>
+  <data name="IdleHint" xml:space="preserve"><value>PC から離れていた時間は休憩とみなされます</value></data>
+  <data name="ClockCounting" xml:space="preserve"><value>決まった時刻(_K)</value></data>
+  <data name="ClockHint25" xml:space="preserve"><value>毎時 25 分と 55 分に休憩</value></data>
+  <data name="ClockHint50" xml:space="preserve"><value>毎時 50 分に休憩</value></data>
+  <data name="ClockHint100" xml:space="preserve"><value>2 時間ごとに休憩: 09:40、11:40、13:40 など</value></data>
+  <data name="CallsTitle" xml:space="preserve"><value>休憩が通話をさえぎることはありません</value></data>
+  <data name="CallsAndClock" xml:space="preserve"><value>決まった時刻に休憩する設定の場合、通話後の休憩は残りの時間だけになります。</value></data>
+  <data name="CallsPrivacy" xml:space="preserve"><value>下で選んだアプリがマイクを使用している間を通話とみなします。Restforcer にわかるのはマイクが使用中かどうかだけで、音声を聞いたり録音したりすることはありません。ほかのアプリがマイクを使用していても、休憩は遅れません。</value></data>
+  <data name="CallApps" xml:space="preserve"><value>通話に使うアプリ</value></data>
+  <data name="CallsHint" xml:space="preserve"><value>通話中に休憩の時間になっても、画面はロックされません。通話が終わると、数秒後に予告なしで休憩が始まります。</value></data>
+  <data name="AddApp" xml:space="preserve"><value>追加(_D)</value></data>
+  <data name="OpenApps" xml:space="preserve"><value>現在開いているアプリ</value></data>
+  <data name="ChooseProgram" xml:space="preserve"><value>プログラムを選択(_C)…</value></data>
+  <data name="Programs" xml:space="preserve"><value>プログラム</value></data>
+  <data name="Rename" xml:space="preserve"><value>名前の変更(_N)</value></data>
+  <data name="Remove" xml:space="preserve"><value>削除(_R)</value></data>
+  <data name="AppliesAfterBreak" xml:space="preserve"><value>このページの変更は、次の休憩のあとに有効になります。</value></data>
+  <data name="AppliesAtOnce" xml:space="preserve"><value>初回の設定はすぐに適用されます。次からは、変更は次の休憩が終わったあとに適用されます。</value></data>
+  <data name="Language" xml:space="preserve"><value>言語(_L)</value></data>
+  <data name="LanguageOfWindows" xml:space="preserve"><value>システムと同じ</value></data>
+  <data name="OledFriendly" xml:space="preserve"><value>OLED にやさしい休憩画面(_O)</value></data>
+  <data name="OledHint" xml:space="preserve"><value>黒い背景に暗めの文字を表示し、1 分ごとに位置を変えます。マウスを動かすと、少しの間明るくなります。</value></data>
+  <data name="Cancel" xml:space="preserve"><value>キャンセル(_N)</value></data>
+  <data name="Save" xml:space="preserve"><value>保存(_S)</value></data>
+</root>

@@ -33,10 +33,15 @@
                         <Image Source="{StaticResource Cup}" Width="120" Margin="22,0,0,0" />
                         <TextBlock x:Name="Countdown" FontSize="150"
                                    Foreground="#F7EFE8" HorizontalAlignment="Center" />
-                        <TextBlock x:Name="EndTime" FontSize="30" Foreground="#B3A69B" HorizontalAlignment="Center" Margin="0,0,0,28" />
+                        <Viewbox StretchDirection="DownOnly" MaxWidth="400" Margin="0,0,0,28">
+                            <TextBlock x:Name="EndTime" FontSize="30" Foreground="#B3A69B" />
+                        </Viewbox>
                     </StackPanel>
                 </Grid>
-                <TextBlock x:Name="Idea" FontSize="34" Foreground="#F7EFE8" HorizontalAlignment="Center" Margin="0,44,0,0" />
+                <!-- A fixed height, because fonts of other scripts have taller lines -->
+                <Viewbox StretchDirection="DownOnly" MaxWidth="760" Height="46" Margin="0,40,0,0">
+                    <TextBlock x:Name="Idea" FontSize="34" Foreground="#F7EFE8" />
+                </Viewbox>
             </StackPanel>
         </Viewbox>
     </Grid>

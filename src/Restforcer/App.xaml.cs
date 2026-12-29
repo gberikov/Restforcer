@@ -178,6 +178,7 @@ public partial class App : Application
             _ => string.Format(Strings.StatusNextBreak, Format(left)),
         };
         // Set every time, because the language can change while running
+        Strings.ApplyTo(_tray.ContextMenu!);
         _settingsItem.Header = Strings.OpenSettings;
         _quitItem.Header = Strings.QuitAfterBreak;
         _tray.ToolTipText = "Restforcer: " + _statusItem.Header;

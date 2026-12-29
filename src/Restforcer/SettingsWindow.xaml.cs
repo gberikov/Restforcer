@@ -47,6 +47,7 @@ public partial class SettingsWindow : Window
     public SettingsWindow(State state, Action save)
     {
         InitializeComponent();
+        Strings.ApplyTo(this);
         _state = state;
         _save = save;
 
@@ -147,6 +148,7 @@ public partial class SettingsWindow : Window
             if (dialog.ShowDialog(this) == true) Add(dialog.FileName);
         };
         menu.Items.Add(choose);
+        Strings.ApplyTo(menu);
         menu.IsOpen = true;
     }
 
@@ -173,6 +175,7 @@ public partial class SettingsWindow : Window
         var remove = new MenuItem { Header = Strings.Remove };
         remove.Click += (_, _) => _tiles.Remove(tile);
         var menu = new ContextMenu { PlacementTarget = button, Placement = PlacementMode.Bottom, Items = { rename, remove } };
+        Strings.ApplyTo(menu);
         menu.IsOpen = true;
     }
 
@@ -211,7 +214,7 @@ public partial class SettingsWindow : Window
     private static string NativeName(string language)
     {
         var culture = new CultureInfo(language);
-        return culture.TextInfo.ToTitleCase(culture.NativeName);
+        return culture.TextInfo.ToUpper(culture.NativeName[0]) + culture.NativeName[1..];
     }
 
     private void Cancel(object sender, RoutedEventArgs e) => Close();

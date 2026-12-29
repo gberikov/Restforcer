@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="BreakSoonTitle" xml:space="preserve"><value>马上要休息了</value></data>
+  <data name="BreakSoonText" xml:space="preserve"><value>屏幕将在 {0}后锁定。请保存你的工作。</value></data>
+  <data name="QuitAfterBreak" xml:space="preserve"><value>下次休息后退出(_Q)</value></data>
+  <data name="OpenSettings" xml:space="preserve"><value>设置(_S)…</value></data>
+  <data name="StatusOnBreak" xml:space="preserve"><value>正在休息，还剩 {0}</value></data>
+  <data name="StatusWaitingForCall" xml:space="preserve"><value>通话结束后开始休息</value></data>
+  <data name="StatusNextBreak" xml:space="preserve"><value>距离下次休息还有 {0}</value></data>
+  <data name="Minutes" xml:space="preserve"><value>{0} 分钟</value></data>
+  <data name="Seconds" xml:space="preserve"><value>{0} 秒</value></data>
+  <data name="BreakWindowTitle" xml:space="preserve"><value>Restforcer：休息</value></data>
+  <data name="Until" xml:space="preserve"><value>休息到 {0:HH:mm}</value></data>
+  <data name="SettingsTitle" xml:space="preserve"><value>Restforcer 设置</value></data>
+  <data name="SectionBreaks" xml:space="preserve"><value>休息(_B)</value></data>
+  <data name="SectionCalls" xml:space="preserve"><value>通话(_C)</value></data>
+  <data name="SectionAppearance" xml:space="preserve"><value>外观(_A)</value></data>
+  <data name="Schedule" xml:space="preserve"><value>工作与休息</value></data>
+  <data name="ScheduleItem" xml:space="preserve"><value>工作 {0} 分钟，休息 {1} 分钟</value></data>
+  <data name="ScheduleShort" xml:space="preserve"><value>多次短休(_H)</value></data>
+  <data name="ScheduleHourly" xml:space="preserve"><value>每小时一次(_O)</value></data>
+  <data name="ScheduleLong" xml:space="preserve"><value>偶尔长休(_L)</value></data>
+  <data name="WorkMinutes" xml:space="preserve"><value>工作 {0} 分钟</value></data>
+  <data name="BreakMinutes" xml:space="preserve"><value>休息 {0} 分钟</value></data>
+  <data name="ScheduleLegend" xml:space="preserve"><value>每个圆圈代表两小时，橙色部分是休息时间。</value></data>
+  <data name="Recommended" xml:space="preserve"><value>推荐</value></data>
+  <data name="WhenToBreak" xml:space="preserve"><value>何时开始休息</value></data>
+  <data name="IdleCounting" xml:space="preserve"><value>连续工作一段时间后(_W)</value></data>
+  <data name="IdleHint" xml:space="preserve"><value>离开电脑的时间也算作休息</value></data>
+  <data name="ClockCounting" xml:space="preserve"><value>严格按固定时刻(_K)</value></data>
+  <data name="ClockHint25" xml:space="preserve"><value>每小时的 25 分和 55 分开始休息</value></data>
+  <data name="ClockHint50" xml:space="preserve"><value>每小时的 50 分开始休息</value></data>
+  <data name="ClockHint100" xml:space="preserve"><value>每两小时休息一次：09:40、11:40、13:40，依此类推</value></data>
+  <data name="CallsTitle" xml:space="preserve"><value>休息不会打断通话</value></data>
+  <data name="CallsAndClock" xml:space="preserve"><value>如果严格按固定时刻休息，通话结束后只休息剩余的时间。</value></data>
+  <data name="CallsPrivacy" xml:space="preserve"><value>下面所选的应用正在使用麦克风时，即视为通话。Restforcer 只知道麦克风是否在使用，不会收听或录音。其他应用不会推迟休息。</value></data>
+  <data name="CallApps" xml:space="preserve"><value>你用哪些应用通话？</value></data>
+  <data name="CallsHint" xml:space="preserve"><value>如果到了休息时间你还在通话，屏幕不会锁定。通话结束几秒后就会开始休息，不再另行提醒。</value></data>
+  <data name="AddApp" xml:space="preserve"><value>添加(_D)</value></data>
+  <data name="OpenApps" xml:space="preserve"><value>当前打开的应用</value></data>
+  <data name="ChooseProgram" xml:space="preserve"><value>选择程序(_C)…</value></data>
+  <data name="Programs" xml:space="preserve"><value>程序</value></data>
+  <data name="Rename" xml:space="preserve"><value>重命名(_N)</value></data>
+  <data name="Remove" xml:space="preserve"><value>删除(_R)</value></data>
+  <data name="AppliesAfterBreak" xml:space="preserve"><value>此页面上的更改将在下次休息后生效。</value></data>
+  <data name="AppliesAtOnce" xml:space="preserve"><value>首次设置会立即生效。以后的更改要等到下次休息结束后才会生效。</value></data>
+  <data name="Language" xml:space="preserve"><value>语言(_L)</value></data>
+  <data name="LanguageOfWindows" xml:space="preserve"><value>与系统相同</value></data>
+  <data name="OledFriendly" xml:space="preserve"><value>保护 OLED 屏幕的休息画面(_O)</value></data>
+  <data name="OledHint" xml:space="preserve"><value>黑色背景配暗淡文字，文字每分钟移动一次位置。移动鼠标时会短暂变亮。</value></data>
+  <data name="Cancel" xml:space="preserve"><value>取消(_N)</value></data>
+  <data name="Save" xml:space="preserve"><value>保存(_S)</value></data>
+</root>

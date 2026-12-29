@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="BreakSoonTitle" xml:space="preserve"><value>곧 휴식 시간입니다</value></data>
+  <data name="BreakSoonText" xml:space="preserve"><value>{0} 후에 화면이 잠깁니다. 작업을 저장하세요.</value></data>
+  <data name="QuitAfterBreak" xml:space="preserve"><value>다음 휴식 후 종료(_Q)</value></data>
+  <data name="OpenSettings" xml:space="preserve"><value>설정(_S)…</value></data>
+  <data name="StatusOnBreak" xml:space="preserve"><value>휴식 중, {0} 남음</value></data>
+  <data name="StatusWaitingForCall" xml:space="preserve"><value>통화가 끝나면 휴식 시작</value></data>
+  <data name="StatusNextBreak" xml:space="preserve"><value>다음 휴식까지 {0}</value></data>
+  <data name="Minutes" xml:space="preserve"><value>{0}분</value></data>
+  <data name="Seconds" xml:space="preserve"><value>{0}초</value></data>
+  <data name="BreakWindowTitle" xml:space="preserve"><value>Restforcer: 휴식</value></data>
+  <data name="Until" xml:space="preserve"><value>{0:HH:mm}까지 휴식</value></data>
+  <data name="SettingsTitle" xml:space="preserve"><value>Restforcer 설정</value></data>
+  <data name="SectionBreaks" xml:space="preserve"><value>휴식(_B)</value></data>
+  <data name="SectionCalls" xml:space="preserve"><value>통화(_C)</value></data>
+  <data name="SectionAppearance" xml:space="preserve"><value>모양(_A)</value></data>
+  <data name="Schedule" xml:space="preserve"><value>작업과 휴식</value></data>
+  <data name="ScheduleItem" xml:space="preserve"><value>작업 {0}분, 휴식 {1}분</value></data>
+  <data name="ScheduleShort" xml:space="preserve"><value>짧게 자주(_H)</value></data>
+  <data name="ScheduleHourly" xml:space="preserve"><value>1시간에 한 번(_O)</value></data>
+  <data name="ScheduleLong" xml:space="preserve"><value>길게 가끔(_L)</value></data>
+  <data name="WorkMinutes" xml:space="preserve"><value>작업 {0}분</value></data>
+  <data name="BreakMinutes" xml:space="preserve"><value>휴식 {0}분</value></data>
+  <data name="ScheduleLegend" xml:space="preserve"><value>원 하나는 2시간입니다. 주황색이 휴식 시간입니다.</value></data>
+  <data name="Recommended" xml:space="preserve"><value>권장</value></data>
+  <data name="WhenToBreak" xml:space="preserve"><value>휴식 시작 시점</value></data>
+  <data name="IdleCounting" xml:space="preserve"><value>연속으로 작업한 후(_W)</value></data>
+  <data name="IdleHint" xml:space="preserve"><value>컴퓨터에서 떨어져 있는 시간은 휴식으로 계산됩니다</value></data>
+  <data name="ClockCounting" xml:space="preserve"><value>정해진 시각에 맞춰(_K)</value></data>
+  <data name="ClockHint25" xml:space="preserve"><value>매시 25분과 55분에 휴식</value></data>
+  <data name="ClockHint50" xml:space="preserve"><value>매시 50분에 휴식</value></data>
+  <data name="ClockHint100" xml:space="preserve"><value>2시간마다 휴식: 09:40, 11:40, 13:40 등</value></data>
+  <data name="CallsTitle" xml:space="preserve"><value>통화 중에는 휴식이 시작되지 않습니다</value></data>
+  <data name="CallsAndClock" xml:space="preserve"><value>정해진 시각에 맞춰 쉬는 경우, 통화가 끝나면 남은 휴식 시간만큼만 쉽니다.</value></data>
+  <data name="CallsPrivacy" xml:space="preserve"><value>아래에서 선택한 앱이 마이크를 사용하는 동안을 통화로 봅니다. Restforcer는 마이크가 사용 중인지만 확인하며, 소리를 듣거나 녹음하지 않습니다. 다른 앱은 휴식을 늦추지 않습니다.</value></data>
+  <data name="CallApps" xml:space="preserve"><value>어떤 앱으로 통화하시나요?</value></data>
+  <data name="CallsHint" xml:space="preserve"><value>통화 중에 휴식 시간이 되어도 화면은 잠기지 않습니다. 통화가 끝나면 몇 초 후 별도 알림 없이 휴식이 시작됩니다.</value></data>
+  <data name="AddApp" xml:space="preserve"><value>추가(_D)</value></data>
+  <data name="OpenApps" xml:space="preserve"><value>현재 열려 있는 앱</value></data>
+  <data name="ChooseProgram" xml:space="preserve"><value>프로그램 선택(_C)…</value></data>
+  <data name="Programs" xml:space="preserve"><value>프로그램</value></data>
+  <data name="Rename" xml:space="preserve"><value>이름 바꾸기(_N)</value></data>
+  <data name="Remove" xml:space="preserve"><value>제거(_R)</value></data>
+  <data name="AppliesAfterBreak" xml:space="preserve"><value>이 페이지의 변경 내용은 다음 휴식이 끝난 후 적용됩니다.</value></data>
+  <data name="AppliesAtOnce" xml:space="preserve"><value>처음에는 설정이 바로 적용됩니다. 이후 변경 내용은 다음 휴식이 끝난 후 적용됩니다.</value></data>
+  <data name="Language" xml:space="preserve"><value>언어(_L)</value></data>
+  <data name="LanguageOfWindows" xml:space="preserve"><value>시스템과 동일</value></data>
+  <data name="OledFriendly" xml:space="preserve"><value>OLED 보호용 휴식 화면(_O)</value></data>
+  <data name="OledHint" xml:space="preserve"><value>검은 배경에 어두운 글자가 표시되고 1분마다 위치가 바뀝니다. 마우스를 움직이면 잠시 밝아집니다.</value></data>
+  <data name="Cancel" xml:space="preserve"><value>취소(_N)</value></data>
+  <data name="Save" xml:space="preserve"><value>저장(_S)</value></data>
+</root>

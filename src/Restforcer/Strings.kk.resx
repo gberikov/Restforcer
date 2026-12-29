@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="BreakSoonTitle" xml:space="preserve"><value>Жақында үзіліс</value></data>
+  <data name="BreakSoonText" xml:space="preserve"><value>Экранның құлыпталуына {0} қалды. Жұмысыңызды сақтап қойыңыз.</value></data>
+  <data name="QuitAfterBreak" xml:space="preserve"><value>Келесі үзілістен кейін _шығу</value></data>
+  <data name="OpenSettings" xml:space="preserve"><value>Пара_метрлер…</value></data>
+  <data name="StatusOnBreak" xml:space="preserve"><value>Үзіліс, {0} қалды</value></data>
+  <data name="StatusWaitingForCall" xml:space="preserve"><value>Үзіліс қоңыраудың аяқталуын күтіп тұр</value></data>
+  <data name="StatusNextBreak" xml:space="preserve"><value>Келесі үзіліске {0} қалды</value></data>
+  <data name="Minutes" xml:space="preserve"><value>{0} мин</value></data>
+  <data name="Seconds" xml:space="preserve"><value>{0} сек</value></data>
+  <data name="BreakWindowTitle" xml:space="preserve"><value>Restforcer: үзіліс</value></data>
+  <data name="Until" xml:space="preserve"><value>Үзіліс соңы – {0:HH:mm}</value></data>
+  <data name="SettingsTitle" xml:space="preserve"><value>Restforcer параметрлері</value></data>
+  <data name="SectionBreaks" xml:space="preserve"><value>Ү_зілістер</value></data>
+  <data name="SectionCalls" xml:space="preserve"><value>Қ_оңыраулар</value></data>
+  <data name="SectionAppearance" xml:space="preserve"><value>_Сыртқы түрі</value></data>
+  <data name="Schedule" xml:space="preserve"><value>Жұмыс пен үзіліс</value></data>
+  <data name="ScheduleItem" xml:space="preserve"><value>{0} минут жұмыс, {1} минут демалыс</value></data>
+  <data name="ScheduleShort" xml:space="preserve"><value>Қысқа әрі _жиі</value></data>
+  <data name="ScheduleHourly" xml:space="preserve"><value>Саға_т сайын</value></data>
+  <data name="ScheduleLong" xml:space="preserve"><value>Ұзақ әрі с_ирек</value></data>
+  <data name="WorkMinutes" xml:space="preserve"><value>{0} мин жұмыс</value></data>
+  <data name="BreakMinutes" xml:space="preserve"><value>{0} мин демалыс</value></data>
+  <data name="ScheduleLegend" xml:space="preserve"><value>Әр шеңбер – екі сағат. Қызғылт сары түс – демалыс.</value></data>
+  <data name="Recommended" xml:space="preserve"><value>Ұсынылады</value></data>
+  <data name="WhenToBreak" xml:space="preserve"><value>Үзіліс қашан басталады</value></data>
+  <data name="IdleCounting" xml:space="preserve"><value>Үздіксіз жұмыстан _кейін</value></data>
+  <data name="IdleHint" xml:space="preserve"><value>Компьютерден тыс өткен уақыт демалыс болып саналады</value></data>
+  <data name="ClockCounting" xml:space="preserve"><value>_Дәл сағат бойынша</value></data>
+  <data name="ClockHint25" xml:space="preserve"><value>Үзіліс әр сағаттың :25 және :55 минутында басталады</value></data>
+  <data name="ClockHint50" xml:space="preserve"><value>Үзіліс әр сағаттың :50 минутында басталады</value></data>
+  <data name="ClockHint100" xml:space="preserve"><value>Үзіліс екі сағат сайын: 09:40, 11:40, 13:40 және т.с.с.</value></data>
+  <data name="CallsTitle" xml:space="preserve"><value>Үзіліс қоңырауды бөлмейді</value></data>
+  <data name="CallsAndClock" xml:space="preserve"><value>Үзіліс дәл сағат бойынша басталатын болса, қоңыраудан кейін үзілістің қалған бөлігі ғана беріледі.</value></data>
+  <data name="CallsPrivacy" xml:space="preserve"><value>Төменде таңдалған қолданба микрофонды пайдаланып тұрса, бұл қоңырау деп есептеледі. Restforcer микрофонның бос емес екенін ғана көреді: тыңдамайды әрі жазып алмайды. Басқа қолданбалар үзілісті кешіктірмейді.</value></data>
+  <data name="CallApps" xml:space="preserve"><value>Қай қолданбалар арқылы қоңырау шаласыз?</value></data>
+  <data name="CallsHint" xml:space="preserve"><value>Демалатын уақыт келгенде сөйлесіп отырсаңыз, экран жабылмайды. Үзіліс қоңырау аяқталған соң бірнеше секундтан кейін қайта ескертусіз басталады.</value></data>
+  <data name="AddApp" xml:space="preserve"><value>Қос_у</value></data>
+  <data name="OpenApps" xml:space="preserve"><value>Қазір ашық</value></data>
+  <data name="ChooseProgram" xml:space="preserve"><value>_Бағдарламаны таңдау…</value></data>
+  <data name="Programs" xml:space="preserve"><value>Бағдарламалар</value></data>
+  <data name="Rename" xml:space="preserve"><value>Қайта _атау</value></data>
+  <data name="Remove" xml:space="preserve"><value>_Жою</value></data>
+  <data name="AppliesAfterBreak" xml:space="preserve"><value>Осы беттегі өзгерістер келесі үзілістен кейін күшіне енеді.</value></data>
+  <data name="AppliesAtOnce" xml:space="preserve"><value>Бұл жолы параметрлер бірден қолданылады. Кейінгі өзгерістер келесі үзіліс аяқталғанша күтеді.</value></data>
+  <data name="Language" xml:space="preserve"><value>_Тіл</value></data>
+  <data name="LanguageOfWindows" xml:space="preserve"><value>Жүйедегідей</value></data>
+  <data name="OledFriendly" xml:space="preserve"><value>OLED-ке зиянсыз үзіліс _экраны</value></data>
+  <data name="OledHint" xml:space="preserve"><value>Қара фон және минут сайын орнын ауыстыратын күңгірт мәтін. Тінтуірді қозғасаңыз, мәтін аз уақытқа жарығырақ болады.</value></data>
+  <data name="Cancel" xml:space="preserve"><value>_Болдырмау</value></data>
+  <data name="Save" xml:space="preserve"><value>С_ақтау</value></data>
+</root>

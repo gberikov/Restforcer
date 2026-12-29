@@ -1,7 +1,7 @@
 # Restforcer
 
 A Windows tray app that makes you take breaks. When it's time to rest, it covers every monitor and blocks the
-keyboard and mouse until the break is over. The interface is in English or Russian.
+keyboard and mouse until the break is over. The interface is in 20 languages.
 
 > **There is no way out of a break.** No skip, no postpone, no emergency exit. You get a warning 2 minutes and
 > 10 seconds before: save your work.
@@ -40,7 +40,7 @@ To try it safely, `dotnet run --project src/Restforcer -- --demo` works for 20 s
 
 ## Suggest an idea
 
-Edit [ideas/en.txt](ideas/en.txt) or [ideas/ru.txt](ideas/ru.txt) and open a pull request: one idea per line, up to 45
+Edit the list of your language in [ideas](ideas) and open a pull request: one idea per line, up to 45
 characters, something to do away from the screen. Installed copies pick up the change within a day or so, without an update.
 
 This download is the only thing the app does online. It requests one text file from GitHub once a day and sends nothing
@@ -48,6 +48,12 @@ about you, though GitHub sees your IP address, as with any download. Offline, th
 built-in one.
 
 ## Translate
+
+Arabic, Chinese (Simplified and Traditional), Dutch, English, French, German, Hindi, Indonesian, Italian, Japanese,
+Kazakh, Korean, Polish, Portuguese, Russian, Spanish, Turkish, Ukrainian and Vietnamese are there. Except for English and
+Russian, they are machine-made and wait for a native speaker's eye: corrections are welcome.
+
+To add a language:
 
 Copy `src/Restforcer/Strings.resx` to `Strings.<language code>.resx`, for example `Strings.de.resx`, and translate the
 values. Do the same with `ideas/en.txt`. Then add the code to `Languages` in `src/Restforcer/Strings.cs`. `dotnet test` checks that nothing is missing.

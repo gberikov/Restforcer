@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="BreakSoonTitle" xml:space="preserve"><value>Sắp đến giờ nghỉ</value></data>
+  <data name="BreakSoonText" xml:space="preserve"><value>Màn hình sẽ khóa sau {0}. Hãy lưu công việc của bạn.</value></data>
+  <data name="QuitAfterBreak" xml:space="preserve"><value>_Thoát sau lần nghỉ tới</value></data>
+  <data name="OpenSettings" xml:space="preserve"><value>_Cài đặt…</value></data>
+  <data name="StatusOnBreak" xml:space="preserve"><value>Đang nghỉ, còn {0}</value></data>
+  <data name="StatusWaitingForCall" xml:space="preserve"><value>Chờ cuộc gọi kết thúc để nghỉ</value></data>
+  <data name="StatusNextBreak" xml:space="preserve"><value>Lần nghỉ tới sau {0}</value></data>
+  <data name="Minutes" xml:space="preserve"><value>{0} phút</value></data>
+  <data name="Seconds" xml:space="preserve"><value>{0} giây</value></data>
+  <data name="BreakWindowTitle" xml:space="preserve"><value>Restforcer: giờ nghỉ</value></data>
+  <data name="Until" xml:space="preserve"><value>Nghỉ đến {0:HH:mm}</value></data>
+  <data name="SettingsTitle" xml:space="preserve"><value>Cài đặt Restforcer</value></data>
+  <data name="SectionBreaks" xml:space="preserve"><value>_Nghỉ giải lao</value></data>
+  <data name="SectionCalls" xml:space="preserve"><value>_Cuộc gọi</value></data>
+  <data name="SectionAppearance" xml:space="preserve"><value>Gi_ao diện</value></data>
+  <data name="Schedule" xml:space="preserve"><value>Làm việc và nghỉ</value></data>
+  <data name="ScheduleItem" xml:space="preserve"><value>{0} phút làm việc, {1} phút nghỉ</value></data>
+  <data name="ScheduleShort" xml:space="preserve"><value>Ngắn, nhiề_u lần</value></data>
+  <data name="ScheduleHourly" xml:space="preserve"><value>_Mỗi giờ một lần</value></data>
+  <data name="ScheduleLong" xml:space="preserve"><value>_Dài, ít lần</value></data>
+  <data name="WorkMinutes" xml:space="preserve"><value>{0} phút làm việc</value></data>
+  <data name="BreakMinutes" xml:space="preserve"><value>{0} phút nghỉ</value></data>
+  <data name="ScheduleLegend" xml:space="preserve"><value>Mỗi vòng tròn là hai giờ. Màu cam là thời gian nghỉ.</value></data>
+  <data name="Recommended" xml:space="preserve"><value>Đề xuất</value></data>
+  <data name="WhenToBreak" xml:space="preserve"><value>Khi nào bắt đầu nghỉ</value></data>
+  <data name="IdleCounting" xml:space="preserve"><value>_Sau khi làm việc liên tục</value></data>
+  <data name="IdleHint" xml:space="preserve"><value>Thời gian rời máy tính được tính là nghỉ</value></data>
+  <data name="ClockCounting" xml:space="preserve"><value>Đúng _theo đồng hồ</value></data>
+  <data name="ClockHint25" xml:space="preserve"><value>Nghỉ vào phút 25 và 55 của mỗi giờ</value></data>
+  <data name="ClockHint50" xml:space="preserve"><value>Nghỉ vào phút 50 của mỗi giờ</value></data>
+  <data name="ClockHint100" xml:space="preserve"><value>Nghỉ hai giờ một lần: 09:40, 11:40, 13:40, v.v.</value></data>
+  <data name="CallsTitle" xml:space="preserve"><value>Giờ nghỉ không làm gián đoạn cuộc gọi</value></data>
+  <data name="CallsAndClock" xml:space="preserve"><value>Khi nghỉ đúng theo đồng hồ, sau cuộc gọi bạn chỉ nghỉ phần thời gian còn lại.</value></data>
+  <data name="CallsPrivacy" xml:space="preserve"><value>Bạn được coi là đang gọi khi một ứng dụng đã chọn bên dưới sử dụng micrô. Restforcer chỉ biết micrô đang được sử dụng, không nghe và không ghi âm. Các ứng dụng khác không làm hoãn giờ nghỉ.</value></data>
+  <data name="CallApps" xml:space="preserve"><value>Bạn gọi bằng những ứng dụng nào?</value></data>
+  <data name="CallsHint" xml:space="preserve"><value>Nếu đến giờ nghỉ mà bạn đang nói chuyện, màn hình sẽ không bị khóa. Giờ nghỉ bắt đầu vài giây sau khi cuộc gọi kết thúc và không báo lại.</value></data>
+  <data name="AddApp" xml:space="preserve"><value>_Thêm</value></data>
+  <data name="OpenApps" xml:space="preserve"><value>Đang mở</value></data>
+  <data name="ChooseProgram" xml:space="preserve"><value>_Chọn chương trình…</value></data>
+  <data name="Programs" xml:space="preserve"><value>Chương trình</value></data>
+  <data name="Rename" xml:space="preserve"><value>Đổi _tên</value></data>
+  <data name="Remove" xml:space="preserve"><value>_Xóa</value></data>
+  <data name="AppliesAfterBreak" xml:space="preserve"><value>Các thay đổi trên trang này có hiệu lực sau lần nghỉ tới.</value></data>
+  <data name="AppliesAtOnce" xml:space="preserve"><value>Lần đầu tiên, cài đặt được áp dụng ngay. Những thay đổi sau này sẽ chờ đến khi lần nghỉ tới kết thúc.</value></data>
+  <data name="Language" xml:space="preserve"><value>Ngôn ngữ hiển _thị</value></data>
+  <data name="LanguageOfWindows" xml:space="preserve"><value>Giống hệ thống</value></data>
+  <data name="OledFriendly" xml:space="preserve"><value>Màn hình nghỉ thân thiện với _OLED</value></data>
+  <data name="OledHint" xml:space="preserve"><value>Nền đen và chữ mờ, đổi vị trí mỗi phút một lần. Khi bạn di chuyển chuột, chữ sẽ sáng lên trong giây lát.</value></data>
+  <data name="Cancel" xml:space="preserve"><value>_Hủy</value></data>
+  <data name="Save" xml:space="preserve"><value>_Lưu</value></data>
+</root>

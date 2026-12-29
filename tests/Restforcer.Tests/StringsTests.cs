@@ -44,16 +44,36 @@ public class StringsTests
             ["AddApp"],
             ["Language", "OledFriendly"],
         ];
+        string[][] menus = [["OpenSettings", "QuitAfterBreak"], ["Rename", "Remove"]];
         foreach (var language in Strings.Languages)
         {
-            foreach (var page in pages)
+            foreach (var page in pages.Select(p => (string[])[.. everywhere, .. p]).Concat(menus))
             {
-                var keys = everywhere.Concat(page)
+                var keys = page
                     .Select(name => Regex.Match(Strings.Resources.GetString(name, new CultureInfo(language))!, "_(.)").Groups[1].Value.ToUpperInvariant())
                     .ToArray();
                 Assert.DoesNotContain("", keys);
                 Assert.Equal(keys.Length, keys.Distinct().Count());
             }
+        }
+    }
+
+    [Theory]
+    [InlineData("zh-TW", "zh-Hant")]
+    [InlineData("zh-CN", "zh-Hans")]
+    [InlineData("pt-BR", "pt")]
+    [InlineData("sv-SE", "en")]
+    public void Language_of_windows_is_found(string windows, string expected)
+    {
+        var before = CultureInfo.CurrentUICulture;
+        try
+        {
+            CultureInfo.CurrentUICulture = new CultureInfo(windows);
+            Assert.Equal(expected, Strings.CurrentCode());
+        }
+        finally
+        {
+            CultureInfo.CurrentUICulture = before;
         }
     }
 

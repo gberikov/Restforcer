@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="BreakSoonTitle" xml:space="preserve"><value>Bijna pauze</value></data>
+  <data name="BreakSoonText" xml:space="preserve"><value>Het scherm wordt over {0} vergrendeld. Sla je werk op.</value></data>
+  <data name="QuitAfterBreak" xml:space="preserve"><value>_Afsluiten na de volgende pauze</value></data>
+  <data name="OpenSettings" xml:space="preserve"><value>_Instellingen…</value></data>
+  <data name="StatusOnBreak" xml:space="preserve"><value>Pauze, nog {0}</value></data>
+  <data name="StatusWaitingForCall" xml:space="preserve"><value>Pauze wacht tot de oproep voorbij is</value></data>
+  <data name="StatusNextBreak" xml:space="preserve"><value>Volgende pauze over {0}</value></data>
+  <data name="Minutes" xml:space="preserve"><value>{0} min</value></data>
+  <data name="Seconds" xml:space="preserve"><value>{0} s</value></data>
+  <data name="BreakWindowTitle" xml:space="preserve"><value>Restforcer: pauze</value></data>
+  <data name="Until" xml:space="preserve"><value>Pauze tot {0:HH:mm}</value></data>
+  <data name="SettingsTitle" xml:space="preserve"><value>Instellingen van Restforcer</value></data>
+  <data name="SectionBreaks" xml:space="preserve"><value>_Pauzes</value></data>
+  <data name="SectionCalls" xml:space="preserve"><value>_Oproepen</value></data>
+  <data name="SectionAppearance" xml:space="preserve"><value>_Uiterlijk</value></data>
+  <data name="Schedule" xml:space="preserve"><value>Werk en pauze</value></data>
+  <data name="ScheduleItem" xml:space="preserve"><value>{0} minuten werk, {1} minuten pauze</value></data>
+  <data name="ScheduleShort" xml:space="preserve"><value>_Kort en vaak</value></data>
+  <data name="ScheduleHourly" xml:space="preserve"><value>_Elk uur</value></data>
+  <data name="ScheduleLong" xml:space="preserve"><value>_Lang en zelden</value></data>
+  <data name="WorkMinutes" xml:space="preserve"><value>{0} min werk</value></data>
+  <data name="BreakMinutes" xml:space="preserve"><value>{0} min pauze</value></data>
+  <data name="ScheduleLegend" xml:space="preserve"><value>Elke cirkel is twee uur. Oranje is pauze.</value></data>
+  <data name="Recommended" xml:space="preserve"><value>Aanbevolen</value></data>
+  <data name="WhenToBreak" xml:space="preserve"><value>Wanneer een pauze begint</value></data>
+  <data name="IdleCounting" xml:space="preserve"><value>_Na onafgebroken werken</value></data>
+  <data name="IdleHint" xml:space="preserve"><value>Tijd weg van de computer telt als pauze</value></data>
+  <data name="ClockCounting" xml:space="preserve"><value>Strikt _volgens de klok</value></data>
+  <data name="ClockHint25" xml:space="preserve"><value>Pauzes om :25 en :55 van elk uur</value></data>
+  <data name="ClockHint50" xml:space="preserve"><value>Pauzes om :50 van elk uur</value></data>
+  <data name="ClockHint100" xml:space="preserve"><value>Pauzes om de twee uur: 09:40, 11:40, 13:40 enzovoort</value></data>
+  <data name="CallsTitle" xml:space="preserve"><value>Pauzes onderbreken geen oproepen</value></data>
+  <data name="CallsAndClock" xml:space="preserve"><value>Als pauzes strikt volgens de klok gaan, blijft na de oproep alleen de rest van de pauze over.</value></data>
+  <data name="CallsPrivacy" xml:space="preserve"><value>Er is een oproep als een app die je hieronder hebt geselecteerd de microfoon gebruikt. Restforcer ziet alleen dat de microfoon in gebruik is: de app luistert niet mee en neemt niets op. Andere apps stellen pauzes niet uit.</value></data>
+  <data name="CallApps" xml:space="preserve"><value>Met welke apps bel je?</value></data>
+  <data name="CallsHint" xml:space="preserve"><value>Als het tijd is voor een pauze terwijl je in gesprek bent, blijft het scherm vrij. De pauze begint een paar seconden na de oproep, zonder nieuwe waarschuwing.</value></data>
+  <data name="AddApp" xml:space="preserve"><value>_Toevoegen</value></data>
+  <data name="OpenApps" xml:space="preserve"><value>Nu geopend</value></data>
+  <data name="ChooseProgram" xml:space="preserve"><value>_Kies een programma…</value></data>
+  <data name="Programs" xml:space="preserve"><value>Programma’s</value></data>
+  <data name="Rename" xml:space="preserve"><value>_Naam wijzigen</value></data>
+  <data name="Remove" xml:space="preserve"><value>_Verwijderen</value></data>
+  <data name="AppliesAfterBreak" xml:space="preserve"><value>Wijzigingen op deze pagina gaan in na de volgende pauze.</value></data>
+  <data name="AppliesAtOnce" xml:space="preserve"><value>Deze eerste keer gaan de instellingen meteen in. Latere wijzigingen wachten tot de volgende pauze voorbij is.</value></data>
+  <data name="Language" xml:space="preserve"><value>_Taal</value></data>
+  <data name="LanguageOfWindows" xml:space="preserve"><value>Zelfde als het systeem</value></data>
+  <data name="OledFriendly" xml:space="preserve"><value>OLED-_vriendelijk pauzescherm</value></data>
+  <data name="OledHint" xml:space="preserve"><value>Zwarte achtergrond en gedimde tekst die eens per minuut verschuift. Als je de muis beweegt, wordt de tekst even helderder.</value></data>
+  <data name="Cancel" xml:space="preserve"><value>_Annuleren</value></data>
+  <data name="Save" xml:space="preserve"><value>Op_slaan</value></data>
+</root>

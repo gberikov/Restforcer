@@ -184,7 +184,7 @@
                                 <RadioButton GroupName="Schedule" Style="{StaticResource Tile}" IsChecked="{Binding Selected}" Checked="ScheduleChosen"
                                              AutomationProperties.Name="{Binding Description}" Height="184" Margin="0,0,8,0">
                                     <StackPanel VerticalAlignment="Center">
-                                        <Grid Width="84" Height="84">
+                                        <Grid Width="84" Height="84" FlowDirection="LeftToRight">
                                             <Ellipse Stroke="{DynamicResource TextFillColorDisabledBrush}" StrokeThickness="9" />
                                             <!-- Starts at the top with work, like a clock hand -->
                                             <Ellipse Stroke="#F0702A" StrokeThickness="9" StrokeDashArray="{Binding Dashes}" StrokeDashOffset="{Binding DashOffset}"
@@ -211,9 +211,10 @@
                 </ItemsControl>
                 <TextBlock DockPanel.Dock="Top" Style="{StaticResource Hint}" Text="{x:Static local:Strings.ScheduleLegend}" Margin="0,8,0,0" />
                 <TextBlock DockPanel.Dock="Top" Text="{x:Static local:Strings.WhenToBreak}" Margin="0,24,0,2" />
-                <RadioButton x:Name="IdleCounting" DockPanel.Dock="Top" Content="{x:Static local:Strings.IdleCounting}" />
+                <!-- Left means the start of the line. Without it the theme puts the button at the wrong side in Arabic -->
+                <RadioButton x:Name="IdleCounting" DockPanel.Dock="Top" HorizontalAlignment="Left" Content="{x:Static local:Strings.IdleCounting}" />
                 <TextBlock DockPanel.Dock="Top" Style="{StaticResource Hint}" Text="{x:Static local:Strings.IdleHint}" Margin="28,0,0,6" />
-                <RadioButton x:Name="ClockCounting" DockPanel.Dock="Top" Content="{x:Static local:Strings.ClockCounting}" />
+                <RadioButton x:Name="ClockCounting" DockPanel.Dock="Top" HorizontalAlignment="Left" Content="{x:Static local:Strings.ClockCounting}" />
                 <TextBlock x:Name="ClockHint" DockPanel.Dock="Top" Style="{StaticResource Hint}" Margin="28,0,0,0" />
                 <TextBlock x:Name="BreaksNote" DockPanel.Dock="Bottom" Style="{StaticResource Hint}" />
             </DockPanel>

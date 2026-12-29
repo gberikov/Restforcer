@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="BreakSoonTitle" xml:space="preserve"><value>Se acerca un descanso</value></data>
+  <data name="BreakSoonText" xml:space="preserve"><value>La pantalla se bloqueará en {0}. Guarda tu trabajo.</value></data>
+  <data name="QuitAfterBreak" xml:space="preserve"><value>_Salir después del próximo descanso</value></data>
+  <data name="OpenSettings" xml:space="preserve"><value>_Configuración…</value></data>
+  <data name="StatusOnBreak" xml:space="preserve"><value>En descanso, quedan {0}</value></data>
+  <data name="StatusWaitingForCall" xml:space="preserve"><value>El descanso espera a que termine la llamada</value></data>
+  <data name="StatusNextBreak" xml:space="preserve"><value>Próximo descanso en {0}</value></data>
+  <data name="Minutes" xml:space="preserve"><value>{0} min</value></data>
+  <data name="Seconds" xml:space="preserve"><value>{0} s</value></data>
+  <data name="BreakWindowTitle" xml:space="preserve"><value>Restforcer: descanso</value></data>
+  <data name="Until" xml:space="preserve"><value>Descanso hasta las {0:HH:mm}</value></data>
+  <data name="SettingsTitle" xml:space="preserve"><value>Configuración de Restforcer</value></data>
+  <data name="SectionBreaks" xml:space="preserve"><value>_Descansos</value></data>
+  <data name="SectionCalls" xml:space="preserve"><value>_Llamadas</value></data>
+  <data name="SectionAppearance" xml:space="preserve"><value>_Apariencia</value></data>
+  <data name="Schedule" xml:space="preserve"><value>Trabajo y descanso</value></data>
+  <data name="ScheduleItem" xml:space="preserve"><value>{0} minutos de trabajo, {1} minutos de descanso</value></data>
+  <data name="ScheduleShort" xml:space="preserve"><value>_Muchos y cortos</value></data>
+  <data name="ScheduleHourly" xml:space="preserve"><value>Cada _hora</value></data>
+  <data name="ScheduleLong" xml:space="preserve"><value>_Pocos y largos</value></data>
+  <data name="WorkMinutes" xml:space="preserve"><value>{0} min de trabajo</value></data>
+  <data name="BreakMinutes" xml:space="preserve"><value>{0} min de descanso</value></data>
+  <data name="ScheduleLegend" xml:space="preserve"><value>Cada círculo representa dos horas. El naranja es descanso.</value></data>
+  <data name="Recommended" xml:space="preserve"><value>Recomendado</value></data>
+  <data name="WhenToBreak" xml:space="preserve"><value>Cuándo empezar un descanso</value></data>
+  <data name="IdleCounting" xml:space="preserve"><value>Después de _trabajar sin pausa</value></data>
+  <data name="IdleHint" xml:space="preserve"><value>El tiempo lejos del equipo cuenta como descanso</value></data>
+  <data name="ClockCounting" xml:space="preserve"><value>Siempre a horas _fijas</value></data>
+  <data name="ClockHint25" xml:space="preserve"><value>Descansos en los minutos :25 y :55 de cada hora</value></data>
+  <data name="ClockHint50" xml:space="preserve"><value>Descansos en el minuto :50 de cada hora</value></data>
+  <data name="ClockHint100" xml:space="preserve"><value>Descansos cada dos horas: 09:40, 11:40, 13:40, etc.</value></data>
+  <data name="CallsTitle" xml:space="preserve"><value>Los descansos no interrumpen las llamadas</value></data>
+  <data name="CallsAndClock" xml:space="preserve"><value>Si los descansos son a horas fijas, después de la llamada solo tendrás lo que quede del descanso.</value></data>
+  <data name="CallsPrivacy" xml:space="preserve"><value>Hay una llamada cuando una de las aplicaciones seleccionadas abajo usa el micrófono. Restforcer solo ve que está en uso: no escucha ni graba. Las demás aplicaciones no retrasan los descansos.</value></data>
+  <data name="CallApps" xml:space="preserve"><value>¿Con qué aplicaciones haces llamadas?</value></data>
+  <data name="CallsHint" xml:space="preserve"><value>Si llega la hora de descansar mientras hablas, la pantalla no se bloquea. El descanso empieza unos segundos después de la llamada, sin otro aviso.</value></data>
+  <data name="AddApp" xml:space="preserve"><value>Ag_regar</value></data>
+  <data name="OpenApps" xml:space="preserve"><value>Abiertas ahora</value></data>
+  <data name="ChooseProgram" xml:space="preserve"><value>_Elegir un programa…</value></data>
+  <data name="Programs" xml:space="preserve"><value>Programas</value></data>
+  <data name="Rename" xml:space="preserve"><value>Cambiar _nombre</value></data>
+  <data name="Remove" xml:space="preserve"><value>_Quitar</value></data>
+  <data name="AppliesAfterBreak" xml:space="preserve"><value>Los cambios de esta página se aplicarán después del próximo descanso.</value></data>
+  <data name="AppliesAtOnce" xml:space="preserve"><value>Esta primera vez, la configuración se aplica al instante. Los cambios posteriores esperarán a que termine el próximo descanso.</value></data>
+  <data name="Language" xml:space="preserve"><value>_Idioma</value></data>
+  <data name="LanguageOfWindows" xml:space="preserve"><value>El mismo que el sistema</value></data>
+  <data name="OledFriendly" xml:space="preserve"><value>_Pantalla de descanso apta para OLED</value></data>
+  <data name="OledHint" xml:space="preserve"><value>Fondo negro y texto tenue que cambia de lugar cada minuto. Al mover el mouse, se ilumina más por un momento.</value></data>
+  <data name="Cancel" xml:space="preserve"><value>_Cancelar</value></data>
+  <data name="Save" xml:space="preserve"><value>G_uardar</value></data>
+</root>
