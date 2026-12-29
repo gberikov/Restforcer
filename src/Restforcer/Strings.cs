@@ -50,6 +50,8 @@ public static class Strings
     public static string AppliesAtOnce => Get();
     public static string Language => Get();
     public static string LanguageOfWindows => Get();
+    public static string OledFriendly => Get();
+    public static string OledHint => Get();
     public static string Cancel => Get();
     public static string Save => Get();
 

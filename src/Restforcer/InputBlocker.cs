@@ -7,12 +7,17 @@ namespace Restforcer;
 public sealed class InputBlocker : IDisposable
 {
     private const int KeyboardLowLevel = 13, MouseLowLevel = 14;
-    private const int KeyUp = 0x101, SysKeyUp = 0x105;
+    private const int MouseMove = 0x200, KeyUp = 0x101, SysKeyUp = 0x105;
     private const int LeftUp = 0x202, RightUp = 0x205, MiddleUp = 0x208, ExtraUp = 0x20C;
 
     // A field, so the garbage collector doesn't free the delegate while Windows still calls it
-    private readonly HookProc _proc = Swallow;
+    private readonly HookProc _proc;
     private nint _keyboard, _mouse;
+
+    public InputBlocker() => _proc = Swallow;
+
+    /// <summary>The user moved the mouse, although the pointer stayed put. Handlers must be quick: Windows waits for them.</summary>
+    public event Action? MouseMoved;
 
     /// <summary>
     /// Installs the hooks, or reinstalls them. Call it regularly: Windows silently drops a hook whose thread was slow,
@@ -45,8 +50,9 @@ public sealed class InputBlocker : IDisposable
         if (hook != 0) UnhookWindowsHookEx(hook);
     }
 
-    private static nint Swallow(int code, nint message, nint data)
+    private nint Swallow(int code, nint message, nint data)
     {
+        if (code >= 0 && message == MouseMove) MouseMoved?.Invoke();
         // Releases pass: a key or button held when the break began would otherwise stay stuck after it
         if (code < 0 || message is KeyUp or SysKeyUp or LeftUp or RightUp or MiddleUp or ExtraUp)
             return CallNextHookEx(0, code, message, data);

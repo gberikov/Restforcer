@@ -47,6 +47,9 @@ public sealed class State
     /// <summary>One of <see cref="Strings.Languages"/>, or null to follow Windows.</summary>
     public string? Language { get; set; }
 
+    /// <summary>Keeps the break screen black and dim, to protect OLED monitors from burn-in.</summary>
+    public bool OledFriendly { get; set; }
+
     /// <summary>False until the user saves settings for the first time; the first save applies at once.</summary>
     public bool Configured { get; set; }
 

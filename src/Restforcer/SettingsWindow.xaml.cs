@@ -33,6 +33,8 @@ public partial class SettingsWindow : Window
         LanguageChoice.ItemsSource = Strings.Languages.Select(NativeName).Prepend(Strings.LanguageOfWindows).ToArray();
         LanguageChoice.SelectedIndex = Array.IndexOf(Strings.Languages, state.Language) + 1;
 
+        OledFriendly.IsChecked = state.OledFriendly;
+
         var recording = Microphone.Users();
         Recording.Text = recording.Count > 0
             ? string.Format(Strings.MicrophoneUsed, string.Join(", ", recording))
@@ -59,9 +61,10 @@ public partial class SettingsWindow : Window
         if (_state.Configured) _state.Pending = settings;
         else _state.Active = settings;
         _state.Configured = true;
-        // Unlike the rest, the language can't be used to dodge a break, so it doesn't wait
+        // Unlike the rest, these can't be used to dodge a break, so they don't wait
         _state.Language = LanguageChoice.SelectedIndex > 0 ? Strings.Languages[LanguageChoice.SelectedIndex - 1] : null;
         Strings.Use(_state.Language);
+        _state.OledFriendly = OledFriendly.IsChecked == true;
         _save();
         Close();
     }

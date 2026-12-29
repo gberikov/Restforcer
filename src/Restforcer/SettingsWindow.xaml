@@ -21,6 +21,9 @@
         <Label Target="{Binding ElementName=LanguageChoice}" Content="{x:Static local:Strings.Language}" Margin="0,20,0,0" Padding="0,0,0,6" />
         <ComboBox x:Name="LanguageChoice" HorizontalAlignment="Stretch" />
 
+        <CheckBox x:Name="OledFriendly" Content="{x:Static local:Strings.OledFriendly}" Margin="0,16,0,0" />
+        <TextBlock Text="{x:Static local:Strings.OledHint}" FontSize="12" Opacity="0.7" Margin="28,0,0,0" TextWrapping="Wrap" />
+
         <TextBlock x:Name="Note" Margin="0,20,0,0" TextWrapping="Wrap" />
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
             <Button Content="{x:Static local:Strings.Cancel}" IsCancel="True" Click="Cancel" MinWidth="96" Margin="0,0,8,0" />

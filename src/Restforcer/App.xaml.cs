@@ -54,6 +54,7 @@ public partial class App : Application
             run.SetValue("Restforcer", $"\"{Environment.ProcessPath}\"");
 #endif
         CreateTray();
+        _blocker.MouseMoved += () => _breakWindows.ForEach(w => w.WakeUp());
         _timer.Tick += (_, _) => Tick();
         _timer.Start();
         Tick();
@@ -98,7 +99,7 @@ public partial class App : Application
             _breakWindows[^1].CloseForReal();
             _breakWindows.RemoveAt(_breakWindows.Count - 1);
         }
-        while (_breakWindows.Count < screens.Length) _breakWindows.Add(new BreakWindow());
+        while (_breakWindows.Count < screens.Length) _breakWindows.Add(new BreakWindow(_state.OledFriendly));
 
         for (var i = 0; i < screens.Length; i++) _breakWindows[i].Cover(screens[i].Bounds, until, now);
         // Low-level hooks get nothing while a window with admin rights has the focus, so take it

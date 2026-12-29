@@ -13,8 +13,10 @@ keyboard and mouse until the break is over. The interface is in English or Russi
   clock (50/10 breaks at :50 of every hour).
 - **Calls are not interrupted.** While an app from your list is using the microphone, the break waits. The list has
   Zoom, Teams, browsers, Telegram, WhatsApp, Discord and Slack, and you can edit it.
-- **Changes wait.** New settings and "quit" take effect after the next break. Only the first setup and the
-  interface language apply at once.
+- **OLED-friendly mode.** The break screen is black, and its dim text moves once a minute. Moving the mouse makes the
+  text brighter for a few seconds.
+- **Changes wait.** New settings and "quit" take effect after the next break. Only the first setup, the
+  interface language and OLED mode apply at once.
 - **It comes back.** Killing the process or rebooting doesn't end a break. The app starts with Windows.
 
 It doesn't need administrator rights, so it can't block Ctrl+Alt+Del or Win+L, and ending both of its processes in
