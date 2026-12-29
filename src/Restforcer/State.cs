@@ -24,6 +24,9 @@ public sealed record Settings
 
     /// <summary>Apps the user added, selected or not.</summary>
     public CustomApp[] CustomApps { get; init; } = [];
+
+    /// <summary>Known apps the user could choose from when saving; the ones missing here are new and get selected.</summary>
+    public string[]? OfferedApps { get; init; }
 }
 
 /// <summary>Everything that must survive a restart, so that killing the app or rebooting doesn't end a break.</summary>
@@ -81,14 +84,14 @@ public sealed class State
         var defaults = new Settings();
         var day = TimeSpan.FromDays(1);
         var usable = settings.Work > TimeSpan.Zero && settings.Work < day && settings.Break > TimeSpan.Zero && settings.Break < day;
-        return settings with
+        return Restforcer.CallApps.SelectNew(settings with
         {
             Work = usable ? settings.Work : defaults.Work,
             Break = usable ? settings.Break : defaults.Break,
             Counting = Enum.IsDefined(settings.Counting) ? settings.Counting : defaults.Counting,
             CallApps = settings.CallApps?.Where(process => process is not null).ToArray() ?? defaults.CallApps,
             CustomApps = settings.CustomApps?.Where(app => app?.Process is not null).ToArray() ?? defaults.CustomApps,
-        };
+        });
     }
 
     public void Save(string path)

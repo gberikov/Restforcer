@@ -64,6 +64,38 @@ public class CallAppsTests
     }
 
     [Fact]
+    public void Apps_new_in_the_list_are_selected_after_an_update_and_the_choice_stays()
+    {
+        var path = Path.GetTempFileName();
+        try
+        {
+            // Saved by the first version: Discord unselected, Viber added by hand and unselected
+            File.WriteAllText(path, """{"Active":{"CallApps":["Zoom"],"CustomApps":[{"Process":"viber","Name":"Viber","Path":null}]}}""");
+            var state = State.Load(path);
+            Assert.Contains("Signal", state.Active.CallApps);
+            Assert.DoesNotContain("Discord", state.Active.CallApps);
+            Assert.DoesNotContain("Viber", state.Active.CallApps);
+
+            var tiles = CallApps.Tiles(state.Active, app => app.Name);
+            tiles.Single(t => t.Name == "Signal").Selected = false;
+            state.Active = CallApps.Apply(state.Active, tiles);
+            state.Save(path);
+            Assert.DoesNotContain("Signal", State.Load(path).Active.CallApps);
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+    }
+
+    [Fact]
+    public void No_process_belongs_to_two_known_apps()
+    {
+        var processes = CallApps.Known.SelectMany(a => a.Processes).ToArray();
+        Assert.Equal(processes.Length, processes.Distinct(StringComparer.OrdinalIgnoreCase).Count());
+    }
+
+    [Fact]
     public void Store_app_is_remembered_without_its_version()
     {
         List<(string, string?)> startMenu = [("Other_abc!App", null), ("Talk_abc!App", null)];

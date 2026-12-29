@@ -63,6 +63,27 @@ public static class CallApps
         new("WhatsApp", ["WhatsApp", "WhatsApp.Root"], "WhatsAppDesktop"),
         new("Discord", ["Discord"], "Discord"),
         new("Slack", ["Slack"], "Slack"),
+        new("Signal", ["Signal"]),
+        new("Viber", ["Viber"]),
+        new("Webex", ["CiscoCollabHost", "atmgr"]), // atmgr runs meetings on the older platform
+        new("MAX", ["max"]),
+        new("VK Calls", ["vkcalls"]),
+        new("VK Teams", ["vkteams"]),
+        new("Yandex Telemost", ["YandexTelemost"]),
+        new("Kontur.Talk", ["ktalk", "Толк"]),
+        new("TrueConf", ["TrueConf"]),
+        new("BiP", ["BiP"]),
+        new("LINE", ["LINE", "LineLauncher", "LineCall"]),
+        new("KakaoTalk", ["KakaoTalk"]),
+        new("Zalo", ["Zalo", "ZaloCall"]),
+        new("WeChat", ["Weixin", "WeChat"]), // WeChat before version 4
+        new("WeCom", ["WXWork"]),
+        new("QQ", ["QQ"]),
+        new("Tencent Meeting", ["wemeetapp"]),
+        new("VooV Meeting", ["voovmeetingapp"]),
+        new("DingTalk", ["DingTalk", "DingtalkLauncher", "DingTalklite"]),
+        new("Feishu", ["Feishu"]),
+        new("Lark", ["Lark"]),
         new("Chrome", ["chrome"]),
         new("Edge", ["msedge"]),
         new("Firefox", ["firefox"]),
@@ -70,6 +91,21 @@ public static class CallApps
         new("Opera", ["opera"], "Opera"),
         new("Yandex Browser", ["browser"]),
     ];
+
+    /// <summary>The known apps of the versions that did not save <see cref="Settings.OfferedApps"/>.</summary>
+    private static readonly string[] FirstKnown =
+        ["Zoom", "Teams", "Telegram", "WhatsApp", "Discord", "Slack", "Chrome", "Edge", "Firefox", "Brave", "Opera", "Yandex Browser"];
+
+    /// <summary>Selects the known apps that an update has brought, except the ones the user had added by hand.</summary>
+    public static Settings SelectNew(Settings settings) => settings with
+    {
+        CallApps = Known.Where(a => !(settings.OfferedApps ?? FirstKnown).Contains(a.Name)
+                && !settings.CustomApps.Any(c => a.Processes.Contains(c.Process, StringComparer.OrdinalIgnoreCase)))
+            .SelectMany(a => a.Processes)
+            .Union(settings.CallApps, StringComparer.OrdinalIgnoreCase)
+            .ToArray(),
+        OfferedApps = Known.Select(a => a.Name).ToArray(),
+    };
 
     /// <summary>Known apps that are installed, then the ones the user added.</summary>
     /// <param name="find">Where the shell can find a known app, or null if it isn't installed.</param>
@@ -103,6 +139,7 @@ public static class CallApps
             .Distinct(StringComparer.OrdinalIgnoreCase)
             .ToArray(),
         CustomApps = tiles.Where(t => t.Custom).Select(t => new CustomApp(t.Processes[0], t.Name, t.Path)).ToArray(),
+        OfferedApps = Known.Select(a => a.Name).ToArray(),
     };
 
     public static bool Has(IEnumerable<CallTile> tiles, string process) =>
