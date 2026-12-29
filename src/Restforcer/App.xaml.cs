@@ -81,9 +81,9 @@ public partial class App : Application
         else if (_blocking) EndBreak();
 
         var left = status.Until - now;
+        UpdateTray(status, left);
         if (!status.Blocking && !status.InCall) Warn(left);
         _left = left;
-        UpdateTray(status, left);
 
         if (status.Blocking != _blocking || now - _savedAt >= SaveEvery || status.Quit)
         {
@@ -134,8 +134,8 @@ public partial class App : Application
         {
             if (_left <= threshold || left > threshold || left <= TimeSpan.Zero) continue;
             SystemSounds.Exclamation.Play();
-            _tray.ShowNotification(Strings.BreakSoonTitle, string.Format(Strings.BreakSoonText, Format(left)),
-                NotificationIcon.Info, sound: false, respectQuietTime: false);
+            WithTaskbar(() => _tray.ShowNotification(Strings.BreakSoonTitle, string.Format(Strings.BreakSoonText, Format(left)),
+                NotificationIcon.Info, sound: false, respectQuietTime: false));
         }
     }
 
@@ -164,8 +164,6 @@ public partial class App : Application
             Icon = new System.Drawing.Icon(icon, Native.SmallIconSize, Native.SmallIconSize),
             ContextMenu = menu,
         };
-        // Efficiency mode would slow the input hooks down, and Windows drops slow hooks
-        _tray.ForceCreate(enablesEfficiencyMode: false);
         _tray.TrayMouseDoubleClick += (_, _) => OpenSettings();
         _tray.TrayKeyboardKeySelect += (_, _) => OpenSettings();
         _tray.TrayKeyboardContextMenu += (_, _) => _tray.ShowContextMenu(TrayInfo.GetTrayLocation(0));
@@ -183,7 +181,25 @@ public partial class App : Application
         Strings.ApplyTo(_tray.ContextMenu!);
         _settingsItem.Header = Strings.OpenSettings;
         _quitItem.Header = Strings.QuitAfterBreak;
-        _tray.ToolTipText = "Restforcer: " + _statusItem.Header;
+        WithTaskbar(() =>
+        {
+            // Does nothing once the icon is there. Efficiency mode would slow the input hooks down, and Windows drops slow hooks
+            _tray.ForceCreate(enablesEfficiencyMode: false);
+            _tray.ToolTipText = "Restforcer: " + _statusItem.Header;
+        });
+    }
+
+    /// <summary>There is no taskbar while Windows is still signing in or Explorer restarts; the next tick tries again.</summary>
+    private static void WithTaskbar(Action action)
+    {
+        try
+        {
+            action();
+        }
+        catch (InvalidOperationException)
+        {
+            // Breaks matter more than the icon
+        }
     }
 
     private void OpenSettings()
