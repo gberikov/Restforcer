@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:Restforcer"
         Title="{x:Static local:Strings.SettingsTitle}" Icon="app.ico"
+        FontFamily="/Restforcer;component/Fonts/#Inter"
         Width="460" SizeToContent="Height" ResizeMode="NoResize" WindowStartupLocation="CenterScreen">
     <StackPanel Margin="24">
         <Label Target="{Binding ElementName=Schedule}" Content="{x:Static local:Strings.Schedule}" Padding="0,0,0,6" />

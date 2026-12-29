@@ -47,4 +47,5 @@ Choose "Quit after the next break" in the tray menu and wait for the break to en
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). The bundled [Inter](https://rsms.me/inter/) font is under the
+[SIL Open Font License](src/Restforcer/Fonts/OFL.txt).

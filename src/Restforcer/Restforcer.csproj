@@ -24,6 +24,7 @@
     <Using Remove="System.Windows.Forms" />
     <Using Remove="System.Drawing" />
     <Resource Include="app.ico" />
+    <Resource Include="Fonts\Inter*" />
   </ItemGroup>
 
 </Project>
