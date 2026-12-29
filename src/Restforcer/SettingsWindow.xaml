@@ -4,7 +4,7 @@
         xmlns:local="clr-namespace:Restforcer"
         Title="{x:Static local:Strings.SettingsTitle}" Icon="app.ico"
         FontFamily="Segoe UI" FontSize="14"
-        Width="700" Height="470" ResizeMode="NoResize" WindowStartupLocation="CenterScreen">
+        Width="700" Height="600" ResizeMode="NoResize" WindowStartupLocation="CenterScreen">
     <Window.Resources>
         <Style x:Key="Hint" TargetType="TextBlock">
             <Setter Property="FontSize" Value="12" />
@@ -17,6 +17,60 @@
             <Setter Property="Foreground" Value="#F0702A" />
             <Setter Property="Margin" Value="0,0,12,0" />
             <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <BooleanToVisibilityConverter x:Key="VisibleIf" />
+        <Style x:Key="Tile" TargetType="ToggleButton">
+            <Setter Property="FocusVisualStyle" Value="{DynamicResource DefaultControlFocusVisualStyle}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Grid>
+                            <Border x:Name="Card" CornerRadius="8" BorderThickness="2" BorderBrush="Transparent"
+                                    Background="{DynamicResource ControlFillColorDefaultBrush}" />
+                            <ContentPresenter x:Name="Content" Opacity="0.55" />
+                            <Border x:Name="Check" Width="18" Height="18" CornerRadius="9" Margin="6" Background="#C2410C"
+                                    HorizontalAlignment="Left" VerticalAlignment="Top" Visibility="Collapsed">
+                                <TextBlock Text="&#xE73E;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="11" Foreground="White"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Card" Property="Background" Value="{DynamicResource ControlFillColorSecondaryBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Card" Property="BorderBrush" Value="#F0702A" />
+                                <Setter TargetName="Content" Property="Opacity" Value="1" />
+                                <Setter TargetName="Check" Property="Visibility" Value="Visible" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="AddTile" TargetType="Button">
+            <Setter Property="FocusVisualStyle" Value="{DynamicResource DefaultControlFocusVisualStyle}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <Rectangle x:Name="Card" RadiusX="8" RadiusY="8" Fill="Transparent" Stroke="{DynamicResource TextFillColorTertiaryBrush}"
+                                       StrokeDashArray="4 3" />
+                            <TextBlock Text="&#xE710;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="26" Foreground="#F0702A"
+                                       HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,19,0,0" />
+                            <TextBlock Text="{x:Static local:Strings.AddApp}" FontSize="12" Margin="6,0,6,10"
+                                       HorizontalAlignment="Center" VerticalAlignment="Bottom" />
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Card" Property="Fill" Value="{DynamicResource ControlFillColorSecondaryBrush}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
         </Style>
     </Window.Resources>
     <DockPanel>
@@ -59,11 +113,62 @@
                 <TextBlock x:Name="BreaksNote" DockPanel.Dock="Bottom" Style="{StaticResource Hint}" />
             </DockPanel>
             <DockPanel>
-                <Label DockPanel.Dock="Top" Target="{Binding ElementName=CallApps}" Content="{x:Static local:Strings.CallApps}" Padding="0" />
-                <TextBlock DockPanel.Dock="Top" Style="{StaticResource Hint}" Text="{x:Static local:Strings.CallsHint}" Margin="0,2,0,8" />
+                <TextBlock DockPanel.Dock="Top" Text="{x:Static local:Strings.CallsTitle}" />
+                <TextBlock DockPanel.Dock="Top" Style="{StaticResource Hint}" Text="{x:Static local:Strings.CallsHint}" Margin="0,4,0,0" />
+                <TextBlock DockPanel.Dock="Top" Style="{StaticResource Hint}" Text="{x:Static local:Strings.CallsAndClock}" Margin="0,4,0,0"
+                           Visibility="{Binding IsChecked, ElementName=ClockCounting, Converter={StaticResource VisibleIf}}" />
+                <TextBlock DockPanel.Dock="Top" Style="{StaticResource Hint}" Text="{x:Static local:Strings.CallsPrivacy}" Margin="0,8,0,0" />
+                <TextBlock DockPanel.Dock="Top" Text="{x:Static local:Strings.CallApps}" Margin="0,20,0,8" />
                 <TextBlock x:Name="CallsNote" DockPanel.Dock="Bottom" Style="{StaticResource Hint}" Margin="0,12,0,0" />
-                <TextBlock x:Name="Recording" DockPanel.Dock="Bottom" Style="{StaticResource Hint}" Margin="0,8,0,0" />
-                <TextBox x:Name="CallApps" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" />
+                <ScrollViewer x:Name="TilesScroll" VerticalScrollBarVisibility="Auto" Focusable="False">
+                    <ItemsControl x:Name="Tiles" Focusable="False" HorizontalAlignment="Left">
+                        <ItemsControl.ItemsSource>
+                            <CompositeCollection>
+                                <CollectionContainer x:Name="AppTiles" />
+                                <Button x:Name="AddApp" Style="{StaticResource AddTile}" Click="OpenAddMenu" Width="96" Height="88" Margin="0,0,8,8"
+                                        AutomationProperties.Name="{x:Static local:Strings.AddApp}" />
+                            </CompositeCollection>
+                        </ItemsControl.ItemsSource>
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Width="96" Height="88" Margin="0,0,8,8">
+                                    <ToggleButton Style="{StaticResource Tile}" IsChecked="{Binding Selected}" ToolTip="{Binding Name}"
+                                                  AutomationProperties.Name="{Binding Name}">
+                                        <Grid>
+                                            <TextBlock x:Name="NoIcon" Text="&#xE71D;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="30"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,17,0,0" Visibility="Collapsed" />
+                                            <Image Source="{Binding Icon}" Width="36" Height="36" VerticalAlignment="Top" Margin="0,14,0,0"
+                                                   RenderOptions.BitmapScalingMode="HighQuality" />
+                                            <TextBlock x:Name="Label" Text="{Binding Name}" FontSize="12" TextTrimming="CharacterEllipsis" Margin="6,0,6,10"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Bottom" />
+                                        </Grid>
+                                    </ToggleButton>
+                                    <Button x:Name="More" Tag="{Binding}" AutomationProperties.Name="{Binding Name, StringFormat={}{0} …}" Click="OpenTileMenu" Content="&#xE712;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                            FontSize="12" Padding="4,2" Margin="4" MinWidth="0" MinHeight="0" Background="Transparent" BorderThickness="0"
+                                            HorizontalAlignment="Right" VerticalAlignment="Top"
+                                            Visibility="{Binding Custom, Converter={StaticResource VisibleIf}}" />
+                                    <TextBox Tag="{Binding}" FontSize="12" MinHeight="0" Padding="4,3" Margin="4" MaxLength="40" TextWrapping="Wrap" VerticalAlignment="Bottom"
+                                             AutomationProperties.Name="{x:Static local:Strings.Rename}"
+                                             Visibility="{Binding Renaming, Converter={StaticResource VisibleIf}}"
+                                             IsVisibleChanged="StartRenaming" PreviewKeyDown="RenamingKey" LostKeyboardFocus="FinishRenaming" />
+                                </Grid>
+                                <DataTemplate.Triggers>
+                                    <DataTrigger Binding="{Binding Renaming}" Value="True">
+                                        <Setter TargetName="Label" Property="Visibility" Value="Hidden" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Icon}" Value="{x:Null}">
+                                        <Setter TargetName="NoIcon" Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </DataTemplate.Triggers>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
             </DockPanel>
             <StackPanel>
                 <Label Target="{Binding ElementName=LanguageChoice}" Content="{x:Static local:Strings.Language}" Padding="0,0,0,6" />

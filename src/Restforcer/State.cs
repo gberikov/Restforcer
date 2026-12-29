@@ -20,14 +20,10 @@ public sealed record Settings
     public Counting Counting { get; init; } = Counting.Idle;
 
     /// <summary>Process names without .exe. While one of them records audio, breaks don't block.</summary>
-    public string[] CallApps { get; init; } =
-    [
-        "Zoom", "aomhost64", // aomhost64 is Zoom's audio host
-        "Teams", "ms-teams", "ms-teams_modulehost",
-        "chrome", "msedge", "firefox", "brave", "opera", "browser", // browser is Yandex Browser
-        "Telegram", "WhatsApp", "WhatsApp.Root",
-        "Discord", "Slack",
-    ];
+    public string[] CallApps { get; init; } = Restforcer.CallApps.Known.SelectMany(a => a.Processes).ToArray();
+
+    /// <summary>Apps the user added, selected or not.</summary>
+    public CustomApp[] CustomApps { get; init; } = [];
 }
 
 /// <summary>Everything that must survive a restart, so that killing the app or rebooting doesn't end a break.</summary>

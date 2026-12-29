@@ -28,10 +28,17 @@
   <data name="ClockHint25" xml:space="preserve"><value>Breaks at :25 and :55 of every hour</value></data>
   <data name="ClockHint50" xml:space="preserve"><value>Breaks at :50 of every hour</value></data>
   <data name="ClockHint100" xml:space="preserve"><value>Breaks every two hours: 09:40, 11:40, 13:40 and so on</value></data>
-  <data name="CallApps" xml:space="preserve"><value>Call _apps, one per line</value></data>
-  <data name="CallsHint" xml:space="preserve"><value>While one of them is using the microphone, the break waits.</value></data>
-  <data name="MicrophoneUsed" xml:space="preserve"><value>Using the microphone now: {0}</value></data>
-  <data name="MicrophoneFree" xml:space="preserve"><value>Nothing is using the microphone now. To find an app's name, open this window during a call.</value></data>
+  <data name="CallsTitle" xml:space="preserve"><value>Breaks don't interrupt calls</value></data>
+  <data name="CallsAndClock" xml:space="preserve"><value>When breaks go strictly by the clock, only what is left of the break remains after the call.</value></data>
+  <data name="CallsPrivacy" xml:space="preserve"><value>A call is when an app selected below is using the microphone. Restforcer only sees that it is in use: it doesn't listen or record. Other apps don't delay breaks.</value></data>
+  <data name="CallApps" xml:space="preserve"><value>Which apps do you make calls with?</value></data>
+  <data name="CallsHint" xml:space="preserve"><value>If it's time to rest while you are talking, the screen stays open. The break starts a few seconds after the call ends, without another warning.</value></data>
+  <data name="AddApp" xml:space="preserve"><value>Add</value></data>
+  <data name="OpenApps" xml:space="preserve"><value>Open now</value></data>
+  <data name="ChooseProgram" xml:space="preserve"><value>Choose a program…</value></data>
+  <data name="Programs" xml:space="preserve"><value>Programs</value></data>
+  <data name="Rename" xml:space="preserve"><value>Rename</value></data>
+  <data name="Remove" xml:space="preserve"><value>Remove</value></data>
   <data name="AppliesAfterBreak" xml:space="preserve"><value>Changes on this page take effect after the next break.</value></data>
   <data name="AppliesAtOnce" xml:space="preserve"><value>This first time, settings apply at once. Later changes will wait until the next break is over.</value></data>
   <data name="Language" xml:space="preserve"><value>_Language</value></data>

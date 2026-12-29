@@ -28,10 +28,17 @@
   <data name="ClockHint25" xml:space="preserve"><value>Перерывы в :25 и :55 каждого часа</value></data>
   <data name="ClockHint50" xml:space="preserve"><value>Перерывы в :50 каждого часа</value></data>
   <data name="ClockHint100" xml:space="preserve"><value>Перерывы раз в два часа: 09:40, 11:40, 13:40 и так далее</value></data>
-  <data name="CallApps" xml:space="preserve"><value>_Приложения для звонков, по одному в строке</value></data>
-  <data name="CallsHint" xml:space="preserve"><value>Пока одно из них занимает микрофон, перерыв ждёт.</value></data>
-  <data name="MicrophoneUsed" xml:space="preserve"><value>Сейчас микрофон занимают: {0}</value></data>
-  <data name="MicrophoneFree" xml:space="preserve"><value>Сейчас микрофон никто не занимает. Чтобы узнать имя приложения, откройте это окно во время звонка.</value></data>
+  <data name="CallsTitle" xml:space="preserve"><value>Перерыв не прервёт звонок</value></data>
+  <data name="CallsAndClock" xml:space="preserve"><value>Если перерывы идут строго по часам, после звонка останется только остаток перерыва.</value></data>
+  <data name="CallsPrivacy" xml:space="preserve"><value>Звонком считается время, когда выбранное ниже приложение использует микрофон. Restforcer видит только то, что микрофон занят: он не слушает и не записывает. Остальные приложения перерыв не задерживают.</value></data>
+  <data name="CallApps" xml:space="preserve"><value>В каких приложениях вы созваниваетесь?</value></data>
+  <data name="CallsHint" xml:space="preserve"><value>Если пора отдыхать, а вы разговариваете, экран не закроется. Перерыв начнётся через несколько секунд после звонка, без нового предупреждения.</value></data>
+  <data name="AddApp" xml:space="preserve"><value>Добавить</value></data>
+  <data name="OpenApps" xml:space="preserve"><value>Сейчас открыты</value></data>
+  <data name="ChooseProgram" xml:space="preserve"><value>Выбрать программу…</value></data>
+  <data name="Programs" xml:space="preserve"><value>Программы</value></data>
+  <data name="Rename" xml:space="preserve"><value>Переименовать</value></data>
+  <data name="Remove" xml:space="preserve"><value>Удалить</value></data>
   <data name="AppliesAfterBreak" xml:space="preserve"><value>Изменения на этой странице вступят в силу после ближайшего перерыва.</value></data>
   <data name="AppliesAtOnce" xml:space="preserve"><value>Сейчас настройки применятся сразу. В следующий раз изменения будут ждать конца ближайшего перерыва.</value></data>
   <data name="Language" xml:space="preserve"><value>_Язык</value></data>
