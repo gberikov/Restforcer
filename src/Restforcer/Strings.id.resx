@@ -6,6 +6,8 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
   <data name="BreakSoonTitle" xml:space="preserve"><value>Sebentar lagi istirahat</value></data>
   <data name="BreakSoonText" xml:space="preserve"><value>Layar akan terkunci dalam {0}. Simpan pekerjaan Anda.</value></data>
+  <data name="UpdateReadyTitle" xml:space="preserve"><value>Restforcer {0} sudah siap</value></data>
+  <data name="UpdateReadyText" xml:space="preserve"><value>Versi baru akan dipasang setelah komputer dimulai ulang.</value></data>
   <data name="QuitAfterBreak" xml:space="preserve"><value>_Keluar setelah istirahat berikutnya</value></data>
   <data name="OpenSettings" xml:space="preserve"><value>_Pengaturan…</value></data>
   <data name="StatusOnBreak" xml:space="preserve"><value>Sedang istirahat, sisa {0}</value></data>

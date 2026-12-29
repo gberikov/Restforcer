@@ -6,6 +6,8 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
   <data name="BreakSoonTitle" xml:space="preserve"><value>Bientôt la pause</value></data>
   <data name="BreakSoonText" xml:space="preserve"><value>L’écran se verrouille dans {0}. Enregistrez votre travail.</value></data>
+  <data name="UpdateReadyTitle" xml:space="preserve"><value>Restforcer {0} est prêt</value></data>
+  <data name="UpdateReadyText" xml:space="preserve"><value>La nouvelle version sera installée après le redémarrage de l’ordinateur.</value></data>
   <data name="QuitAfterBreak" xml:space="preserve"><value>_Quitter après la prochaine pause</value></data>
   <data name="OpenSettings" xml:space="preserve"><value>_Paramètres…</value></data>
   <data name="StatusOnBreak" xml:space="preserve"><value>En pause, encore {0}</value></data>

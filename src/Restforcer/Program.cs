@@ -1,5 +1,8 @@
 using System.Diagnostics;
+using System.IO;
+using Microsoft.Win32;
 using Microsoft.Win32.SafeHandles;
+using Velopack;
 
 namespace Restforcer;
 
@@ -10,6 +13,11 @@ internal static class Program
     /// <summary>Debug builds only: seconds instead of minutes, separate state, no autostart, quits after one break.</summary>
     public static bool Demo { get; private set; }
 
+    public const string AutostartKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
+
+    public static readonly string DataFolder =
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Restforcer");
+
     private static string Suffix => Demo ? ".Demo" : "";
 
     [STAThread]
@@ -18,6 +26,15 @@ internal static class Program
 #if DEBUG
         Demo = args.Contains(DemoArg);
 #endif
+        // A downloaded update waits for the next start, which is when the user signs in. Neither the guard nor opening
+        // the app once more counts: installing stops the copy that is running.
+        var running = Mutex.TryOpenExisting("Restforcer.Running" + Suffix, out var other);
+        other?.Dispose();
+        VelopackApp.Build()
+            .SetAutoApplyOnStartup(!running && args is not [GuardArg, ..])
+            .OnBeforeUninstallFastCallback(_ => Forget())
+            .Run();
+
         using var quit = new EventWaitHandle(false, EventResetMode.ManualReset, "Restforcer.Quit" + Suffix);
         if (args is [GuardArg, var pid, ..])
         {
@@ -31,6 +48,14 @@ internal static class Program
         var app = new App(quit);
         app.InitializeComponent();
         app.Run();
+    }
+
+    /// <summary>Leaves nothing behind when the app is uninstalled.</summary>
+    private static void Forget()
+    {
+        using (var run = Registry.CurrentUser.OpenSubKey(AutostartKey, writable: true))
+            run?.DeleteValue("Restforcer", throwOnMissingValue: false);
+        if (Directory.Exists(DataFolder)) Directory.Delete(DataFolder, recursive: true);
     }
 
     public static Process StartGuard() => Start(GuardArg, Environment.ProcessId.ToString());

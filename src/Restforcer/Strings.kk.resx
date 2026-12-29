@@ -6,6 +6,8 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
   <data name="BreakSoonTitle" xml:space="preserve"><value>Жақында үзіліс</value></data>
   <data name="BreakSoonText" xml:space="preserve"><value>Экранның құлыпталуына {0} қалды. Жұмысыңызды сақтап қойыңыз.</value></data>
+  <data name="UpdateReadyTitle" xml:space="preserve"><value>Restforcer {0} дайын</value></data>
+  <data name="UpdateReadyText" xml:space="preserve"><value>Жаңа нұсқа компьютер қайта іске қосылғаннан кейін орнатылады.</value></data>
   <data name="QuitAfterBreak" xml:space="preserve"><value>Келесі үзілістен кейін _шығу</value></data>
   <data name="OpenSettings" xml:space="preserve"><value>Пара_метрлер…</value></data>
   <data name="StatusOnBreak" xml:space="preserve"><value>Үзіліс, {0} қалды</value></data>

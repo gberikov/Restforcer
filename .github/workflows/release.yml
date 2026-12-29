@@ -1,4 +1,4 @@
-# Push a tag such as 0.1.0 to get a draft release with the installers. A manual run only builds and tests it.
+# Push a tag such as 0.2.0 to get a draft release with the installers. A manual run only builds and tests them.
 name: Release
 on:
   push:
@@ -7,6 +7,9 @@ on:
 
 permissions:
   contents: read
+
+env:
+  VPK: 1.2.161 # The same as the Velopack package in the project
 
 jobs:
   installer:
@@ -30,66 +33,106 @@ jobs:
           "VERSION=$version" >> $env:GITHUB_ENV
 
       - run: dotnet test
+      - run: dotnet tool install -g vpk --version $env:VPK
 
-      # With .NET inside, so that nothing else has to be installed
-      - run: dotnet publish src/Restforcer -c Release -r win-$env:ARCH --self-contained -p:DebugType=none -o artifacts/app
+      - name: Get the last release, to make a small update from it
+        run: |
+          vpk download github --repoUrl "https://github.com/$env:GITHUB_REPOSITORY" --token ${{ github.token }} --channel win-$env:ARCH -o Releases
+          exit 0 # Without it, updates are just bigger
 
-      - run: iscc /DVersion=$env:VERSION /DArch=$env:ARCH installer/Restforcer.iss
+      # With .NET inside, so that nothing else has to be installed.
+      # The old version is for the test below: it updates from a folder.
+      - name: Build
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $ErrorActionPreference = 'Stop'
+          function Build-Setup($version, $app, $releases, $options) {
+            dotnet publish src/Restforcer -c Release -r win-$env:ARCH --self-contained -p:DebugType=none -p:Version=$version -o $app $options
+            vpk pack --packId Restforcer --packTitle Restforcer --packAuthors 'Gany Berikov' --packVersion $version `
+              --packDir $app --mainExe Restforcer.exe --icon src/Restforcer/app.ico --shortcuts StartMenuRoot --noPortable `
+              --runtime win-$env:ARCH --channel win-$env:ARCH -o $releases
+          }
+          Build-Setup 0.0.1 artifacts/old-app artifacts/old '-p:UpdateTest=true'
+          Build-Setup $env:VERSION artifacts/app Releases
+          Get-ChildItem Releases
 
-      - name: Install, run and remove it
+      - name: Install the old version, update and remove it
         run: |
           $ErrorActionPreference = 'Stop'
-          $app = "$env:LOCALAPPDATA\Programs\Restforcer"
+          $root = "$env:LOCALAPPDATA\Restforcer"
+          $exe = "$root\current\Restforcer.exe"
           $run = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
-          $silent = '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART'
+          $uninstall = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\Restforcer'
+          $env:RESTFORCER_FEED = "$pwd\Releases"
           function Assert($what, $ok) { if ($ok) { "ok: $what" } else { throw "FAILED: $what" } }
+          function Get-Version { (Get-Item $exe).VersionInfo.ProductVersion -replace '\+.*' }
+          function Wait-For($what, $condition) {
+            foreach ($i in 1..60) { if (& $condition) { return "ok: $what" }; Start-Sleep 1 }
+            throw "FAILED: $what"
+          }
 
-          Start-Process "artifacts\Restforcer-$env:VERSION-setup-$env:ARCH.exe" $silent -Wait
-          Assert 'installed' (Test-Path "$app\Restforcer.exe")
+          Start-Process "artifacts\old\Restforcer-win-$env:ARCH-Setup.exe" --silent -Wait
+          Assert 'installed' ((Get-Version) -eq '0.0.1')
           Assert 'in the Start menu' (Test-Path "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Restforcer.lnk")
 
-          Start-Process "$app\Restforcer.exe"
-          Start-Sleep 15
-          Assert 'runs with its guard' (@(Get-Process Restforcer).Count -eq 2)
-          Assert 'starts with Windows' ((Get-ItemProperty $run).Restforcer -eq "`"$app\Restforcer.exe`"")
-          Assert 'saves its state' (Test-Path "$env:APPDATA\Restforcer\state.json")
+          Start-Process $exe
+          Wait-For 'the new version is downloaded' { Test-Path "$root\packages\Restforcer-$env:VERSION-*full.nupkg" }
+          Start-Sleep 5
+          $before = @(Get-Process Restforcer).Id
+          Assert 'runs with its guard' ($before.Count -eq 2)
+          Assert 'starts with Windows' ((Get-ItemProperty $run).Restforcer -eq "`"$exe`"")
 
-          Start-Process "$app\unins000.exe" $silent -Wait
-          Assert 'not removed while it runs' (Test-Path "$app\Restforcer.exe")
+          Start-Process $exe
+          Start-Sleep 10
+          Assert 'opening it once more does not install the update' ((Get-Version) -eq '0.0.1')
+          Assert 'and does not stop it' (-not (Compare-Object $before @(Get-Process Restforcer).Id))
 
+          # What a restart of the computer comes to
           Get-Process Restforcer | Stop-Process -Force
           Start-Sleep 3
           Assert 'stopped' (-not (Get-Process Restforcer -ErrorAction Ignore))
-          Start-Process "$app\unins000.exe" $silent -Wait
-          Assert 'removed' (-not (Test-Path $app))
+          $started = (Get-Item "$env:APPDATA\Restforcer\state.json").LastWriteTime
+          Start-Process (Get-ItemProperty $run).Restforcer.Trim('"')
+          Wait-For 'updated at the next start' { (Test-Path $exe) -and (Get-Version) -eq $env:VERSION }
+          Wait-For 'runs again with its guard' { @(Get-Process Restforcer -ErrorAction Ignore).Count -eq 2 }
+          Wait-For 'goes on with its state' { (Get-Item "$env:APPDATA\Restforcer\state.json").LastWriteTime -gt $started }
+          Assert 'still starts with Windows' ((Get-ItemProperty $run).Restforcer -eq "`"$exe`"")
+
+          Start-Process "$root\Update.exe" '--uninstall', '--silent' -Wait
+          Wait-For 'removed' { -not (Test-Path $exe) }
+          Assert 'does not come back' (-not (Get-Process Restforcer -ErrorAction Ignore))
           Assert 'no autostart left' (-not (Get-ItemProperty $run).Restforcer)
           Assert 'no settings left' (-not (Test-Path "$env:APPDATA\Restforcer"))
+          Assert 'not in the list of apps' (-not (Test-Path $uninstall))
 
       - name: Why it failed
         if: failure()
         run: |
-          Get-Process Restforcer -ErrorAction Ignore | Format-List Id, StartTime, MainWindowTitle, Responding
-          Get-ChildItem "$env:APPDATA\Restforcer" -ErrorAction Ignore
+          Get-Process Restforcer, Update -ErrorAction Ignore | Format-List Id, Path, StartTime
+          Get-ChildItem "$env:LOCALAPPDATA\Restforcer", "$env:LOCALAPPDATA\Restforcer\packages", "$env:APPDATA\Restforcer" -ErrorAction Ignore
+          Get-ChildItem "$env:LOCALAPPDATA\Restforcer\*.log", "$env:TEMP\velopack*.log" -ErrorAction Ignore | ForEach-Object { "== $_"; Get-Content $_ -Tail 80 }
           Get-WinEvent -FilterHashtable @{ LogName = 'Application'; ProviderName = '.NET Runtime', 'Application Error' } -MaxEvents 5 -ErrorAction Ignore |
             Format-List TimeCreated, Message
           exit 0
 
       - uses: actions/upload-artifact@v7
         with:
-          name: installer-${{ matrix.arch }}
-          path: artifacts/*-setup-*.exe
+          name: win-${{ matrix.arch }}
+          path: Releases
 
   draft:
     if: github.ref_type == 'tag'
     needs: installer
-    runs-on: ubuntu-latest
+    runs-on: windows-2025
     permissions:
       contents: write
     steps:
       - uses: actions/download-artifact@v8
-        with:
-          merge-multiple: true
-      - run: gh release create "$GITHUB_REF_NAME" *.exe --draft --title "$GITHUB_REF_NAME" --generate-notes --verify-tag
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
+      - run: dotnet tool install -g vpk --version $env:VPK
+      - run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $ErrorActionPreference = 'Stop'
+          foreach ($channel in 'win-x64', 'win-arm64') {
+            vpk upload github -o $channel --channel $channel --repoUrl "https://github.com/$env:GITHUB_REPOSITORY" `
+              --token ${{ github.token }} --tag $env:GITHUB_REF_NAME --releaseName $env:GITHUB_REF_NAME --merge
+          }

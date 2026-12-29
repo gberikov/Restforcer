@@ -48,6 +48,8 @@ public static class Strings
 
     public static string BreakSoonTitle => Get();
     public static string BreakSoonText => Get();
+    public static string UpdateReadyTitle => Get();
+    public static string UpdateReadyText => Get();
     public static string QuitAfterBreak => Get();
     public static string OpenSettings => Get();
     public static string StatusOnBreak => Get();

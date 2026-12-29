@@ -6,6 +6,8 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
   <data name="BreakSoonTitle" xml:space="preserve"><value>Hora da pausa chegando</value></data>
   <data name="BreakSoonText" xml:space="preserve"><value>A tela será bloqueada em {0}. Salve seu trabalho.</value></data>
+  <data name="UpdateReadyTitle" xml:space="preserve"><value>O Restforcer {0} está pronto</value></data>
+  <data name="UpdateReadyText" xml:space="preserve"><value>A nova versão será instalada depois que você reiniciar o computador.</value></data>
   <data name="QuitAfterBreak" xml:space="preserve"><value>_Sair após a próxima pausa</value></data>
   <data name="OpenSettings" xml:space="preserve"><value>_Configurações…</value></data>
   <data name="StatusOnBreak" xml:space="preserve"><value>Em pausa · Tempo restante: {0}</value></data>

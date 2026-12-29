@@ -6,6 +6,8 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
   <data name="BreakSoonTitle" xml:space="preserve"><value>休息時間快到了</value></data>
   <data name="BreakSoonText" xml:space="preserve"><value>螢幕將在 {0}後鎖定，請先儲存您的工作。</value></data>
+  <data name="UpdateReadyTitle" xml:space="preserve"><value>Restforcer {0} 已準備就緒</value></data>
+  <data name="UpdateReadyText" xml:space="preserve"><value>新版本會在電腦重新啟動後安裝。</value></data>
   <data name="QuitAfterBreak" xml:space="preserve"><value>下次休息後結束程式(_Q)</value></data>
   <data name="OpenSettings" xml:space="preserve"><value>設定(_S)…</value></data>
   <data name="StatusOnBreak" xml:space="preserve"><value>休息中，還剩 {0}</value></data>

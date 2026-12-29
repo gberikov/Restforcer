@@ -6,6 +6,8 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
   <data name="BreakSoonTitle" xml:space="preserve"><value>Zbliża się przerwa</value></data>
   <data name="BreakSoonText" xml:space="preserve"><value>Ekran zablokuje się za {0}. Zapisz swoją pracę.</value></data>
+  <data name="UpdateReadyTitle" xml:space="preserve"><value>Restforcer {0} jest gotowy</value></data>
+  <data name="UpdateReadyText" xml:space="preserve"><value>Nowa wersja zainstaluje się po ponownym uruchomieniu komputera.</value></data>
   <data name="QuitAfterBreak" xml:space="preserve"><value>_Zakończ po następnej przerwie</value></data>
   <data name="OpenSettings" xml:space="preserve"><value>_Ustawienia…</value></data>
   <data name="StatusOnBreak" xml:space="preserve"><value>Przerwa, zostało {0}</value></data>

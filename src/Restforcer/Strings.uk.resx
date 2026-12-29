@@ -6,6 +6,8 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
   <data name="BreakSoonTitle" xml:space="preserve"><value>Скоро перерва</value></data>
   <data name="BreakSoonText" xml:space="preserve"><value>Екран заблокується через {0}. Збережіть роботу.</value></data>
+  <data name="UpdateReadyTitle" xml:space="preserve"><value>Restforcer {0} готовий</value></data>
+  <data name="UpdateReadyText" xml:space="preserve"><value>Нова версія встановиться після перезавантаження комп’ютера.</value></data>
   <data name="QuitAfterBreak" xml:space="preserve"><value>_Вийти після наступної перерви</value></data>
   <data name="OpenSettings" xml:space="preserve"><value>_Налаштування…</value></data>
   <data name="StatusOnBreak" xml:space="preserve"><value>Перерва, залишилося {0}</value></data>

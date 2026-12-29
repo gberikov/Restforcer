@@ -11,15 +11,18 @@
     <EnableDefaultApplicationDefinition>false</EnableDefaultApplicationDefinition>
     <ApplicationIcon>app.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>0.1.0</Version>
+    <Version>0.2.0</Version>
     <NeutralLanguage>en</NeutralLanguage>
     <Description>Makes you take breaks: locks the screen, keyboard and mouse on a schedule</Description>
     <!-- WPF0001: the Fluent ThemeMode API is still marked experimental. -->
     <NoWarn>$(NoWarn);WPF0001</NoWarn>
+    <!-- Takes updates from the folder in RESTFORCER_FEED instead of GitHub; the release build tests updating with it -->
+    <DefineConstants Condition="'$(UpdateTest)' == 'true'">$(DefineConstants);UPDATE_TEST</DefineConstants>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="H.NotifyIcon.Wpf" Version="2.4.1" />
+    <PackageReference Include="Velopack" Version="1.2.161" />
     <Resource Include="app.ico" />
     <Resource Include="Fonts\*.ttf" />
     <EmbeddedResource Include="..\..\ideas\*.txt" LogicalName="ideas.%(Filename).txt" />

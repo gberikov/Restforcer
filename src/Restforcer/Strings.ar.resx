@@ -6,6 +6,8 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
   <data name="BreakSoonTitle" xml:space="preserve"><value>اقترب موعد الاستراحة</value></data>
   <data name="BreakSoonText" xml:space="preserve"><value>احفظ عملك. ستُقفل الشاشة بعد {0}</value></data>
+  <data name="UpdateReadyTitle" xml:space="preserve"><value>الإصدار {0} من Restforcer جاهز</value></data>
+  <data name="UpdateReadyText" xml:space="preserve"><value>سيُثبَّت الإصدار الجديد بعد إعادة تشغيل الكمبيوتر.</value></data>
   <data name="QuitAfterBreak" xml:space="preserve"><value>إنهاء بعد الاستراحة التالية(_Q)</value></data>
   <data name="OpenSettings" xml:space="preserve"><value>الإعدادات(_S)…</value></data>
   <data name="StatusOnBreak" xml:space="preserve"><value>استراحة، يتبقى {0}</value></data>

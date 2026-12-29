@@ -6,6 +6,8 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
   <data name="BreakSoonTitle" xml:space="preserve"><value>Bijna pauze</value></data>
   <data name="BreakSoonText" xml:space="preserve"><value>Het scherm wordt over {0} vergrendeld. Sla je werk op.</value></data>
+  <data name="UpdateReadyTitle" xml:space="preserve"><value>Restforcer {0} staat klaar</value></data>
+  <data name="UpdateReadyText" xml:space="preserve"><value>De nieuwe versie wordt geïnstalleerd nadat je de computer opnieuw hebt opgestart.</value></data>
   <data name="QuitAfterBreak" xml:space="preserve"><value>_Afsluiten na de volgende pauze</value></data>
   <data name="OpenSettings" xml:space="preserve"><value>_Instellingen…</value></data>
   <data name="StatusOnBreak" xml:space="preserve"><value>Pauze, nog {0}</value></data>

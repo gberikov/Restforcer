@@ -9,12 +9,15 @@ keyboard and mouse until the break is over. The interface is in 20 languages.
 ## Install
 
 Download the setup from the [latest release](https://github.com/gberikov/Restforcer/releases/latest) and run it:
-`setup-x64` for most computers, `setup-arm64` for the ones with an ARM processor, such as Snapdragon. It needs 64-bit
+`win-x64-Setup` for most computers, `win-arm64-Setup` for the ones with an ARM processor, such as Snapdragon. It needs 64-bit
 Windows 10 or 11, no administrator rights and nothing else.
 
 The setup isn't signed yet, so Windows may warn that it protected your PC: choose "More info", then "Run anyway".
 
-To update, choose "Quit after the next break" in the tray menu, wait for the break to end and run the new setup.
+It updates itself. A new version is downloaded in the background, a notification tells you about it, and it is installed after
+you restart the computer, so it never gets in the way of your work or a break.
+
+Version 0.1.0 can't update itself and has a different setup: [remove](#remove) it first.
 
 ## How it works
 
@@ -50,15 +53,15 @@ Put `artifacts\Restforcer.exe` where it will stay, because Windows will start it
 To try it safely, `dotnet run --project src/Restforcer -- --demo` works for 20 seconds, blocks for 6 and quits.
 
 To release a version, set it in `src/Restforcer/Restforcer.csproj` and push a tag with the same number. GitHub Actions
-builds the setups, tries them out and drafts the release.
+builds the setups, tries installing and updating, and drafts the release. Installed copies get it once you publish it.
 
 ## Suggest an idea
 
 Edit the list of your language in [ideas](ideas) and open a pull request: one idea per line, up to 45
 characters, something to do away from the screen. Installed copies pick up the change within a day or so, without an update.
 
-This download is the only thing the app does online. It requests one text file from GitHub once a day and sends nothing
-about you, though GitHub sees your IP address, as with any download. Offline, the app uses the last list it got or the
+The app goes online for two things only, both on GitHub: this list, once a day, and a new version, a few times a day. It sends
+nothing about you, though GitHub sees your IP address, as with any download. Offline, the app uses the last list it got or the
 built-in one.
 
 ## Translate
@@ -82,5 +85,6 @@ If you built it yourself, delete the exe, the `%APPDATA%\Restforcer` folder and 
 
 ## License
 
-[MIT](LICENSE). The tray icon uses [H.NotifyIcon](https://github.com/HavenDV/H.NotifyIcon), also MIT. The break screen is set in
+[MIT](LICENSE). The tray icon uses [H.NotifyIcon](https://github.com/HavenDV/H.NotifyIcon), and the setup and updates use
+[Velopack](https://github.com/velopack/velopack), both also MIT. The break screen is set in
 [Roboto](https://github.com/googlefonts/roboto-2), under the [Apache License 2.0](src/Restforcer/Fonts/LICENSE.txt).

@@ -14,7 +14,8 @@ namespace Restforcer;
 public partial class App : Application
 {
     private static readonly TimeSpan[] Warnings = [TimeSpan.FromMinutes(2), TimeSpan.FromSeconds(10)];
-    private static readonly TimeSpan SaveEvery = TimeSpan.FromSeconds(30), RefreshIdeasEvery = TimeSpan.FromHours(1);
+    private static readonly TimeSpan SaveEvery = TimeSpan.FromSeconds(30), RefreshIdeasEvery = TimeSpan.FromHours(1),
+        CheckUpdatesEvery = TimeSpan.FromHours(6);
 
     private readonly EventWaitHandle _quit;
     private readonly string _path, _folder;
@@ -28,7 +29,8 @@ public partial class App : Application
     private MenuItem _statusItem = null!, _settingsItem = null!, _quitItem = null!;
     private SettingsWindow? _settingsWindow;
     private Process _guard = null!;
-    private DateTimeOffset _savedAt, _ideasRefreshedAt;
+    private DateTimeOffset _savedAt, _ideasRefreshedAt, _updatesCheckedAt;
+    private volatile string? _downloadedVersion;
     private TimeSpan _left = TimeSpan.MaxValue;
     private bool _blocking;
 
@@ -37,7 +39,7 @@ public partial class App : Application
         _quit = quit;
         _path = Program.Demo
             ? Path.Combine(Path.GetTempPath(), "Restforcer.Demo", "state.json")
-            : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Restforcer", "state.json");
+            : Path.Combine(Program.DataFolder, "state.json");
         _folder = Path.GetDirectoryName(_path)!;
         _state = State.Load(_path);
         Strings.Use(_state.Language);
@@ -54,7 +56,7 @@ public partial class App : Application
         base.OnStartup(e);
         _guard = Program.StartGuard();
 #if !DEBUG
-        using (var run = Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run"))
+        using (var run = Registry.CurrentUser.CreateSubKey(Program.AutostartKey))
             run.SetValue("Restforcer", $"\"{Environment.ProcessPath}\"");
 #endif
         CreateTray();
@@ -82,7 +84,11 @@ public partial class App : Application
 
         var left = status.Until - now;
         UpdateTray(status, left);
-        if (!status.Blocking && !status.InCall) Warn(left);
+        if (!status.Blocking && !status.InCall)
+        {
+            Warn(left);
+            TellAboutUpdate();
+        }
         _left = left;
 
         if (status.Blocking != _blocking || now - _savedAt >= SaveEvery || status.Quit)
@@ -98,6 +104,11 @@ public partial class App : Application
             var language = Strings.CurrentCode();
             // Off this thread: it serves the input hooks, and the first request can stall on finding a proxy
             Task.Run(() => Ideas.RefreshAsync(_folder, language));
+        }
+        if (now - _updatesCheckedAt >= CheckUpdatesEvery)
+        {
+            _updatesCheckedAt = now;
+            Task.Run(async () => _downloadedVersion = await Updates.DownloadAsync() ?? _downloadedVersion);
         }
         if (status.Quit) Quit();
     }
@@ -137,6 +148,18 @@ public partial class App : Application
             WithTaskbar(() => _tray.ShowNotification(Strings.BreakSoonTitle, string.Format(Strings.BreakSoonText, Format(left)),
                 NotificationIcon.Info, sound: false, respectQuietTime: false));
         }
+    }
+
+    private void TellAboutUpdate()
+    {
+        // It doesn't stay in the notification centre, so wait until there is someone to see it
+        if (_downloadedVersion is not { } version || Native.IdleTime() > TimeSpan.FromSeconds(10)) return;
+        WithTaskbar(() =>
+        {
+            _tray.ShowNotification(string.Format(Strings.UpdateReadyTitle, version), Strings.UpdateReadyText,
+                NotificationIcon.Info, sound: false, respectQuietTime: false);
+            _downloadedVersion = null;
+        });
     }
 
     private void CreateTray()

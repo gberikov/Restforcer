@@ -6,6 +6,8 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
   <data name="BreakSoonTitle" xml:space="preserve"><value>ब्रेक होने वाला है</value></data>
   <data name="BreakSoonText" xml:space="preserve"><value>स्क्रीन {0} में लॉक हो जाएगी। अपना काम सहेज लें।</value></data>
+  <data name="UpdateReadyTitle" xml:space="preserve"><value>Restforcer {0} तैयार है</value></data>
+  <data name="UpdateReadyText" xml:space="preserve"><value>कंप्यूटर रीस्टार्ट करने के बाद नया वर्शन इंस्टॉल होगा।</value></data>
   <data name="QuitAfterBreak" xml:space="preserve"><value>अगले ब्रेक के बाद बंद करें(_Q)</value></data>
   <data name="OpenSettings" xml:space="preserve"><value>सेटिंग्स(_S)…</value></data>
   <data name="StatusOnBreak" xml:space="preserve"><value>ब्रेक जारी है, {0} बाकी</value></data>
