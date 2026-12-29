@@ -48,4 +48,4 @@ Choose "Quit after the next break" in the tray menu and wait for the break to en
 ## License
 
 [MIT](LICENSE). The tray icon uses [H.NotifyIcon](https://github.com/HavenDV/H.NotifyIcon), also MIT. The countdown is set in
-[Bebas Neue](https://github.com/dharmatype/Bebas-Neue), under the [SIL Open Font License](src/Restforcer/Fonts/OFL.txt).
+[Roboto](https://github.com/googlefonts/roboto-2), under the [Apache License 2.0](src/Restforcer/Fonts/LICENSE.txt).

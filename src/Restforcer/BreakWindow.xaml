@@ -30,7 +30,7 @@
                 </Ellipse>
                 <StackPanel VerticalAlignment="Center">
                     <Image Source="{StaticResource Cup}" Width="120" Margin="22,0,0,0" />
-                    <TextBlock x:Name="Countdown" FontFamily="/Restforcer;component/Fonts/#Bebas Neue" FontWeight="Bold" FontSize="190"
+                    <TextBlock x:Name="Countdown" FontFamily="/Restforcer;component/Fonts/#Roboto" FontSize="150"
                                Foreground="#F7EFE8" HorizontalAlignment="Center" />
                     <TextBlock x:Name="EndTime" FontSize="30" Foreground="#B3A69B" HorizontalAlignment="Center" Margin="0,0,0,28" />
                 </StackPanel>
