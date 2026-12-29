@@ -2,9 +2,12 @@ using System.Diagnostics;
 using System.IO;
 using System.Media;
 using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media;
 using System.Windows.Threading;
+using H.NotifyIcon;
+using H.NotifyIcon.Core;
 using Microsoft.Win32;
-using Forms = System.Windows.Forms;
 
 namespace Restforcer;
 
@@ -21,8 +24,8 @@ public partial class App : Application
     private readonly List<BreakWindow> _breakWindows = [];
     private readonly InputBlocker _blocker = new();
 
-    private Forms.NotifyIcon _tray = null!;
-    private Forms.ToolStripMenuItem _statusItem = null!, _settingsItem = null!, _quitItem = null!;
+    private TaskbarIcon _tray = null!;
+    private MenuItem _statusItem = null!, _settingsItem = null!, _quitItem = null!;
     private SettingsWindow? _settingsWindow;
     private Process _guard = null!;
     private DateTimeOffset _savedAt;
@@ -92,16 +95,16 @@ public partial class App : Application
 
     private void ShowBreak(DateTimeOffset until, DateTimeOffset now)
     {
-        var screens = Forms.Screen.AllScreens;
+        var screens = Native.Monitors();
         // A monitor was plugged in or out
-        while (_breakWindows.Count > screens.Length)
+        while (_breakWindows.Count > screens.Count)
         {
             _breakWindows[^1].CloseForReal();
             _breakWindows.RemoveAt(_breakWindows.Count - 1);
         }
-        while (_breakWindows.Count < screens.Length) _breakWindows.Add(new BreakWindow(_state.OledFriendly));
+        while (_breakWindows.Count < screens.Count) _breakWindows.Add(new BreakWindow(_state.Active.Break, _state.OledFriendly));
 
-        for (var i = 0; i < screens.Length; i++) _breakWindows[i].Cover(screens[i].Bounds, until, now);
+        for (var i = 0; i < screens.Count; i++) _breakWindows[i].Cover(screens[i], until, now);
         // Low-level hooks get nothing while a window with admin rights has the focus, so take it
         if (!_breakWindows.Any(w => w.IsActive)) _breakWindows[0].Activate();
         _blocker.Block();
@@ -121,46 +124,51 @@ public partial class App : Application
         {
             if (_left <= threshold || left > threshold || left <= TimeSpan.Zero) continue;
             SystemSounds.Exclamation.Play();
-            _tray.ShowBalloonTip(5000, Strings.BreakSoonTitle, string.Format(Strings.BreakSoonText, Format(left)), Forms.ToolTipIcon.Info);
+            _tray.ShowNotification(Strings.BreakSoonTitle, string.Format(Strings.BreakSoonText, Format(left)),
+                NotificationIcon.Info, sound: false, respectQuietTime: false);
         }
     }
 
     private void CreateTray()
     {
-        _statusItem = new Forms.ToolStripMenuItem { Enabled = false };
-        _quitItem = new Forms.ToolStripMenuItem { CheckOnClick = true, Checked = _state.QuitRequested };
+        _statusItem = new MenuItem { IsEnabled = false };
+        _quitItem = new MenuItem { IsCheckable = true, IsChecked = _state.QuitRequested };
         _quitItem.Click += (_, _) =>
         {
-            _state.QuitRequested = _quitItem.Checked;
+            _state.QuitRequested = _quitItem.IsChecked;
             _state.Save(_path);
         };
-        _settingsItem = new Forms.ToolStripMenuItem();
+        _settingsItem = new MenuItem();
         _settingsItem.Click += (_, _) => OpenSettings();
-        var menu = new Forms.ContextMenuStrip();
-        menu.Items.AddRange(_statusItem, new Forms.ToolStripSeparator(), _settingsItem, _quitItem);
+        var menu = new ContextMenu
+        {
+            FontFamily = new FontFamily("Bahnschrift"),
+            Items = { _statusItem, new Separator(), _settingsItem, _quitItem },
+        };
 
         using var icon = GetResourceStream(new Uri("app.ico", UriKind.Relative)).Stream;
-        _tray = new Forms.NotifyIcon
+        _tray = new TaskbarIcon
         {
-            Icon = new System.Drawing.Icon(icon, Forms.SystemInformation.SmallIconSize),
-            ContextMenuStrip = menu,
-            Visible = true,
+            Icon = new System.Drawing.Icon(icon, Native.SmallIconSize, Native.SmallIconSize),
+            ContextMenu = menu,
         };
-        _tray.DoubleClick += (_, _) => OpenSettings();
+        // Efficiency mode would slow the input hooks down, and Windows drops slow hooks
+        _tray.ForceCreate(enablesEfficiencyMode: false);
+        _tray.TrayMouseDoubleClick += (_, _) => OpenSettings();
     }
 
     private void UpdateTray(Status status, TimeSpan left)
     {
-        _statusItem.Text = status switch
+        _statusItem.Header = status switch
         {
             { Blocking: true } => string.Format(Strings.StatusOnBreak, Format(left)),
             { InCall: true } when left <= TimeSpan.Zero => Strings.StatusWaitingForCall,
             _ => string.Format(Strings.StatusNextBreak, Format(left)),
         };
         // Set every time, because the language can change while running
-        _settingsItem.Text = Strings.OpenSettings;
-        _quitItem.Text = Strings.QuitAfterBreak;
-        _tray.Text = "Restforcer: " + _statusItem.Text;
+        _settingsItem.Header = Strings.OpenSettings;
+        _quitItem.Header = Strings.QuitAfterBreak;
+        _tray.ToolTipText = "Restforcer: " + _statusItem.Header;
     }
 
     private void OpenSettings()

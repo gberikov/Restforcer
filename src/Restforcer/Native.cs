@@ -53,6 +53,20 @@ internal static class Native
         return result;
     }
 
+    public static int SmallIconSize => GetSystemMetrics(49);
+
+    /// <summary>Bounds of every monitor, in physical pixels.</summary>
+    public static List<System.Drawing.Rectangle> Monitors()
+    {
+        var result = new List<System.Drawing.Rectangle>();
+        EnumDisplayMonitors(0, 0, (nint _, nint _, ref Rect r, nint _) =>
+        {
+            result.Add(System.Drawing.Rectangle.FromLTRB(r.Left, r.Top, r.Right, r.Bottom));
+            return true;
+        }, 0);
+        return result;
+    }
+
     /// <summary>Hides the window from Alt+Tab and Task View.</summary>
     public static void MakeToolWindow(nint window)
     {
@@ -66,6 +80,14 @@ internal static class Native
         const int topmost = -1;
         const uint noActivate = 0x10;
         SetWindowPos(window, topmost, bounds.X, bounds.Y, bounds.Width, bounds.Height, noActivate);
+    }
+
+    private delegate bool MonitorProc(nint monitor, nint context, ref Rect bounds, nint data);
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct Rect
+    {
+        public int Left, Top, Right, Bottom;
     }
 
     [StructLayout(LayoutKind.Sequential)]
@@ -99,6 +121,7 @@ internal static class Native
 
     [DllImport("user32.dll")] private static extern bool GetLastInputInfo(ref LastInputInfo info);
     [DllImport("user32.dll")] private static extern int GetSystemMetrics(int index);
+    [DllImport("user32.dll")] private static extern bool EnumDisplayMonitors(nint context, nint clip, MonitorProc proc, nint data);
     [DllImport("user32.dll", EntryPoint = "GetWindowLongPtrW")] private static extern nint GetWindowLongPtr(nint window, int index);
     [DllImport("user32.dll", EntryPoint = "SetWindowLongPtrW")] private static extern nint SetWindowLongPtr(nint window, int index, nint value);
     [DllImport("user32.dll")] private static extern bool SetWindowPos(nint window, nint after, int x, int y, int width, int height, uint flags);

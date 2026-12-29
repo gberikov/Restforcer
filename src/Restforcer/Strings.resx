@@ -14,9 +14,11 @@
   <data name="Minutes" xml:space="preserve"><value>{0} min</value></data>
   <data name="Seconds" xml:space="preserve"><value>{0} s</value></data>
   <data name="BreakWindowTitle" xml:space="preserve"><value>Restforcer: break</value></data>
-  <data name="TakeBreak" xml:space="preserve"><value>Take a break</value></data>
-  <data name="Until" xml:space="preserve"><value>until {0:HH:mm}</value></data>
+  <data name="Until" xml:space="preserve"><value>Take a break until {0:HH:mm}</value></data>
   <data name="SettingsTitle" xml:space="preserve"><value>Restforcer settings</value></data>
+  <data name="SectionBreaks" xml:space="preserve"><value>Breaks</value></data>
+  <data name="SectionCalls" xml:space="preserve"><value>Calls</value></data>
+  <data name="SectionAppearance" xml:space="preserve"><value>Appearance</value></data>
   <data name="Schedule" xml:space="preserve"><value>_Work and break</value></data>
   <data name="ScheduleItem" xml:space="preserve"><value>{0} minutes of work, {1} minutes of rest</value></data>
   <data name="WhenToBreak" xml:space="preserve"><value>When to start a break</value></data>
@@ -27,9 +29,10 @@
   <data name="ClockHint50" xml:space="preserve"><value>Breaks at :50 of every hour</value></data>
   <data name="ClockHint100" xml:space="preserve"><value>Breaks every two hours: 09:40, 11:40, 13:40 and so on</value></data>
   <data name="CallApps" xml:space="preserve"><value>Call _apps, one per line</value></data>
+  <data name="CallsHint" xml:space="preserve"><value>While one of them is using the microphone, the break waits.</value></data>
   <data name="MicrophoneUsed" xml:space="preserve"><value>Using the microphone now: {0}</value></data>
   <data name="MicrophoneFree" xml:space="preserve"><value>Nothing is using the microphone now. To find an app's name, open this window during a call.</value></data>
-  <data name="AppliesAfterBreak" xml:space="preserve"><value>Break and call settings take effect after the next break. The language and OLED mode change at once.</value></data>
+  <data name="AppliesAfterBreak" xml:space="preserve"><value>Changes on this page take effect after the next break.</value></data>
   <data name="AppliesAtOnce" xml:space="preserve"><value>This first time, settings apply at once. Later changes will wait until the next break is over.</value></data>
   <data name="Language" xml:space="preserve"><value>_Language</value></data>
   <data name="LanguageOfWindows" xml:space="preserve"><value>Same as Windows</value></data>

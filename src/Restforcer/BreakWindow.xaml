@@ -3,13 +3,38 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:Restforcer"
         Title="{x:Static local:Strings.BreakWindowTitle}"
-        FontFamily="/Restforcer;component/Fonts/#Inter"
+        FontFamily="Bahnschrift"
         WindowStyle="None" ResizeMode="NoResize" ShowInTaskbar="False" Topmost="True"
-        WindowStartupLocation="Manual" Background="#0E1512" Cursor="None">
-    <StackPanel x:Name="Info" HorizontalAlignment="Center" VerticalAlignment="Center">
-        <TextBlock Text="{x:Static local:Strings.TakeBreak}" FontSize="28" Foreground="#8FA89B" HorizontalAlignment="Center" />
-        <TextBlock x:Name="Countdown" FontSize="160" FontWeight="Light" Foreground="#E6F2EB"
-                   HorizontalAlignment="Center" Typography.NumeralAlignment="Tabular" />
-        <TextBlock x:Name="EndTime" FontSize="28" Foreground="#8FA89B" HorizontalAlignment="Center" />
-    </StackPanel>
+        WindowStartupLocation="Manual" Background="#151210" Cursor="None">
+    <Window.Resources>
+        <ResourceDictionary Source="/Restforcer;component/Cup.xaml" />
+    </Window.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="4*" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <!-- Scales with the monitor -->
+        <Viewbox x:Name="Info" Grid.Row="1" HorizontalAlignment="Center">
+            <Grid Width="560" Height="560">
+                <Ellipse Stroke="#2E2723" StrokeThickness="28" />
+                <!-- The time left. Mirrored, so the gap grows clockwise from the top, like a clock hand -->
+                <Ellipse x:Name="Ring" Stroke="#FF7A30" StrokeThickness="28" StrokeDashCap="Round" RenderTransformOrigin="0.5,0.5">
+                    <Ellipse.RenderTransform>
+                        <TransformGroup>
+                            <RotateTransform Angle="-90" />
+                            <ScaleTransform ScaleX="-1" />
+                        </TransformGroup>
+                    </Ellipse.RenderTransform>
+                </Ellipse>
+                <StackPanel VerticalAlignment="Center">
+                    <Image Source="{StaticResource Cup}" Width="96" Margin="14,0,0,0" />
+                    <TextBlock x:Name="Countdown" FontSize="140" FontWeight="Light" Foreground="#F7EFE8" HorizontalAlignment="Center"
+                               Typography.NumeralAlignment="Tabular" />
+                    <TextBlock x:Name="EndTime" FontSize="30" Foreground="#B3A69B" HorizontalAlignment="Center" Margin="0,0,0,28" />
+                </StackPanel>
+            </Grid>
+        </Viewbox>
+    </Grid>
 </Window>

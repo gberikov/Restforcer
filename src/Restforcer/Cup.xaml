@@ -1,0 +1,27 @@
+<!-- The app's logo. app.ico is rendered from it -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <LinearGradientBrush x:Key="CupBody" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#FF9A56" />
+        <GradientStop Offset="1" Color="#F2560C" />
+    </LinearGradientBrush>
+    <DrawingImage x:Key="Cup">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0,0H256V256H0Z" />
+                <GeometryDrawing Geometry="M186,86H204C230,86 240,104 240,122C240,146 224,162 198,162H180">
+                    <GeometryDrawing.Pen>
+                        <Pen Brush="{StaticResource CupBody}" Thickness="24" />
+                    </GeometryDrawing.Pen>
+                </GeometryDrawing>
+                <GeometryDrawing Brush="{StaticResource CupBody}"
+                                 Geometry="M12,54Q12,36 30,36H176Q194,36 194,54V146C194,196 164,222 122,222H84C42,222 12,196 12,146Z" />
+                <GeometryDrawing Brush="White" Geometry="M126,66L56,140H98L82,194L152,118H110Z">
+                    <GeometryDrawing.Pen>
+                        <Pen Brush="White" Thickness="10" LineJoin="Round" />
+                    </GeometryDrawing.Pen>
+                </GeometryDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+</ResourceDictionary>

@@ -22,6 +22,13 @@ public partial class SettingsWindow : Window
         _state = state;
         _save = save;
 
+        Sections.SelectionChanged += (_, _) =>
+        {
+            for (var i = 0; i < Pages.Children.Count; i++)
+                Pages.Children[i].Visibility = i == Sections.SelectedIndex ? Visibility.Visible : Visibility.Collapsed;
+        };
+        Sections.SelectedIndex = 0;
+
         var settings = state.Pending ?? state.Active;
         Schedule.SelectionChanged += (_, _) => ClockHint.Text = Schedules[Schedule.SelectedIndex].Clock;
         Schedule.ItemsSource = Schedules.Select(s => string.Format(Strings.ScheduleItem, s.Work, s.Break)).ToArray();
@@ -39,7 +46,7 @@ public partial class SettingsWindow : Window
         Recording.Text = recording.Count > 0
             ? string.Format(Strings.MicrophoneUsed, string.Join(", ", recording))
             : Strings.MicrophoneFree;
-        Note.Text = state.Configured
+        BreaksNote.Text = CallsNote.Text = state.Configured
             ? Strings.AppliesAfterBreak
             : Strings.AppliesAtOnce;
     }

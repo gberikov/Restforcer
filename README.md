@@ -47,5 +47,4 @@ Choose "Quit after the next break" in the tray menu and wait for the break to en
 
 ## License
 
-[MIT](LICENSE). The bundled [Inter](https://rsms.me/inter/) font is under the
-[SIL Open Font License](src/Restforcer/Fonts/OFL.txt).
+[MIT](LICENSE). The tray icon uses [H.NotifyIcon](https://github.com/HavenDV/H.NotifyIcon), also MIT.

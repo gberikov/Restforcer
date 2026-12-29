@@ -3,32 +3,74 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:Restforcer"
         Title="{x:Static local:Strings.SettingsTitle}" Icon="app.ico"
-        FontFamily="/Restforcer;component/Fonts/#Inter"
-        Width="460" SizeToContent="Height" ResizeMode="NoResize" WindowStartupLocation="CenterScreen">
-    <StackPanel Margin="24">
-        <Label Target="{Binding ElementName=Schedule}" Content="{x:Static local:Strings.Schedule}" Padding="0,0,0,6" />
-        <ComboBox x:Name="Schedule" HorizontalAlignment="Stretch" />
-
-        <TextBlock Text="{x:Static local:Strings.WhenToBreak}" Margin="0,20,0,2" />
-        <RadioButton x:Name="IdleCounting" Content="{x:Static local:Strings.IdleCounting}" />
-        <TextBlock Text="{x:Static local:Strings.IdleHint}" FontSize="12" Opacity="0.7" Margin="28,0,0,0" TextWrapping="Wrap" />
-        <RadioButton x:Name="ClockCounting" Content="{x:Static local:Strings.ClockCounting}" />
-        <TextBlock x:Name="ClockHint" FontSize="12" Opacity="0.7" Margin="28,0,0,0" TextWrapping="Wrap" />
-
-        <Label Target="{Binding ElementName=CallApps}" Content="{x:Static local:Strings.CallApps}" Margin="0,20,0,0" Padding="0,0,0,6" />
-        <TextBox x:Name="CallApps" Height="130" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" />
-        <TextBlock x:Name="Recording" FontSize="12" Opacity="0.7" Margin="0,6,0,0" TextWrapping="Wrap" />
-
-        <Label Target="{Binding ElementName=LanguageChoice}" Content="{x:Static local:Strings.Language}" Margin="0,20,0,0" Padding="0,0,0,6" />
-        <ComboBox x:Name="LanguageChoice" HorizontalAlignment="Stretch" />
-
-        <CheckBox x:Name="OledFriendly" Content="{x:Static local:Strings.OledFriendly}" Margin="0,16,0,0" />
-        <TextBlock Text="{x:Static local:Strings.OledHint}" FontSize="12" Opacity="0.7" Margin="28,0,0,0" TextWrapping="Wrap" />
-
-        <TextBlock x:Name="Note" Margin="0,20,0,0" TextWrapping="Wrap" />
-        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
-            <Button Content="{x:Static local:Strings.Cancel}" IsCancel="True" Click="Cancel" MinWidth="96" Margin="0,0,8,0" />
-            <Button Content="{x:Static local:Strings.Save}" IsDefault="True" Click="Save" MinWidth="96" />
+        FontFamily="Bahnschrift" FontSize="15"
+        Width="700" Height="470" ResizeMode="NoResize" WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <Style x:Key="Hint" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Opacity" Value="0.7" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style x:Key="Glyph" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe Fluent Icons, Segoe MDL2 Assets" />
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="Foreground" Value="#F0702A" />
+            <Setter Property="Margin" Value="0,0,12,0" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+    </Window.Resources>
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="24,12,24,20">
+            <Button Content="{x:Static local:Strings.Cancel}" IsCancel="True" Click="Cancel" MinWidth="104" Margin="0,0,8,0" />
+            <Button Content="{x:Static local:Strings.Save}" IsDefault="True" Click="Save" MinWidth="104" />
         </StackPanel>
-    </StackPanel>
+
+        <ListBox x:Name="Sections" DockPanel.Dock="Left" Width="190" Margin="12,16,0,0" BorderThickness="0" Background="Transparent">
+            <ListBoxItem AutomationProperties.Name="{x:Static local:Strings.SectionBreaks}">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource Glyph}" Text="&#xE916;" />
+                    <TextBlock Text="{x:Static local:Strings.SectionBreaks}" />
+                </StackPanel>
+            </ListBoxItem>
+            <ListBoxItem AutomationProperties.Name="{x:Static local:Strings.SectionCalls}">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource Glyph}" Text="&#xE717;" />
+                    <TextBlock Text="{x:Static local:Strings.SectionCalls}" />
+                </StackPanel>
+            </ListBoxItem>
+            <ListBoxItem AutomationProperties.Name="{x:Static local:Strings.SectionAppearance}">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource Glyph}" Text="&#xE790;" />
+                    <TextBlock Text="{x:Static local:Strings.SectionAppearance}" />
+                </StackPanel>
+            </ListBoxItem>
+        </ListBox>
+
+        <!-- One page per item of Sections, in the same order -->
+        <Grid x:Name="Pages" Margin="24,20,24,0">
+            <DockPanel LastChildFill="False">
+                <Label DockPanel.Dock="Top" Target="{Binding ElementName=Schedule}" Content="{x:Static local:Strings.Schedule}" Padding="0,0,0,6" />
+                <ComboBox x:Name="Schedule" DockPanel.Dock="Top" HorizontalAlignment="Stretch" />
+                <TextBlock DockPanel.Dock="Top" Text="{x:Static local:Strings.WhenToBreak}" Margin="0,24,0,2" />
+                <RadioButton x:Name="IdleCounting" DockPanel.Dock="Top" Content="{x:Static local:Strings.IdleCounting}" />
+                <TextBlock DockPanel.Dock="Top" Style="{StaticResource Hint}" Text="{x:Static local:Strings.IdleHint}" Margin="28,0,0,6" />
+                <RadioButton x:Name="ClockCounting" DockPanel.Dock="Top" Content="{x:Static local:Strings.ClockCounting}" />
+                <TextBlock x:Name="ClockHint" DockPanel.Dock="Top" Style="{StaticResource Hint}" Margin="28,0,0,0" />
+                <TextBlock x:Name="BreaksNote" DockPanel.Dock="Bottom" Style="{StaticResource Hint}" />
+            </DockPanel>
+            <DockPanel>
+                <Label DockPanel.Dock="Top" Target="{Binding ElementName=CallApps}" Content="{x:Static local:Strings.CallApps}" Padding="0" />
+                <TextBlock DockPanel.Dock="Top" Style="{StaticResource Hint}" Text="{x:Static local:Strings.CallsHint}" Margin="0,2,0,8" />
+                <TextBlock x:Name="CallsNote" DockPanel.Dock="Bottom" Style="{StaticResource Hint}" Margin="0,12,0,0" />
+                <TextBlock x:Name="Recording" DockPanel.Dock="Bottom" Style="{StaticResource Hint}" Margin="0,8,0,0" />
+                <TextBox x:Name="CallApps" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" />
+            </DockPanel>
+            <StackPanel>
+                <Label Target="{Binding ElementName=LanguageChoice}" Content="{x:Static local:Strings.Language}" Padding="0,0,0,6" />
+                <ComboBox x:Name="LanguageChoice" HorizontalAlignment="Stretch" />
+                <CheckBox x:Name="OledFriendly" Content="{x:Static local:Strings.OledFriendly}" Margin="0,24,0,0" />
+                <TextBlock Style="{StaticResource Hint}" Text="{x:Static local:Strings.OledHint}" Margin="28,0,0,0" />
+            </StackPanel>
+        </Grid>
+    </DockPanel>
 </Window>

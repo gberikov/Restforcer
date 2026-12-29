@@ -18,9 +18,13 @@ public partial class BreakWindow : Window
     private double _opacity = AwakeOpacity;
     private DateTimeOffset _dimAt, _moveAt;
 
-    public BreakWindow(bool oledFriendly)
+    private readonly TimeSpan _length;
+
+    /// <param name="length">A whole break, which is a full ring; after a call only a part of it may be left.</param>
+    public BreakWindow(TimeSpan length, bool oledFriendly)
     {
         InitializeComponent();
+        _length = length;
         _oledFriendly = oledFriendly;
         if (!oledFriendly) return;
         Background = Brushes.Black;
@@ -51,6 +55,10 @@ public partial class BreakWindow : Window
     {
         var left = TimeSpan.FromSeconds(Math.Ceiling((until - now).TotalSeconds));
         Countdown.Text = $"{(int)left.TotalMinutes}:{left.Seconds:00}";
+        var share = Math.Clamp((until - now) / _length, 0, 1);
+        // Dashes are measured in stroke widths
+        var around = Math.PI * (560 - Ring.StrokeThickness) / Ring.StrokeThickness;
+        Ring.StrokeDashArray = [share * around, around];
         EndTime.Text = string.Format(Strings.Until, until.LocalDateTime);
 
         if (_oledFriendly) ProtectPixels(now);

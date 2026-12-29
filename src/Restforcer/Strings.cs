@@ -31,9 +31,11 @@ public static class Strings
     public static string Minutes => Get();
     public static string Seconds => Get();
     public static string BreakWindowTitle => Get();
-    public static string TakeBreak => Get();
     public static string Until => Get();
     public static string SettingsTitle => Get();
+    public static string SectionBreaks => Get();
+    public static string SectionCalls => Get();
+    public static string SectionAppearance => Get();
     public static string Schedule => Get();
     public static string ScheduleItem => Get();
     public static string WhenToBreak => Get();
@@ -44,6 +46,7 @@ public static class Strings
     public static string ClockHint50 => Get();
     public static string ClockHint100 => Get();
     public static string CallApps => Get();
+    public static string CallsHint => Get();
     public static string MicrophoneUsed => Get();
     public static string MicrophoneFree => Get();
     public static string AppliesAfterBreak => Get();
