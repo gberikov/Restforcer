@@ -29,7 +29,7 @@
                     </Ellipse.RenderTransform>
                 </Ellipse>
                 <StackPanel VerticalAlignment="Center">
-                    <Image Source="{StaticResource Cup}" Width="96" Margin="14,0,0,0" />
+                    <Image Source="{StaticResource Cup}" Width="120" Margin="22,0,0,0" />
                     <TextBlock x:Name="Countdown" FontSize="140" FontWeight="Light" Foreground="#F7EFE8" HorizontalAlignment="Center"
                                Typography.NumeralAlignment="Tabular" />
                     <TextBlock x:Name="EndTime" FontSize="30" Foreground="#B3A69B" HorizontalAlignment="Center" Margin="0,0,0,28" />
