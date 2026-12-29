@@ -1,4 +1,4 @@
-# Push a tag such as 0.1.0 to get a draft release with the installer. A manual run only builds and tests it.
+# Push a tag such as 0.1.0 to get a draft release with the installers. A manual run only builds and tests it.
 name: Release
 on:
   push:
@@ -6,11 +6,18 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   installer:
-    runs-on: windows-2025
+    strategy:
+      matrix:
+        include:
+          - { arch: x64, os: windows-2025 }
+          - { arch: arm64, os: windows-11-arm }
+    runs-on: ${{ matrix.os }}
+    env:
+      ARCH: ${{ matrix.arch }}
     steps:
       - uses: actions/checkout@v7
 
@@ -25,9 +32,9 @@ jobs:
       - run: dotnet test
 
       # With .NET inside, so that nothing else has to be installed
-      - run: dotnet publish src/Restforcer -c Release -r win-x64 --self-contained -p:DebugType=none -o artifacts/app
+      - run: dotnet publish src/Restforcer -c Release -r win-$env:ARCH --self-contained -p:DebugType=none -o artifacts/app
 
-      - run: iscc /DVersion=$env:VERSION installer/Restforcer.iss
+      - run: iscc /DVersion=$env:VERSION /DArch=$env:ARCH installer/Restforcer.iss
 
       - name: Install, run and remove it
         run: |
@@ -37,7 +44,7 @@ jobs:
           $silent = '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART'
           function Assert($what, $ok) { if ($ok) { "ok: $what" } else { throw "FAILED: $what" } }
 
-          Start-Process "artifacts\Restforcer-$env:VERSION-setup.exe" $silent -Wait
+          Start-Process "artifacts\Restforcer-$env:VERSION-setup-$env:ARCH.exe" $silent -Wait
           Assert 'installed' (Test-Path "$app\Restforcer.exe")
           Assert 'in the Start menu' (Test-Path "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Restforcer.lnk")
 
@@ -60,11 +67,20 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: installer
-          path: artifacts/*-setup.exe
+          name: installer-${{ matrix.arch }}
+          path: artifacts/*-setup-*.exe
 
-      - name: Draft the release
-        if: github.ref_type == 'tag'
+  draft:
+    if: github.ref_type == 'tag'
+    needs: installer
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          merge-multiple: true
+      - run: gh release create "$GITHUB_REF_NAME" *.exe --draft --title "$GITHUB_REF_NAME" --generate-notes --verify-tag
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create $env:VERSION "artifacts/Restforcer-$env:VERSION-setup.exe" --draft --title $env:VERSION --generate-notes --verify-tag
+          GH_REPO: ${{ github.repository }}

@@ -8,8 +8,9 @@ keyboard and mouse until the break is over. The interface is in 20 languages.
 
 ## Install
 
-Download the setup from the [latest release](https://github.com/gberikov/Restforcer/releases/latest) and run it. It needs
-64-bit Windows 10 or 11, no administrator rights and nothing else.
+Download the setup from the [latest release](https://github.com/gberikov/Restforcer/releases/latest) and run it:
+`setup-x64` for most computers, `setup-arm64` for the ones with an ARM processor, such as Snapdragon. It needs 64-bit
+Windows 10 or 11, no administrator rights and nothing else.
 
 The setup isn't signed yet, so Windows may warn that it protected your PC: choose "More info", then "Run anyway".
 
@@ -49,7 +50,7 @@ Put `artifacts\Restforcer.exe` where it will stay, because Windows will start it
 To try it safely, `dotnet run --project src/Restforcer -- --demo` works for 20 seconds, blocks for 6 and quits.
 
 To release a version, set it in `src/Restforcer/Restforcer.csproj` and push a tag with the same number. GitHub Actions
-builds the setup, tries it out and drafts the release.
+builds the setups, tries them out and drafts the release.
 
 ## Suggest an idea
 

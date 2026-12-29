@@ -1,6 +1,6 @@
-; Built by .github/workflows/release.yml, which passes /DVersion and puts the app into artifacts\app
-#ifndef Version
-  #error Pass the version: iscc /DVersion=0.1.0 installer\Restforcer.iss
+; Built by .github/workflows/release.yml, which passes /DVersion and /DArch (x64 or arm64) and puts the app into artifacts\app
+#if !Defined(Version) || !Defined(Arch)
+  #error Run it as: iscc /DVersion=0.1.0 /DArch=x64 installer\Restforcer.iss
 #endif
 
 ; Languages the installed Inno Setup doesn't have fall back to English
@@ -22,15 +22,15 @@ PrivilegesRequired=lowest
 DefaultDirName={autopf}\Restforcer
 DisableProgramGroupPage=yes
 DisableDirPage=yes
-ArchitecturesAllowed=x64compatible
-ArchitecturesInstallIn64BitMode=x64compatible
+ArchitecturesAllowed={#Arch == "x64" ? "x64compatible" : Arch}
+ArchitecturesInstallIn64BitMode={#Arch == "x64" ? "x64compatible" : Arch}
 MinVersion=10.0
 ; Neither an update nor removal is a way out of a break: the app has to quit first
 AppMutex=Restforcer.Running
 CloseApplications=no
 SourceDir=..
 OutputDir=artifacts
-OutputBaseFilename=Restforcer-{#Version}-setup
+OutputBaseFilename=Restforcer-{#Version}-setup-{#Arch}
 LicenseFile=LICENSE
 SetupIconFile=src\Restforcer\app.ico
 UninstallDisplayIcon={app}\Restforcer.exe
