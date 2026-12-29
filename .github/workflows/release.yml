@@ -51,10 +51,6 @@ jobs:
           Start-Process "$app\Restforcer.exe"
           Start-Sleep 15
           Assert 'runs with its guard' (@(Get-Process Restforcer).Count -eq 2)
-          Get-Process explorer -ErrorAction Ignore | Format-Table Id, StartTime
-          if (-not (Get-Process explorer -ErrorAction Ignore)) { Start-Process explorer; Start-Sleep 30 }
-          Get-Process explorer, Restforcer -ErrorAction Ignore | Format-Table Id, ProcessName, StartTime
-          Get-ItemProperty 'HKCU:\Control Panel\NotifyIconSettings\*' -ErrorAction Ignore | Format-Table ExecutablePath, InitialTooltip
           Assert 'starts with Windows' ((Get-ItemProperty $run).Restforcer -eq "`"$app\Restforcer.exe`"")
           Assert 'saves its state' (Test-Path "$env:APPDATA\Restforcer\state.json")
 
