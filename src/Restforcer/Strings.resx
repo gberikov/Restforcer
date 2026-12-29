@@ -49,7 +49,7 @@
   <data name="AppliesAfterBreak" xml:space="preserve"><value>Changes on this page take effect after the next break.</value></data>
   <data name="AppliesAtOnce" xml:space="preserve"><value>This first time, settings apply at once. Later changes will wait until the next break is over.</value></data>
   <data name="Language" xml:space="preserve"><value>_Language</value></data>
-  <data name="LanguageOfWindows" xml:space="preserve"><value>Same as Windows</value></data>
+  <data name="LanguageOfWindows" xml:space="preserve"><value>Same as the system</value></data>
   <data name="OledFriendly" xml:space="preserve"><value>OLED-friendly break screen</value></data>
   <data name="OledHint" xml:space="preserve"><value>Black background and dim text that moves once a minute. Moving the mouse makes it brighter for a moment.</value></data>
   <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
