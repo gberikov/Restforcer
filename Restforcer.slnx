@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Restforcer/Restforcer.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Restforcer.Tests/Restforcer.Tests.csproj" />
+  </Folder>
+</Solution>

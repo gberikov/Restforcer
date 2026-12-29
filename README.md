@@ -1,0 +1,42 @@
+# Restforcer
+
+A Windows tray app that makes you take breaks. When it's time to rest, it covers every monitor and blocks the
+keyboard and mouse until the break is over. The interface is in Russian.
+
+> **There is no way out of a break.** No skip, no postpone, no emergency exit. You get a warning 2 minutes and
+> 10 seconds before: save your work.
+
+## How it works
+
+- **Schedules:** 25/5, 50/10 or 100/20 minutes of work and rest.
+- **Two ways to count:** after continuous work, where time away from the computer counts as rest, or strictly by the
+  clock (50/10 breaks at :50 of every hour).
+- **Calls are not interrupted.** While an app from your list is using the microphone, the break waits. The list has
+  Zoom, Teams, browsers, Telegram, WhatsApp, Discord and Slack, and you can edit it.
+- **Changes wait.** New settings and "quit" take effect after the next break. Only the first setup applies at once.
+- **It comes back.** Killing the process or rebooting doesn't end a break. The app starts with Windows.
+
+It doesn't need administrator rights, so it can't block Ctrl+Alt+Del or Win+L, and ending both of its processes in
+Task Manager stops it. It is there to help you keep your own rule, not to lock down someone else's computer.
+
+## Build
+
+Needs Windows 10 or 11 and the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
+
+```powershell
+dotnet publish src/Restforcer -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o artifacts
+```
+
+Put `artifacts\Restforcer.exe` where it will stay, because Windows will start it from there, and run it.
+
+To try it safely, `dotnet run --project src/Restforcer -- --demo` works for 20 seconds, blocks for 6 and quits.
+
+## Remove
+
+Choose "Выйти после перерыва" in the tray menu and wait for the break to end. Then delete the exe, the
+`%APPDATA%\Restforcer` folder and the `Restforcer` value in
+`HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run`.
+
+## License
+
+[MIT](LICENSE)
