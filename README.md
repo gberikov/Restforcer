@@ -13,6 +13,8 @@ keyboard and mouse until the break is over. The interface is in English or Russi
   clock (50/10 breaks at :50 of every hour).
 - **Calls are not interrupted.** While an app from your list is using the microphone, the break waits. The list has
   Zoom, Teams, browsers, Telegram, WhatsApp, Discord and Slack, and you can edit it.
+- **Ideas for the break.** Below the countdown there is a new suggestion every minute: water the plants, stretch, call
+  a friend.
 - **OLED-friendly mode.** The break screen is black, and its dim text moves once a minute. Moving the mouse makes the
   text brighter for a few seconds.
 - **Changes wait.** New settings and "quit" take effect after the next break. Only the first setup, the

@@ -61,6 +61,8 @@ public partial class BreakWindow : Window
         Ring.StrokeDashArray = [share * around, around];
         EndTime.Text = string.Format(Strings.Until, until.LocalDateTime);
 
+        Idea.Text = PickIdea(Strings.Ideas.Split('\n', StringSplitOptions.TrimEntries), until, left);
+
         if (_oledFriendly) ProtectPixels(now);
 
         var handle = new WindowInteropHelper(this).EnsureHandle();
@@ -71,6 +73,13 @@ public partial class BreakWindow : Window
             Show();
         }
         Native.PinTopmost(handle, bounds);
+    }
+
+    /// <summary>A new idea every minute, without repeats in a break. Seeded, so all monitors show the same one.</summary>
+    public static string PickIdea(string[] ideas, DateTimeOffset until, TimeSpan left)
+    {
+        new Random(until.GetHashCode()).Shuffle(ideas);
+        return ideas[(int)left.TotalMinutes % ideas.Length];
     }
 
     private void ProtectPixels(DateTimeOffset now)

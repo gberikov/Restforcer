@@ -32,6 +32,8 @@ public static class Strings
     public static string Seconds => Get();
     public static string BreakWindowTitle => Get();
     public static string Until => Get();
+    /// <summary>What to do during a break, one idea per line.</summary>
+    public static string Ideas => Get();
     public static string SettingsTitle => Get();
     public static string SectionBreaks => Get();
     public static string SectionCalls => Get();
