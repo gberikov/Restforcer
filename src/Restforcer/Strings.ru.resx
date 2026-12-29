@@ -29,8 +29,10 @@
   <data name="CallApps" xml:space="preserve"><value>_Приложения для звонков, по одному в строке</value></data>
   <data name="MicrophoneUsed" xml:space="preserve"><value>Сейчас микрофон занимают: {0}</value></data>
   <data name="MicrophoneFree" xml:space="preserve"><value>Сейчас микрофон никто не занимает. Чтобы узнать имя приложения, откройте это окно во время звонка.</value></data>
-  <data name="AppliesAfterBreak" xml:space="preserve"><value>Изменения вступят в силу после ближайшего перерыва.</value></data>
+  <data name="AppliesAfterBreak" xml:space="preserve"><value>Изменения вступят в силу после ближайшего перерыва. Язык сменится сразу.</value></data>
   <data name="AppliesAtOnce" xml:space="preserve"><value>Сейчас настройки применятся сразу. В следующий раз изменения будут ждать конца ближайшего перерыва.</value></data>
+  <data name="Language" xml:space="preserve"><value>_Язык</value></data>
+  <data name="LanguageOfWindows" xml:space="preserve"><value>Как в Windows</value></data>
   <data name="Cancel" xml:space="preserve"><value>Отмена</value></data>
   <data name="Save" xml:space="preserve"><value>Сохранить</value></data>
 </root>

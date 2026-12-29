@@ -44,6 +44,9 @@ public sealed class State
     /// <summary>Saved settings waiting for the next break to end.</summary>
     public Settings? Pending { get; set; }
 
+    /// <summary>One of <see cref="Strings.Languages"/>, or null to follow Windows.</summary>
+    public string? Language { get; set; }
+
     /// <summary>False until the user saves settings for the first time; the first save applies at once.</summary>
     public bool Configured { get; set; }
 

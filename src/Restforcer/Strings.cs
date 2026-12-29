@@ -1,15 +1,25 @@
+using System.Globalization;
 using System.Resources;
 using System.Runtime.CompilerServices;
 
 namespace Restforcer;
 
 /// <summary>
-/// Interface texts in the Windows display language. English is in Strings.resx and is the fallback;
-/// to add a language, translate a copy named Strings.&lt;code&gt;.resx.
+/// Interface texts. English is in Strings.resx and is the fallback; to add a language, translate a copy named
+/// Strings.&lt;code&gt;.resx and add the code to <see cref="Languages"/>.
 /// </summary>
 public static class Strings
 {
     public static readonly ResourceManager Resources = new("Restforcer.Strings", typeof(Strings).Assembly);
+
+    public static readonly string[] Languages = ["en", "ru"];
+
+    // Not CurrentUICulture: WPF restores that after each event handler
+    private static CultureInfo? _culture;
+
+    /// <summary>Switches the language; null or an unknown code means the Windows display language.</summary>
+    public static void Use(string? language) =>
+        _culture = Languages.Contains(language) ? new CultureInfo(language!) : null;
 
     public static string BreakSoonTitle => Get();
     public static string BreakSoonText => Get();
@@ -38,8 +48,10 @@ public static class Strings
     public static string MicrophoneFree => Get();
     public static string AppliesAfterBreak => Get();
     public static string AppliesAtOnce => Get();
+    public static string Language => Get();
+    public static string LanguageOfWindows => Get();
     public static string Cancel => Get();
     public static string Save => Get();
 
-    private static string Get([CallerMemberName] string name = "") => Resources.GetString(name)!;
+    private static string Get([CallerMemberName] string name = "") => Resources.GetString(name, _culture)!;
 }

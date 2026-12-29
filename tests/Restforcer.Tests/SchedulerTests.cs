@@ -171,9 +171,11 @@ public class SchedulerTests
         var path = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName(), "state.json");
         _state.BreakEnd = At(5);
         _state.Pending = Clock(25, 5);
+        _state.Language = "ru";
         _state.Save(path);
         var loaded = State.Load(path);
         Assert.Equal(_state.BreakEnd, loaded.BreakEnd);
+        Assert.Equal("ru", loaded.Language);
         Assert.Equal(_state.Pending.Work, loaded.Pending!.Work);
         Assert.Equal(Counting.Clock, loaded.Pending.Counting);
 

@@ -22,7 +22,7 @@ public partial class App : Application
     private readonly InputBlocker _blocker = new();
 
     private Forms.NotifyIcon _tray = null!;
-    private Forms.ToolStripMenuItem _statusItem = null!, _quitItem = null!;
+    private Forms.ToolStripMenuItem _statusItem = null!, _settingsItem = null!, _quitItem = null!;
     private SettingsWindow? _settingsWindow;
     private Process _guard = null!;
     private DateTimeOffset _savedAt;
@@ -36,6 +36,7 @@ public partial class App : Application
             ? Path.Combine(Path.GetTempPath(), "Restforcer.Demo", "state.json")
             : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Restforcer", "state.json");
         _state = State.Load(_path);
+        Strings.Use(_state.Language);
         if (Program.Demo)
         {
             _state.Active = _state.Active with { Work = TimeSpan.FromSeconds(20), Break = TimeSpan.FromSeconds(6) };
@@ -126,15 +127,16 @@ public partial class App : Application
     private void CreateTray()
     {
         _statusItem = new Forms.ToolStripMenuItem { Enabled = false };
-        _quitItem = new Forms.ToolStripMenuItem(Strings.QuitAfterBreak) { CheckOnClick = true, Checked = _state.QuitRequested };
+        _quitItem = new Forms.ToolStripMenuItem { CheckOnClick = true, Checked = _state.QuitRequested };
         _quitItem.Click += (_, _) =>
         {
             _state.QuitRequested = _quitItem.Checked;
             _state.Save(_path);
         };
+        _settingsItem = new Forms.ToolStripMenuItem();
+        _settingsItem.Click += (_, _) => OpenSettings();
         var menu = new Forms.ContextMenuStrip();
-        menu.Items.AddRange(_statusItem, new Forms.ToolStripSeparator(),
-            new Forms.ToolStripMenuItem(Strings.OpenSettings, null, (_, _) => OpenSettings()), _quitItem);
+        menu.Items.AddRange(_statusItem, new Forms.ToolStripSeparator(), _settingsItem, _quitItem);
 
         using var icon = GetResourceStream(new Uri("app.ico", UriKind.Relative)).Stream;
         _tray = new Forms.NotifyIcon
@@ -154,6 +156,9 @@ public partial class App : Application
             { InCall: true } when left <= TimeSpan.Zero => Strings.StatusWaitingForCall,
             _ => string.Format(Strings.StatusNextBreak, Format(left)),
         };
+        // Set every time, because the language can change while running
+        _settingsItem.Text = Strings.OpenSettings;
+        _quitItem.Text = Strings.QuitAfterBreak;
         _tray.Text = "Restforcer: " + _statusItem.Text;
     }
 

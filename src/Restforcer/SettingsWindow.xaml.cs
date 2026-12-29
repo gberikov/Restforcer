@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.IO;
 using System.Windows;
 
@@ -5,7 +6,7 @@ namespace Restforcer;
 
 public partial class SettingsWindow : Window
 {
-    private static readonly (int Work, int Break, string Clock)[] Schedules =
+    private readonly (int Work, int Break, string Clock)[] Schedules =
     [
         (25, 5, Strings.ClockHint25),
         (50, 10, Strings.ClockHint50),
@@ -28,6 +29,9 @@ public partial class SettingsWindow : Window
         IdleCounting.IsChecked = settings.Counting == Counting.Idle;
         ClockCounting.IsChecked = settings.Counting == Counting.Clock;
         CallApps.Text = string.Join(Environment.NewLine, settings.CallApps);
+
+        LanguageChoice.ItemsSource = Strings.Languages.Select(NativeName).Prepend(Strings.LanguageOfWindows).ToArray();
+        LanguageChoice.SelectedIndex = Array.IndexOf(Strings.Languages, state.Language) + 1;
 
         var recording = Microphone.Users();
         Recording.Text = recording.Count > 0
@@ -55,8 +59,17 @@ public partial class SettingsWindow : Window
         if (_state.Configured) _state.Pending = settings;
         else _state.Active = settings;
         _state.Configured = true;
+        // Unlike the rest, the language can't be used to dodge a break, so it doesn't wait
+        _state.Language = LanguageChoice.SelectedIndex > 0 ? Strings.Languages[LanguageChoice.SelectedIndex - 1] : null;
+        Strings.Use(_state.Language);
         _save();
         Close();
+    }
+
+    private static string NativeName(string language)
+    {
+        var culture = new CultureInfo(language);
+        return culture.TextInfo.ToTitleCase(culture.NativeName);
     }
 
     private void Cancel(object sender, RoutedEventArgs e) => Close();

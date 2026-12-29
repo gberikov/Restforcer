@@ -1,7 +1,7 @@
 # Restforcer
 
 A Windows tray app that makes you take breaks. When it's time to rest, it covers every monitor and blocks the
-keyboard and mouse until the break is over. The interface is in English or Russian, following Windows.
+keyboard and mouse until the break is over. The interface is in English or Russian.
 
 > **There is no way out of a break.** No skip, no postpone, no emergency exit. You get a warning 2 minutes and
 > 10 seconds before: save your work.
@@ -13,7 +13,8 @@ keyboard and mouse until the break is over. The interface is in English or Russi
   clock (50/10 breaks at :50 of every hour).
 - **Calls are not interrupted.** While an app from your list is using the microphone, the break waits. The list has
   Zoom, Teams, browsers, Telegram, WhatsApp, Discord and Slack, and you can edit it.
-- **Changes wait.** New settings and "quit" take effect after the next break. Only the first setup applies at once.
+- **Changes wait.** New settings and "quit" take effect after the next break. Only the first setup and the
+  interface language apply at once.
 - **It comes back.** Killing the process or rebooting doesn't end a break. The app starts with Windows.
 
 It doesn't need administrator rights, so it can't block Ctrl+Alt+Del or Win+L, and ending both of its processes in
@@ -34,7 +35,7 @@ To try it safely, `dotnet run --project src/Restforcer -- --demo` works for 20 s
 ## Translate
 
 Copy `src/Restforcer/Strings.resx` to `Strings.<language code>.resx`, for example `Strings.de.resx`, and translate the
-values. `dotnet test` checks that nothing is missing.
+values. Then add the code to `Languages` in `src/Restforcer/Strings.cs`. `dotnet test` checks that nothing is missing.
 
 ## Remove
 
