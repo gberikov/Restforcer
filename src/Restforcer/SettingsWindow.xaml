@@ -80,6 +80,11 @@
         </StackPanel>
 
         <ListBox x:Name="Sections" DockPanel.Dock="Left" Width="190" Margin="12,16,0,0" BorderThickness="0" Background="Transparent">
+            <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+                    <Setter Property="Border.CornerRadius" Value="8" />
+                </Style>
+            </ListBox.ItemContainerStyle>
             <ListBoxItem AutomationProperties.Name="{x:Static local:Strings.SectionBreaks}">
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Style="{StaticResource Glyph}" Text="&#xE916;" />
