@@ -17,12 +17,13 @@ public sealed record ScheduleCard(int Work, int Break, string Name, string Clock
     private const double Minute = Math.PI * (84 - 9) / 9 / 120;
 
     public bool Selected { get; set; }
+    public bool Recommended { get; init; }
     public DoubleCollection Dashes => [Break * Minute, Work * Minute];
     public double DashOffset => Break * Minute;
     public string Numbers => $"{Work}/{Break}";
     public string WorkText => string.Format(Strings.WorkMinutes, Work);
     public string BreakText => string.Format(Strings.BreakMinutes, Break);
-    public string Description => string.Format(Strings.ScheduleItem, Work, Break);
+    public string Description => string.Format(Strings.ScheduleItem, Work, Break) + (Recommended ? ". " + Strings.Recommended : "");
 }
 
 public partial class SettingsWindow : Window
@@ -30,7 +31,7 @@ public partial class SettingsWindow : Window
     private readonly ScheduleCard[] _schedules =
     [
         new(25, 5, Strings.ScheduleShort, Strings.ClockHint25),
-        new(50, 10, Strings.ScheduleHourly, Strings.ClockHint50),
+        new(50, 10, Strings.ScheduleHourly, Strings.ClockHint50) { Recommended = true },
         new(100, 20, Strings.ScheduleLong, Strings.ClockHint100),
     ];
 

@@ -27,6 +27,7 @@
   <data name="WorkMinutes" xml:space="preserve"><value>{0} мин работы</value></data>
   <data name="BreakMinutes" xml:space="preserve"><value>{0} мин отдыха</value></data>
   <data name="ScheduleLegend" xml:space="preserve"><value>Каждый круг показывает два часа. Оранжевым отмечен отдых.</value></data>
+  <data name="Recommended" xml:space="preserve"><value>Рекомендуем</value></data>
   <data name="WhenToBreak" xml:space="preserve"><value>Когда начинать перерыв</value></data>
   <data name="IdleCounting" xml:space="preserve"><value>После непрерывной работы</value></data>
   <data name="IdleHint" xml:space="preserve"><value>Время вдали от компьютера считается отдыхом</value></data>

@@ -103,7 +103,7 @@
         <!-- One page per item of Sections, in the same order -->
         <Grid x:Name="Pages" Margin="24,20,24,0">
             <DockPanel LastChildFill="False">
-                <TextBlock DockPanel.Dock="Top" Text="{x:Static local:Strings.Schedule}" Margin="0,0,0,8" />
+                <TextBlock DockPanel.Dock="Top" Text="{x:Static local:Strings.Schedule}" Margin="0,0,0,16" />
                 <ItemsControl x:Name="ScheduleCards" DockPanel.Dock="Top" Focusable="False" Margin="0,0,-8,0">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
@@ -112,25 +112,32 @@
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <RadioButton GroupName="Schedule" Style="{StaticResource Tile}" IsChecked="{Binding Selected}" Checked="ScheduleChosen"
-                                         AutomationProperties.Name="{Binding Description}" Height="184" Margin="0,0,8,0">
-                                <StackPanel VerticalAlignment="Center">
-                                    <Grid Width="84" Height="84">
-                                        <Ellipse Stroke="{DynamicResource TextFillColorDisabledBrush}" StrokeThickness="9" />
-                                        <!-- Starts at the top with work, like a clock hand -->
-                                        <Ellipse Stroke="#F0702A" StrokeThickness="9" StrokeDashArray="{Binding Dashes}" StrokeDashOffset="{Binding DashOffset}"
-                                                 RenderTransformOrigin="0.5,0.5">
-                                            <Ellipse.RenderTransform>
-                                                <RotateTransform Angle="-90" />
-                                            </Ellipse.RenderTransform>
-                                        </Ellipse>
-                                        <TextBlock Text="{Binding Numbers}" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                    </Grid>
-                                    <TextBlock Text="{Binding Name}" HorizontalAlignment="Center" Margin="0,10,0,2" />
-                                    <TextBlock Style="{StaticResource Hint}" Text="{Binding WorkText}" HorizontalAlignment="Center" />
-                                    <TextBlock Style="{StaticResource Hint}" Text="{Binding BreakText}" HorizontalAlignment="Center" />
-                                </StackPanel>
-                            </RadioButton>
+                            <Grid>
+                                <RadioButton GroupName="Schedule" Style="{StaticResource Tile}" IsChecked="{Binding Selected}" Checked="ScheduleChosen"
+                                             AutomationProperties.Name="{Binding Description}" Height="184" Margin="0,0,8,0">
+                                    <StackPanel VerticalAlignment="Center">
+                                        <Grid Width="84" Height="84">
+                                            <Ellipse Stroke="{DynamicResource TextFillColorDisabledBrush}" StrokeThickness="9" />
+                                            <!-- Starts at the top with work, like a clock hand -->
+                                            <Ellipse Stroke="#F0702A" StrokeThickness="9" StrokeDashArray="{Binding Dashes}" StrokeDashOffset="{Binding DashOffset}"
+                                                     RenderTransformOrigin="0.5,0.5">
+                                                <Ellipse.RenderTransform>
+                                                    <RotateTransform Angle="-90" />
+                                                </Ellipse.RenderTransform>
+                                            </Ellipse>
+                                            <TextBlock Text="{Binding Numbers}" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        </Grid>
+                                        <TextBlock Text="{Binding Name}" HorizontalAlignment="Center" Margin="0,10,0,2" />
+                                        <TextBlock Style="{StaticResource Hint}" Text="{Binding WorkText}" HorizontalAlignment="Center" />
+                                        <TextBlock Style="{StaticResource Hint}" Text="{Binding BreakText}" HorizontalAlignment="Center" />
+                                    </StackPanel>
+                                </RadioButton>
+                                <!-- Sits on the top edge of the card -->
+                                <Border Background="#C2410C" CornerRadius="9" Padding="8,1,8,2" Margin="0,-9,8,0" HorizontalAlignment="Center" VerticalAlignment="Top"
+                                        IsHitTestVisible="False" Visibility="{Binding Recommended, Converter={StaticResource VisibleIf}}">
+                                    <TextBlock Text="{x:Static local:Strings.Recommended}" FontSize="11" Foreground="White" />
+                                </Border>
+                            </Grid>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>

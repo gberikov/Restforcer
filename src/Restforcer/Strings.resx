@@ -27,6 +27,7 @@
   <data name="WorkMinutes" xml:space="preserve"><value>{0} min of work</value></data>
   <data name="BreakMinutes" xml:space="preserve"><value>{0} min of rest</value></data>
   <data name="ScheduleLegend" xml:space="preserve"><value>Each circle is two hours. Orange is rest.</value></data>
+  <data name="Recommended" xml:space="preserve"><value>Recommended</value></data>
   <data name="WhenToBreak" xml:space="preserve"><value>When to start a break</value></data>
   <data name="IdleCounting" xml:space="preserve"><value>After continuous work</value></data>
   <data name="IdleHint" xml:space="preserve"><value>Time away from the computer counts as rest</value></data>
