@@ -1,0 +1,70 @@
+# Push a tag such as 0.1.0 to get a draft release with the installer. A manual run only builds and tests it.
+name: Release
+on:
+  push:
+    tags: ['[0-9]*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  installer:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Read the version
+        run: |
+          $version = dotnet msbuild src/Restforcer -getProperty:Version
+          if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne $version) {
+            throw "The tag is $env:GITHUB_REF_NAME, but the project says $version"
+          }
+          "VERSION=$version" >> $env:GITHUB_ENV
+
+      - run: dotnet test
+
+      # With .NET inside, so that nothing else has to be installed
+      - run: dotnet publish src/Restforcer -c Release -r win-x64 --self-contained -p:DebugType=none -o artifacts/app
+
+      - run: iscc /DVersion=$env:VERSION installer/Restforcer.iss
+
+      - name: Install, run and remove it
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $app = "$env:LOCALAPPDATA\Programs\Restforcer"
+          $run = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
+          $silent = '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART'
+          function Assert($what, $ok) { if ($ok) { "ok: $what" } else { throw "FAILED: $what" } }
+
+          Start-Process "artifacts\Restforcer-$env:VERSION-setup.exe" $silent -Wait
+          Assert 'installed' (Test-Path "$app\Restforcer.exe")
+          Assert 'in the Start menu' (Test-Path "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Restforcer.lnk")
+
+          Start-Process "$app\Restforcer.exe"
+          Start-Sleep 15
+          Assert 'runs with its guard' (@(Get-Process Restforcer).Count -eq 2)
+          Assert 'starts with Windows' ((Get-ItemProperty $run).Restforcer -eq "`"$app\Restforcer.exe`"")
+          Assert 'saves its state' (Test-Path "$env:APPDATA\Restforcer\state.json")
+
+          Start-Process "$app\unins000.exe" $silent -Wait
+          Assert 'not removed while it runs' (Test-Path "$app\Restforcer.exe")
+
+          Get-Process Restforcer | Stop-Process -Force
+          Start-Sleep 3
+          Assert 'stopped' (-not (Get-Process Restforcer -ErrorAction Ignore))
+          Start-Process "$app\unins000.exe" $silent -Wait
+          Assert 'removed' (-not (Test-Path $app))
+          Assert 'no autostart left' (-not (Get-ItemProperty $run).Restforcer)
+          Assert 'no settings left' (-not (Test-Path "$env:APPDATA\Restforcer"))
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: installer
+          path: artifacts/*-setup.exe
+
+      - name: Draft the release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create $env:VERSION "artifacts/Restforcer-$env:VERSION-setup.exe" --draft --title $env:VERSION --generate-notes --verify-tag

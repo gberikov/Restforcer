@@ -6,6 +6,15 @@ keyboard and mouse until the break is over. The interface is in 20 languages.
 > **There is no way out of a break.** No skip, no postpone, no emergency exit. You get a warning 2 minutes and
 > 10 seconds before: save your work.
 
+## Install
+
+Download the setup from the [latest release](https://github.com/gberikov/Restforcer/releases/latest) and run it. It needs
+64-bit Windows 10 or 11, no administrator rights and nothing else.
+
+The setup isn't signed yet, so Windows may warn that it protected your PC: choose "More info", then "Run anyway".
+
+To update, choose "Quit after the next break" in the tray menu, wait for the break to end and run the new setup.
+
 ## How it works
 
 - **Schedules:** 25/5, 50/10 or 100/20 minutes of work and rest.
@@ -39,6 +48,9 @@ Put `artifacts\Restforcer.exe` where it will stay, because Windows will start it
 
 To try it safely, `dotnet run --project src/Restforcer -- --demo` works for 20 seconds, blocks for 6 and quits.
 
+To release a version, set it in `src/Restforcer/Restforcer.csproj` and push a tag with the same number. GitHub Actions
+builds the setup, tries it out and drafts the release.
+
 ## Suggest an idea
 
 Edit the list of your language in [ideas](ideas) and open a pull request: one idea per line, up to 45
@@ -61,8 +73,10 @@ values. Do the same with `ideas/en.txt`. Then add the code to `Languages` in `sr
 
 ## Remove
 
-Choose "Quit after the next break" in the tray menu and wait for the break to end. Then delete the exe, the
-`%APPDATA%\Restforcer` folder and the `Restforcer` value in
+Choose "Quit after the next break" in the tray menu and wait for the break to end. Then remove Restforcer in Windows
+Settings, under Apps. Your settings go too.
+
+If you built it yourself, delete the exe, the `%APPDATA%\Restforcer` folder and the `Restforcer` value in
 `HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run`.
 
 ## License
