@@ -23,8 +23,19 @@
             <Setter Property="Target" Value="{Binding RelativeSource={RelativeSource AncestorType=ListBoxItem}}" />
         </Style>
         <BooleanToVisibilityConverter x:Key="VisibleIf" />
+        <!-- Shown for the keyboard only. A bar, because a ring would double the outline of a selected tile -->
+        <Style x:Key="TileFocus">
+            <Setter Property="Control.Template">
+                <Setter.Value>
+                    <ControlTemplate>
+                        <Rectangle Width="32" Height="3" RadiusX="1.5" RadiusY="1.5" Margin="0,0,0,5" VerticalAlignment="Bottom"
+                                   Fill="{DynamicResource TextFillColorPrimaryBrush}" />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
         <Style x:Key="Tile" TargetType="ToggleButton">
-            <Setter Property="FocusVisualStyle" Value="{DynamicResource DefaultControlFocusVisualStyle}" />
+            <Setter Property="FocusVisualStyle" Value="{StaticResource TileFocus}" />
             <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
             <Setter Property="Template">
                 <Setter.Value>
@@ -54,7 +65,7 @@
             </Setter>
         </Style>
         <Style x:Key="AddTile" TargetType="Button">
-            <Setter Property="FocusVisualStyle" Value="{DynamicResource DefaultControlFocusVisualStyle}" />
+            <Setter Property="FocusVisualStyle" Value="{StaticResource TileFocus}" />
             <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
             <Setter Property="Template">
                 <Setter.Value>
