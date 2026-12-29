@@ -18,6 +18,10 @@
             <Setter Property="Margin" Value="0,0,12,0" />
             <Setter Property="VerticalAlignment" Value="Center" />
         </Style>
+        <Style x:Key="SectionLabel" TargetType="Label" BasedOn="{StaticResource {x:Type Label}}">
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Target" Value="{Binding RelativeSource={RelativeSource AncestorType=ListBoxItem}}" />
+        </Style>
         <BooleanToVisibilityConverter x:Key="VisibleIf" />
         <Style x:Key="Tile" TargetType="ToggleButton">
             <Setter Property="FocusVisualStyle" Value="{DynamicResource DefaultControlFocusVisualStyle}" />
@@ -60,8 +64,8 @@
                                        StrokeDashArray="4 3" />
                             <TextBlock Text="&#xE710;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="26" Foreground="#F0702A"
                                        HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,19,0,0" />
-                            <TextBlock Text="{x:Static local:Strings.AddApp}" FontSize="12" Margin="6,0,6,10"
-                                       HorizontalAlignment="Center" VerticalAlignment="Bottom" />
+                            <ContentPresenter RecognizesAccessKey="True" TextElement.FontSize="12" Margin="6,0,6,10"
+                                              HorizontalAlignment="Center" VerticalAlignment="Bottom" />
                         </Grid>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
@@ -129,24 +133,26 @@
             <ListBox.ItemContainerStyle>
                 <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
                     <Setter Property="Border.CornerRadius" Value="8" />
+                    <!-- An access key only moves the focus -->
+                    <EventSetter Event="GotKeyboardFocus" Handler="SelectSection" />
                 </Style>
             </ListBox.ItemContainerStyle>
-            <ListBoxItem AutomationProperties.Name="{x:Static local:Strings.SectionBreaks}">
+            <ListBoxItem>
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Style="{StaticResource Glyph}" Text="&#xE916;" />
-                    <TextBlock Text="{x:Static local:Strings.SectionBreaks}" />
+                    <Label Style="{StaticResource SectionLabel}" Content="{x:Static local:Strings.SectionBreaks}" />
                 </StackPanel>
             </ListBoxItem>
-            <ListBoxItem AutomationProperties.Name="{x:Static local:Strings.SectionCalls}">
+            <ListBoxItem>
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Style="{StaticResource Glyph}" Text="&#xE717;" />
-                    <TextBlock Text="{x:Static local:Strings.SectionCalls}" />
+                    <Label Style="{StaticResource SectionLabel}" Content="{x:Static local:Strings.SectionCalls}" />
                 </StackPanel>
             </ListBoxItem>
-            <ListBoxItem AutomationProperties.Name="{x:Static local:Strings.SectionAppearance}">
+            <ListBoxItem>
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Style="{StaticResource Glyph}" Text="&#xE790;" />
-                    <TextBlock Text="{x:Static local:Strings.SectionAppearance}" />
+                    <Label Style="{StaticResource SectionLabel}" Content="{x:Static local:Strings.SectionAppearance}" />
                 </StackPanel>
             </ListBoxItem>
         </ListBox>
@@ -155,7 +161,7 @@
         <Grid x:Name="Pages" Margin="24,20,24,0">
             <DockPanel LastChildFill="False">
                 <TextBlock DockPanel.Dock="Top" Text="{x:Static local:Strings.Schedule}" Margin="0,0,0,16" />
-                <ItemsControl x:Name="ScheduleCards" DockPanel.Dock="Top" Focusable="False" Margin="0,0,-8,0">
+                <ItemsControl x:Name="ScheduleCards" KeyboardNavigation.TabNavigation="Once" DockPanel.Dock="Top" Focusable="False" Margin="0,0,-8,0">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
                             <UniformGrid Rows="1" />
@@ -178,7 +184,7 @@
                                             </Ellipse>
                                             <TextBlock Text="{Binding Numbers}" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                         </Grid>
-                                        <TextBlock Text="{Binding Name}" HorizontalAlignment="Center" Margin="0,10,0,2" />
+                                        <AccessText Text="{Binding Name}" HorizontalAlignment="Center" Margin="0,10,0,2" />
                                         <TextBlock Style="{StaticResource Hint}" Text="{Binding WorkText}" HorizontalAlignment="Center" />
                                         <TextBlock Style="{StaticResource Hint}" Text="{Binding BreakText}" HorizontalAlignment="Center" />
                                     </StackPanel>
@@ -206,15 +212,15 @@
                 <TextBlock DockPanel.Dock="Top" Style="{StaticResource Hint}" Text="{x:Static local:Strings.CallsAndClock}" Margin="0,4,0,0"
                            Visibility="{Binding IsChecked, ElementName=ClockCounting, Converter={StaticResource VisibleIf}}" />
                 <TextBlock DockPanel.Dock="Top" Style="{StaticResource Hint}" Text="{x:Static local:Strings.CallsPrivacy}" Margin="0,8,0,0" />
-                <TextBlock DockPanel.Dock="Top" Text="{x:Static local:Strings.CallApps}" Margin="0,20,0,8" />
+                <TextBlock DockPanel.Dock="Top" Text="{x:Static local:Strings.CallApps}" Margin="0,20,0,4" />
                 <TextBlock x:Name="CallsNote" DockPanel.Dock="Bottom" Style="{StaticResource Hint}" Margin="0,12,0,0" />
-                <ScrollViewer x:Name="TilesScroll" VerticalScrollBarVisibility="Auto" Focusable="False">
-                    <ItemsControl x:Name="Tiles" Focusable="False" HorizontalAlignment="Left">
+                <ScrollViewer x:Name="TilesScroll" Margin="-4,0,0,0" VerticalScrollBarVisibility="Auto" Focusable="False">
+                    <ItemsControl x:Name="Tiles" Margin="4,4,0,0" KeyboardNavigation.TabNavigation="Once" Focusable="False" HorizontalAlignment="Left">
                         <ItemsControl.ItemsSource>
                             <CompositeCollection>
                                 <CollectionContainer x:Name="AppTiles" />
                                 <Button x:Name="AddApp" Style="{StaticResource AddTile}" Click="OpenAddMenu" Width="96" Height="88" Margin="0,0,8,8"
-                                        AutomationProperties.Name="{x:Static local:Strings.AddApp}" />
+                                        Content="{x:Static local:Strings.AddApp}" />
                             </CompositeCollection>
                         </ItemsControl.ItemsSource>
                         <ItemsControl.ItemsPanel>

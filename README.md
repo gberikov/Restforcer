@@ -17,6 +17,8 @@ keyboard and mouse until the break is over. The interface is in English or Russi
   a friend. The lists are in [ideas](ideas); see [Suggest an idea](#suggest-an-idea).
 - **OLED-friendly mode.** The break screen is black, and its dim text moves once a minute. Moving the mouse makes the
   text brighter for a few seconds.
+- **Works without a mouse.** Win+B goes to the tray, Enter on the icon opens the settings. There, Alt shows the keys, in any
+  keyboard layout, and Enter saves.
 - **Changes wait.** New settings and "quit" take effect after the next break. Only the first setup, the
   interface language and OLED mode apply at once.
 - **It comes back.** Killing the process or rebooting doesn't end a break. The app starts with Windows.

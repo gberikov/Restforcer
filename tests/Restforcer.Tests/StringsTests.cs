@@ -35,6 +35,29 @@ public class StringsTests
     }
 
     [Fact]
+    public void Access_keys_do_not_repeat_on_a_settings_page()
+    {
+        string[] everywhere = ["SectionBreaks", "SectionCalls", "SectionAppearance", "Cancel", "Save"];
+        string[][] pages =
+        [
+            ["ScheduleShort", "ScheduleHourly", "ScheduleLong", "IdleCounting", "ClockCounting"],
+            ["AddApp"],
+            ["Language", "OledFriendly"],
+        ];
+        foreach (var language in Strings.Languages)
+        {
+            foreach (var page in pages)
+            {
+                var keys = everywhere.Concat(page)
+                    .Select(name => Regex.Match(Strings.Resources.GetString(name, new CultureInfo(language))!, "_(.)").Groups[1].Value.ToUpperInvariant())
+                    .ToArray();
+                Assert.DoesNotContain("", keys);
+                Assert.Equal(keys.Length, keys.Distinct().Count());
+            }
+        }
+    }
+
+    [Fact]
     public void Chosen_language_wins_over_windows()
     {
         var windows = CultureInfo.CurrentUICulture;
@@ -42,9 +65,9 @@ public class StringsTests
         {
             CultureInfo.CurrentUICulture = new CultureInfo("ru");
             var russian = Strings.Save;
-            Assert.NotEqual("Save", russian);
+            Assert.NotEqual("_Save", russian);
             Strings.Use("en");
-            Assert.Equal("Save", Strings.Save);
+            Assert.Equal("_Save", Strings.Save);
             Strings.Use("no such language");
             Assert.Equal(russian, Strings.Save);
         }

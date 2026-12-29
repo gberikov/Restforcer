@@ -6,8 +6,8 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
   <data name="BreakSoonTitle" xml:space="preserve"><value>Break coming up</value></data>
   <data name="BreakSoonText" xml:space="preserve"><value>The screen locks in {0}. Save your work.</value></data>
-  <data name="QuitAfterBreak" xml:space="preserve"><value>Quit after the next break</value></data>
-  <data name="OpenSettings" xml:space="preserve"><value>Settings…</value></data>
+  <data name="QuitAfterBreak" xml:space="preserve"><value>_Quit after the next break</value></data>
+  <data name="OpenSettings" xml:space="preserve"><value>_Settings…</value></data>
   <data name="StatusOnBreak" xml:space="preserve"><value>On a break, {0} left</value></data>
   <data name="StatusWaitingForCall" xml:space="preserve"><value>Break waits for the call to end</value></data>
   <data name="StatusNextBreak" xml:space="preserve"><value>Next break in {0}</value></data>
@@ -16,22 +16,22 @@
   <data name="BreakWindowTitle" xml:space="preserve"><value>Restforcer: break</value></data>
   <data name="Until" xml:space="preserve"><value>Take a break until {0:HH:mm}</value></data>
   <data name="SettingsTitle" xml:space="preserve"><value>Restforcer settings</value></data>
-  <data name="SectionBreaks" xml:space="preserve"><value>Breaks</value></data>
-  <data name="SectionCalls" xml:space="preserve"><value>Calls</value></data>
-  <data name="SectionAppearance" xml:space="preserve"><value>Appearance</value></data>
+  <data name="SectionBreaks" xml:space="preserve"><value>_Breaks</value></data>
+  <data name="SectionCalls" xml:space="preserve"><value>_Calls</value></data>
+  <data name="SectionAppearance" xml:space="preserve"><value>_Appearance</value></data>
   <data name="Schedule" xml:space="preserve"><value>Work and break</value></data>
   <data name="ScheduleItem" xml:space="preserve"><value>{0} minutes of work, {1} minutes of rest</value></data>
-  <data name="ScheduleShort" xml:space="preserve"><value>Short and often</value></data>
-  <data name="ScheduleHourly" xml:space="preserve"><value>Once an hour</value></data>
-  <data name="ScheduleLong" xml:space="preserve"><value>Long and rare</value></data>
+  <data name="ScheduleShort" xml:space="preserve"><value>S_hort and often</value></data>
+  <data name="ScheduleHourly" xml:space="preserve"><value>_Once an hour</value></data>
+  <data name="ScheduleLong" xml:space="preserve"><value>_Long and rare</value></data>
   <data name="WorkMinutes" xml:space="preserve"><value>{0} min of work</value></data>
   <data name="BreakMinutes" xml:space="preserve"><value>{0} min of rest</value></data>
   <data name="ScheduleLegend" xml:space="preserve"><value>Each circle is two hours. Orange is rest.</value></data>
   <data name="Recommended" xml:space="preserve"><value>Recommended</value></data>
   <data name="WhenToBreak" xml:space="preserve"><value>When to start a break</value></data>
-  <data name="IdleCounting" xml:space="preserve"><value>After continuous work</value></data>
+  <data name="IdleCounting" xml:space="preserve"><value>After continuous _work</value></data>
   <data name="IdleHint" xml:space="preserve"><value>Time away from the computer counts as rest</value></data>
-  <data name="ClockCounting" xml:space="preserve"><value>Strictly by the clock</value></data>
+  <data name="ClockCounting" xml:space="preserve"><value>Strictly by the cloc_k</value></data>
   <data name="ClockHint25" xml:space="preserve"><value>Breaks at :25 and :55 of every hour</value></data>
   <data name="ClockHint50" xml:space="preserve"><value>Breaks at :50 of every hour</value></data>
   <data name="ClockHint100" xml:space="preserve"><value>Breaks every two hours: 09:40, 11:40, 13:40 and so on</value></data>
@@ -40,18 +40,18 @@
   <data name="CallsPrivacy" xml:space="preserve"><value>A call is when an app selected below is using the microphone. Restforcer only sees that it is in use: it doesn't listen or record. Other apps don't delay breaks.</value></data>
   <data name="CallApps" xml:space="preserve"><value>Which apps do you make calls with?</value></data>
   <data name="CallsHint" xml:space="preserve"><value>If it's time to rest while you are talking, the screen stays open. The break starts a few seconds after the call ends, without another warning.</value></data>
-  <data name="AddApp" xml:space="preserve"><value>Add</value></data>
+  <data name="AddApp" xml:space="preserve"><value>A_dd</value></data>
   <data name="OpenApps" xml:space="preserve"><value>Open now</value></data>
-  <data name="ChooseProgram" xml:space="preserve"><value>Choose a program…</value></data>
+  <data name="ChooseProgram" xml:space="preserve"><value>_Choose a program…</value></data>
   <data name="Programs" xml:space="preserve"><value>Programs</value></data>
-  <data name="Rename" xml:space="preserve"><value>Rename</value></data>
-  <data name="Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="Rename" xml:space="preserve"><value>Re_name</value></data>
+  <data name="Remove" xml:space="preserve"><value>_Remove</value></data>
   <data name="AppliesAfterBreak" xml:space="preserve"><value>Changes on this page take effect after the next break.</value></data>
   <data name="AppliesAtOnce" xml:space="preserve"><value>This first time, settings apply at once. Later changes will wait until the next break is over.</value></data>
   <data name="Language" xml:space="preserve"><value>_Language</value></data>
   <data name="LanguageOfWindows" xml:space="preserve"><value>Same as the system</value></data>
-  <data name="OledFriendly" xml:space="preserve"><value>OLED-friendly break screen</value></data>
+  <data name="OledFriendly" xml:space="preserve"><value>_OLED-friendly break screen</value></data>
   <data name="OledHint" xml:space="preserve"><value>Black background and dim text that moves once a minute. Moving the mouse makes it brighter for a moment.</value></data>
-  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
-  <data name="Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Ca_ncel</value></data>
+  <data name="Save" xml:space="preserve"><value>_Save</value></data>
 </root>

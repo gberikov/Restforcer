@@ -165,6 +165,8 @@ public partial class App : Application
         // Efficiency mode would slow the input hooks down, and Windows drops slow hooks
         _tray.ForceCreate(enablesEfficiencyMode: false);
         _tray.TrayMouseDoubleClick += (_, _) => OpenSettings();
+        _tray.TrayKeyboardKeySelect += (_, _) => OpenSettings();
+        _tray.TrayKeyboardContextMenu += (_, _) => _tray.ShowContextMenu(TrayInfo.GetTrayLocation(0));
     }
 
     private void UpdateTray(Status status, TimeSpan left)

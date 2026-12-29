@@ -33,6 +33,20 @@ internal static class Native
         }
     }
 
+    /// <summary>What a key types in each installed keyboard layout, the current one first.</summary>
+    public static IEnumerable<string> Letters(int virtualKey)
+    {
+        var layouts = new nint[GetKeyboardLayoutList(0, null)];
+        GetKeyboardLayoutList(layouts.Length, layouts);
+        const uint keepKeyboardState = 4;
+        foreach (var layout in layouts.Prepend(GetKeyboardLayout(0)).Distinct())
+        {
+            var typed = new char[8];
+            if (ToUnicodeEx((uint)virtualKey, 0, new byte[256], typed, typed.Length, keepKeyboardState, layout) == 1)
+                yield return typed[0].ToString();
+        }
+    }
+
     public static bool ShuttingDown => GetSystemMetrics(0x2000) != 0;
 
     public static Dictionary<uint, (string Name, uint Parent)> Processes()
@@ -119,6 +133,10 @@ internal static class Native
         [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 260)] public string ExeFile;
     }
 
+    [DllImport("user32.dll")] private static extern nint GetKeyboardLayout(uint thread);
+    [DllImport("user32.dll")] private static extern int GetKeyboardLayoutList(int count, [Out] nint[]? layouts);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+    private static extern int ToUnicodeEx(uint key, uint scanCode, byte[] state, [Out] char[] typed, int size, uint flags, nint layout);
     [DllImport("user32.dll")] private static extern bool GetLastInputInfo(ref LastInputInfo info);
     [DllImport("user32.dll")] private static extern int GetSystemMetrics(int index);
     [DllImport("user32.dll")] private static extern bool EnumDisplayMonitors(nint context, nint clip, MonitorProc proc, nint data);
