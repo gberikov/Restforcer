@@ -55,6 +55,26 @@ public class SchedulerTests
         Assert.Equal(At(90), Run(30, 40, active: false).Until);
     }
 
+    [Theory]
+    [InlineData(41, 51)] // nine minutes of rest are behind, one is left
+    [InlineData(50, 60)]
+    public void Rest_just_before_the_break_is_a_part_of_it(double left, double until)
+    {
+        Run(0, left);
+        Assert.Equal(At(until), Run(left, 50, active: false).Until);
+        Restart();
+        // Moving the mouse during the break doesn't make it longer
+        Assert.True(Run(50.2, until - 0.2).Blocking);
+        Assert.False(Run(until, until).Blocking);
+    }
+
+    [Fact]
+    public void Ten_minutes_of_rest_replace_the_break()
+    {
+        Run(0, 40);
+        Assert.False(Run(40, 50, active: false).Blocking);
+    }
+
     [Fact]
     public void Silent_call_is_not_rest()
     {
@@ -163,6 +183,50 @@ public class SchedulerTests
         Assert.True(Run(60, 60).Quit);
         Assert.Equal(Counting.Clock, _state.Active.Counting);
         Assert.False(_state.QuitRequested);
+    }
+
+    [Theory]
+    [InlineData(55, true)] // killed or shut down in the middle of the break
+    [InlineData(49, true)] // before it
+    [InlineData(49, false)] // asleep
+    public void Clock_mode_notices_a_break_that_ended_while_the_app_was_not_running(double lastSeen, bool restart)
+    {
+        _state.Active = Clock(50, 10);
+        Run(45, lastSeen);
+        _state.Pending = Clock(25, 5);
+        _state.QuitRequested = true;
+        if (restart) Restart();
+        Assert.True(Run(61, 61).Quit);
+        Assert.Equal(TimeSpan.FromMinutes(25), _state.Active.Work);
+
+        // A request made after the break waits for the next one
+        _state.QuitRequested = true;
+        Assert.False(Run(62, 84).Quit);
+        Assert.True(Run(85, 90).Quit);
+    }
+
+    [Theory]
+    [InlineData("""{"Active":null}""")]
+    [InlineData("""{"Active":{"CallApps":null,"CustomApps":null}}""")]
+    [InlineData("""{"Active":{"CallApps":[null],"CustomApps":[null,{"Name":"x"}]}}""")]
+    [InlineData("""{"Active":{"Counting":"Clock","Work":"00:00:00","Break":"00:00:00"}}""")]
+    [InlineData("""{"Active":{"Counting":7,"Work":"10675199.02:48:05"}}""")]
+    [InlineData("""{"Pending":{"CallApps":null,"Work":"-00:01:00"}}""")]
+    public void Broken_values_are_repaired_and_the_rest_is_kept(string json)
+    {
+        var path = Path.GetTempFileName();
+        File.WriteAllText(path, json.Insert(1, "\"Language\":\"de\","));
+        var state = State.Load(path);
+        File.Delete(path);
+        Assert.Equal("de", state.Language);
+        foreach (var settings in new[] { state.Active, state.Pending ?? state.Active })
+        {
+            state.Active = settings;
+            Assert.Equal(TimeSpan.FromMinutes(50), settings.Work);
+            Assert.True(Enum.IsDefined(settings.Counting));
+            Assert.All(CallApps.Tiles(settings, app => app.Name), tile => Assert.All(tile.Processes, Assert.NotNull));
+            new Scheduler(state, At(-60)).Tick(At(0), At(0), settings.CallApps.Any(_ => false));
+        }
     }
 
     [Fact]

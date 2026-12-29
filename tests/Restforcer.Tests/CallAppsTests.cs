@@ -50,6 +50,20 @@ public class CallAppsTests
     }
 
     [Fact]
+    public void Known_app_added_by_hand_is_gone_when_removed_and_has_one_tile()
+    {
+        // Its shortcut wasn't in the Start menu
+        var added = new Settings { CustomApps = [new("Chrome", "My Chrome", null)] };
+        Assert.Single(CallApps.Tiles(added, OnlyZoomAndChrome), t => CallApps.Has([t], "chrome"));
+
+        var tiles = CallApps.Tiles(added, _ => null);
+        tiles.RemoveAll(t => CallApps.Has([t], "chrome"));
+        var saved = CallApps.Apply(added, tiles);
+        Assert.DoesNotContain("chrome", saved.CallApps);
+        Assert.Contains("Discord", saved.CallApps);
+    }
+
+    [Fact]
     public void Store_app_is_remembered_without_its_version()
     {
         List<(string, string?)> startMenu = [("Other_abc!App", null), ("Talk_abc!App", null)];

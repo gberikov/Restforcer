@@ -43,7 +43,18 @@ public class IdeasTests
     {
         var ideas = Ideas.BuiltIn("en");
         var until = new DateTimeOffset(2026, 1, 1, 12, 0, 0, TimeSpan.Zero);
-        var shown = Enumerable.Range(0, 20).Select(minute => BreakWindow.PickIdea(ideas, until, TimeSpan.FromMinutes(minute)));
+        var shown = Enumerable.Range(1, 20).Select(minute => BreakWindow.PickIdea(ideas, until, TimeSpan.FromMinutes(minute)));
         Assert.Equal(20, shown.Distinct().Count());
+    }
+
+    [Fact]
+    public void Idea_stays_for_a_whole_minute()
+    {
+        var ideas = Ideas.BuiltIn("en");
+        var until = new DateTimeOffset(2026, 1, 1, 12, 0, 0, TimeSpan.Zero);
+        string At(int minutes, int seconds) => BreakWindow.PickIdea(ideas, until, new TimeSpan(0, minutes, seconds));
+        Assert.Equal(At(5, 0), At(4, 1));
+        Assert.NotEqual(At(4, 1), At(4, 0));
+        Assert.Equal(At(1, 0), At(0, 0));
     }
 }

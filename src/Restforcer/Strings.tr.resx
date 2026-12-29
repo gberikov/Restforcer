@@ -36,10 +36,11 @@
   <data name="ClockHint50" xml:space="preserve"><value>Molalar her saat :50'de</value></data>
   <data name="ClockHint100" xml:space="preserve"><value>Molalar iki saatte bir: 09:40, 11:40, 13:40 ve devamı</value></data>
   <data name="CallsTitle" xml:space="preserve"><value>Molalar görüşmeleri bölmez</value></data>
-  <data name="CallsAndClock" xml:space="preserve"><value>Molalar sabit saatlerdeyse görüşmeden sonra yalnızca molanın kalan kısmı uygulanır.</value></data>
+  <data name="CallsAndIdle" xml:space="preserve"><value>Mola zamanı geldiyse mola, görüşmeden birkaç saniye sonra yeni bir uyarı olmadan başlar.</value></data>
+  <data name="CallsAndClock" xml:space="preserve"><value>Görüşmeden sonra yalnızca planlanan moladan kalan süre kadar dinlenirsiniz. Süre dolmuşsa bu mola atlanır.</value></data>
   <data name="CallsPrivacy" xml:space="preserve"><value>Aşağıda seçili bir uygulama mikrofonu kullanıyorsa bu bir görüşme sayılır. Restforcer yalnızca mikrofonun kullanıldığını görür: dinlemez, kaydetmez. Diğer uygulamalar molaları geciktirmez.</value></data>
   <data name="CallApps" xml:space="preserve"><value>Hangi uygulamalarla görüşme yapıyorsunuz?</value></data>
-  <data name="CallsHint" xml:space="preserve"><value>Siz konuşurken dinlenme zamanı gelirse ekran kilitlenmez. Mola, görüşme bittikten birkaç saniye sonra yeni bir uyarı olmadan başlar.</value></data>
+  <data name="CallsHint" xml:space="preserve"><value>Görüşme sırasında ekran kilitlenmez.</value></data>
   <data name="AddApp" xml:space="preserve"><value>_Ekle</value></data>
   <data name="OpenApps" xml:space="preserve"><value>Şu anda açık</value></data>
   <data name="ChooseProgram" xml:space="preserve"><value>_Program seç…</value></data>

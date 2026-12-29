@@ -36,10 +36,11 @@
   <data name="ClockHint50" xml:space="preserve"><value>Pauzes om :50 van elk uur</value></data>
   <data name="ClockHint100" xml:space="preserve"><value>Pauzes om de twee uur: 09:40, 11:40, 13:40 enzovoort</value></data>
   <data name="CallsTitle" xml:space="preserve"><value>Pauzes onderbreken geen oproepen</value></data>
-  <data name="CallsAndClock" xml:space="preserve"><value>Als pauzes strikt volgens de klok gaan, blijft na de oproep alleen de rest van de pauze over.</value></data>
+  <data name="CallsAndIdle" xml:space="preserve"><value>Als het tijd is voor een pauze, begint die een paar seconden na de oproep, zonder nieuwe waarschuwing.</value></data>
+  <data name="CallsAndClock" xml:space="preserve"><value>Na de oproep krijg je alleen de resterende pauzetijd. Is de geplande pauze al voorbij, dan wordt die overgeslagen.</value></data>
   <data name="CallsPrivacy" xml:space="preserve"><value>Er is een oproep als een app die je hieronder hebt geselecteerd de microfoon gebruikt. Restforcer ziet alleen dat de microfoon in gebruik is: de app luistert niet mee en neemt niets op. Andere apps stellen pauzes niet uit.</value></data>
   <data name="CallApps" xml:space="preserve"><value>Met welke apps bel je?</value></data>
-  <data name="CallsHint" xml:space="preserve"><value>Als het tijd is voor een pauze terwijl je in gesprek bent, blijft het scherm vrij. De pauze begint een paar seconden na de oproep, zonder nieuwe waarschuwing.</value></data>
+  <data name="CallsHint" xml:space="preserve"><value>Tijdens een oproep wordt het scherm niet vergrendeld.</value></data>
   <data name="AddApp" xml:space="preserve"><value>_Toevoegen</value></data>
   <data name="OpenApps" xml:space="preserve"><value>Nu geopend</value></data>
   <data name="ChooseProgram" xml:space="preserve"><value>_Kies een programma…</value></data>

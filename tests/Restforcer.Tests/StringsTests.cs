@@ -59,6 +59,13 @@ public class StringsTests
     }
 
     [Theory]
+    [InlineData("Re_name", "Rename")]
+    [InlineData("保存(_S)", "保存")]
+    [InlineData("設定(_S)…", "設定…")]
+    [InlineData("Zoom (work)", "Zoom (work)")]
+    public void Access_keys_are_not_read_aloud(string text, string spoken) => Assert.Equal(spoken, Strings.Spoken(text));
+
+    [Theory]
     [InlineData("zh-TW", "zh-Hant")]
     [InlineData("zh-CN", "zh-Hans")]
     [InlineData("pt-BR", "pt")]

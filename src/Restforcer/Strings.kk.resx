@@ -36,10 +36,11 @@
   <data name="ClockHint50" xml:space="preserve"><value>Үзіліс әр сағаттың :50 минутында басталады</value></data>
   <data name="ClockHint100" xml:space="preserve"><value>Үзіліс екі сағат сайын: 09:40, 11:40, 13:40 және т.с.с.</value></data>
   <data name="CallsTitle" xml:space="preserve"><value>Үзіліс қоңырауды бөлмейді</value></data>
-  <data name="CallsAndClock" xml:space="preserve"><value>Үзіліс дәл сағат бойынша басталатын болса, қоңыраудан кейін үзілістің қалған бөлігі ғана беріледі.</value></data>
+  <data name="CallsAndIdle" xml:space="preserve"><value>Үзіліс уақыты келіп қойса, ол қоңыраудан кейін бірнеше секундтан соң қайта ескертусіз басталады.</value></data>
+  <data name="CallsAndClock" xml:space="preserve"><value>Қоңыраудан кейін үзілістің кесте бойынша қалған уақытында ғана демаласыз. Үзіліс уақыты өтіп кетсе, экран құлыпталмайды.</value></data>
   <data name="CallsPrivacy" xml:space="preserve"><value>Төменде таңдалған қолданба микрофонды пайдаланып тұрса, бұл қоңырау деп есептеледі. Restforcer микрофонның бос емес екенін ғана көреді: тыңдамайды әрі жазып алмайды. Басқа қолданбалар үзілісті кешіктірмейді.</value></data>
   <data name="CallApps" xml:space="preserve"><value>Қай қолданбалар арқылы қоңырау шаласыз?</value></data>
-  <data name="CallsHint" xml:space="preserve"><value>Демалатын уақыт келгенде сөйлесіп отырсаңыз, экран жабылмайды. Үзіліс қоңырау аяқталған соң бірнеше секундтан кейін қайта ескертусіз басталады.</value></data>
+  <data name="CallsHint" xml:space="preserve"><value>Қоңырау кезінде экран құлыпталмайды.</value></data>
   <data name="AddApp" xml:space="preserve"><value>Қос_у</value></data>
   <data name="OpenApps" xml:space="preserve"><value>Қазір ашық</value></data>
   <data name="ChooseProgram" xml:space="preserve"><value>_Бағдарламаны таңдау…</value></data>

@@ -79,7 +79,8 @@ public static class CallApps
         foreach (var app in Known)
             if (find(app) is { } path)
                 tiles.Add(new(app.Name, app.Processes, path, custom: false));
-        foreach (var app in settings.CustomApps)
+        // A known app added by hand may have got its shortcut in the Start menu since then
+        foreach (var app in settings.CustomApps.Where(a => !Has(tiles, a.Process)).ToArray())
             tiles.Add(new(app.Name, [app.Process], app.Path, custom: true));
         // Typed into the plain list that older versions had
         foreach (var process in settings.CallApps.Where(p => !IsKnown(p) && !Has(tiles, p)).ToArray())
@@ -90,11 +91,15 @@ public static class CallApps
         return tiles;
     }
 
-    /// <summary>Puts the choice into the settings. Known apps without a tile stay as they were, ready to be installed.</summary>
+    /// <summary>
+    /// Puts the choice into the settings. Known apps without a tile stay as they were, ready to be installed,
+    /// unless the user had added them by hand and has now removed the tile.
+    /// </summary>
     public static Settings Apply(Settings settings, IReadOnlyCollection<CallTile> tiles) => settings with
     {
         CallApps = tiles.Where(t => t.Selected).SelectMany(t => t.Processes)
-            .Concat(settings.CallApps.Where(p => IsKnown(p) && !Has(tiles, p)))
+            .Concat(settings.CallApps.Where(p => IsKnown(p) && !Has(tiles, p)
+                && !settings.CustomApps.Any(a => a.Process.Equals(p, StringComparison.OrdinalIgnoreCase))))
             .Distinct(StringComparer.OrdinalIgnoreCase)
             .ToArray(),
         CustomApps = tiles.Where(t => t.Custom).Select(t => new CustomApp(t.Processes[0], t.Name, t.Path)).ToArray(),

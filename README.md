@@ -11,7 +11,8 @@ keyboard and mouse until the break is over. The interface is in 20 languages.
 - **Schedules:** 25/5, 50/10 or 100/20 minutes of work and rest.
 - **Two ways to count:** after continuous work, where time away from the computer counts as rest, or strictly by the
   clock (50/10 breaks at :50 of every hour).
-- **Calls are not interrupted.** While an app from your list is using the microphone, the break waits. Pick
+- **Calls are not interrupted.** While an app from your list is using the microphone, the break waits. When breaks go by the clock, only
+  what is left of it follows the call, if anything. Pick
   from the ones you have installed (Zoom, Teams, browsers, Telegram, WhatsApp, Discord, Slack) or add your own.
 - **Ideas for the break.** Below the countdown there is a new suggestion every minute: water the plants, stretch, call
   a friend. The lists are in [ideas](ideas); see [Suggest an idea](#suggest-an-idea).

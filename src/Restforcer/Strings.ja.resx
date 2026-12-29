@@ -36,10 +36,11 @@
   <data name="ClockHint50" xml:space="preserve"><value>毎時 50 分に休憩</value></data>
   <data name="ClockHint100" xml:space="preserve"><value>2 時間ごとに休憩: 09:40、11:40、13:40 など</value></data>
   <data name="CallsTitle" xml:space="preserve"><value>休憩が通話をさえぎることはありません</value></data>
-  <data name="CallsAndClock" xml:space="preserve"><value>決まった時刻に休憩する設定の場合、通話後の休憩は残りの時間だけになります。</value></data>
+  <data name="CallsAndIdle" xml:space="preserve"><value>休憩の時間になっている場合は、通話が終わって数秒後に、予告なしで休憩が始まります。</value></data>
+  <data name="CallsAndClock" xml:space="preserve"><value>通話後は、予定されていた休憩の残り時間だけ休憩します。終了時刻を過ぎている場合、今回の休憩はスキップされます。</value></data>
   <data name="CallsPrivacy" xml:space="preserve"><value>下で選んだアプリがマイクを使用している間を通話とみなします。Restforcer にわかるのはマイクが使用中かどうかだけで、音声を聞いたり録音したりすることはありません。ほかのアプリがマイクを使用していても、休憩は遅れません。</value></data>
   <data name="CallApps" xml:space="preserve"><value>通話に使うアプリ</value></data>
-  <data name="CallsHint" xml:space="preserve"><value>通話中に休憩の時間になっても、画面はロックされません。通話が終わると、数秒後に予告なしで休憩が始まります。</value></data>
+  <data name="CallsHint" xml:space="preserve"><value>通話中は画面がロックされません。</value></data>
   <data name="AddApp" xml:space="preserve"><value>追加(_D)</value></data>
   <data name="OpenApps" xml:space="preserve"><value>現在開いているアプリ</value></data>
   <data name="ChooseProgram" xml:space="preserve"><value>プログラムを選択(_C)…</value></data>

@@ -221,6 +221,8 @@
             <DockPanel>
                 <TextBlock DockPanel.Dock="Top" Text="{x:Static local:Strings.CallsTitle}" />
                 <TextBlock DockPanel.Dock="Top" Style="{StaticResource Hint}" Text="{x:Static local:Strings.CallsHint}" Margin="0,4,0,0" />
+                <TextBlock DockPanel.Dock="Top" Style="{StaticResource Hint}" Text="{x:Static local:Strings.CallsAndIdle}" Margin="0,4,0,0"
+                           Visibility="{Binding IsChecked, ElementName=IdleCounting, Converter={StaticResource VisibleIf}}" />
                 <TextBlock DockPanel.Dock="Top" Style="{StaticResource Hint}" Text="{x:Static local:Strings.CallsAndClock}" Margin="0,4,0,0"
                            Visibility="{Binding IsChecked, ElementName=ClockCounting, Converter={StaticResource VisibleIf}}" />
                 <TextBlock DockPanel.Dock="Top" Style="{StaticResource Hint}" Text="{x:Static local:Strings.CallsPrivacy}" Margin="0,8,0,0" />
@@ -259,7 +261,7 @@
                                             HorizontalAlignment="Right" VerticalAlignment="Top"
                                             Visibility="{Binding Custom, Converter={StaticResource VisibleIf}}" />
                                     <TextBox Tag="{Binding}" FontSize="12" MinHeight="0" Padding="4,3" Margin="4" MaxLength="40" TextWrapping="Wrap" VerticalAlignment="Bottom"
-                                             AutomationProperties.Name="{x:Static local:Strings.Rename}"
+                                             AutomationProperties.Name="{x:Static local:SettingsWindow.RenameSpoken}"
                                              Visibility="{Binding Renaming, Converter={StaticResource VisibleIf}}"
                                              IsVisibleChanged="StartRenaming" PreviewKeyDown="RenamingKey" LostKeyboardFocus="FinishRenaming" />
                                 </Grid>

@@ -36,10 +36,11 @@
   <data name="ClockHint50" xml:space="preserve"><value>استراحة عند الدقيقة 50 من كل ساعة</value></data>
   <data name="ClockHint100" xml:space="preserve"><value>استراحة كل ساعتين: 09:40، 11:40، 13:40 وهكذا</value></data>
   <data name="CallsTitle" xml:space="preserve"><value>الاستراحات لا تقاطع المكالمات</value></data>
-  <data name="CallsAndClock" xml:space="preserve"><value>عندما تكون الاستراحات حسب الساعة تمامًا، لن تحصل بعد المكالمة إلا على ما تبقى من الاستراحة.</value></data>
+  <data name="CallsAndIdle" xml:space="preserve"><value>إذا حان وقت الاستراحة، فستبدأ بعد ثوانٍ من انتهاء المكالمة، دون تنبيه آخر.</value></data>
+  <data name="CallsAndClock" xml:space="preserve"><value>بعد المكالمة، لن تحصل إلا على ما تبقّى من وقت الاستراحة المحدّد. إذا انتهى وقتها، تُتخطّى هذه الاستراحة.</value></data>
   <data name="CallsPrivacy" xml:space="preserve"><value>تُعد مكالمةً كل فترة يستخدم فيها أحد التطبيقات المحددة أدناه الميكروفون. لا يعرف Restforcer سوى أن الميكروفون قيد الاستخدام: فهو لا يستمع ولا يسجّل. التطبيقات الأخرى لا تؤخر الاستراحة.</value></data>
   <data name="CallApps" xml:space="preserve"><value>ما التطبيقات التي تجري بها مكالماتك؟</value></data>
-  <data name="CallsHint" xml:space="preserve"><value>إذا حان وقت الراحة وأنت تتحدث، فستبقى الشاشة مفتوحة. تبدأ الاستراحة بعد ثوانٍ من انتهاء المكالمة، دون تنبيه آخر.</value></data>
+  <data name="CallsHint" xml:space="preserve"><value>لن تُقفل الشاشة أثناء المكالمة.</value></data>
   <data name="AddApp" xml:space="preserve"><value>إضافة(_D)</value></data>
   <data name="OpenApps" xml:space="preserve"><value>المفتوحة الآن</value></data>
   <data name="ChooseProgram" xml:space="preserve"><value>اختيار برنامج(_C)…</value></data>

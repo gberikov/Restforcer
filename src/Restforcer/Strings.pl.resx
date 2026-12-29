@@ -36,10 +36,11 @@
   <data name="ClockHint50" xml:space="preserve"><value>Przerwy o :50 każdej godziny</value></data>
   <data name="ClockHint100" xml:space="preserve"><value>Przerwy co dwie godziny: 09:40, 11:40, 13:40 i tak dalej</value></data>
   <data name="CallsTitle" xml:space="preserve"><value>Przerwy nie zakłócają rozmów</value></data>
-  <data name="CallsAndClock" xml:space="preserve"><value>Gdy przerwy są o stałych porach, po rozmowie zostaje tylko reszta przerwy.</value></data>
+  <data name="CallsAndIdle" xml:space="preserve"><value>Jeśli nadeszła pora na przerwę, zacznie się ona kilka sekund po rozmowie, bez kolejnego ostrzeżenia.</value></data>
+  <data name="CallsAndClock" xml:space="preserve"><value>Po rozmowie wykorzystasz tylko pozostałą część zaplanowanej przerwy. Jeśli czas przerwy już minął, ta przerwa zostanie pominięta.</value></data>
   <data name="CallsPrivacy" xml:space="preserve"><value>Rozmowa trwa wtedy, gdy wybrana poniżej aplikacja używa mikrofonu. Restforcer widzi tylko, że mikrofon jest w użyciu: nie podsłuchuje i nie nagrywa. Inne aplikacje nie opóźniają przerw.</value></data>
   <data name="CallApps" xml:space="preserve"><value>W jakich aplikacjach prowadzisz rozmowy?</value></data>
-  <data name="CallsHint" xml:space="preserve"><value>Jeśli pora na odpoczynek wypadnie w trakcie rozmowy, ekran się nie zablokuje. Przerwa zacznie się kilka sekund po rozmowie, bez kolejnego ostrzeżenia.</value></data>
+  <data name="CallsHint" xml:space="preserve"><value>Podczas rozmowy ekran się nie zablokuje.</value></data>
   <data name="AddApp" xml:space="preserve"><value>_Dodaj</value></data>
   <data name="OpenApps" xml:space="preserve"><value>Teraz otwarte</value></data>
   <data name="ChooseProgram" xml:space="preserve"><value>_Wybierz program…</value></data>

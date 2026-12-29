@@ -38,6 +38,8 @@ public partial class SettingsWindow : Window
 
     private const int IconSize = 72; // Twice the size on the screen, for scaled displays
 
+    public static string RenameSpoken => Strings.Spoken(Strings.Rename);
+
     private readonly State _state;
     private readonly Action _save;
     private readonly Settings _settings;
@@ -60,9 +62,9 @@ public partial class SettingsWindow : Window
         // For screen readers, without the access key marks
         string[] names = [Strings.SectionBreaks, Strings.SectionCalls, Strings.SectionAppearance];
         for (var i = 0; i < names.Length; i++)
-            AutomationProperties.SetName((ListBoxItem)Sections.Items[i], names[i].Replace("_", ""));
+            AutomationProperties.SetName((ListBoxItem)Sections.Items[i], Strings.Spoken(names[i]));
         Loaded += (_, _) => ((ListBoxItem)Sections.SelectedItem).Focus();
-        PreviewKeyDown += PressAccessKey;
+        AccessKeys.Attach(this);
 
         var settings = _settings = state.Pending ?? state.Active;
         var schedule = _schedules.FirstOrDefault(s => s.Work == settings.Work.TotalMinutes) ?? _schedules[0];
@@ -108,17 +110,6 @@ public partial class SettingsWindow : Window
 
     private void SelectSection(object sender, KeyboardFocusChangedEventArgs e) => ((ListBoxItem)sender).IsSelected = true;
 
-    /// <summary>Alt with a letter works in any keyboard layout: the Russian window understands Alt+П typed as Alt+G.</summary>
-    private void PressAccessKey(object sender, KeyEventArgs e)
-    {
-        if (e.Key != Key.System || Keyboard.Modifiers != ModifierKeys.Alt) return;
-        var window = PresentationSource.FromVisual(this);
-        var key = Native.Letters(KeyInterop.VirtualKeyFromKey(e.SystemKey)).FirstOrDefault(letter => AccessKeyManager.IsKeyRegistered(window, letter));
-        if (key is null) return;
-        AccessKeyManager.ProcessKey(window, key, false);
-        e.Handled = true;
-    }
-
     private void ScheduleChosen(object sender, RoutedEventArgs e) =>
         ClockHint.Text = ((ScheduleCard)((RadioButton)sender).DataContext).Clock;
 
@@ -149,6 +140,7 @@ public partial class SettingsWindow : Window
         };
         menu.Items.Add(choose);
         Strings.ApplyTo(menu);
+        AccessKeys.Attach(menu);
         menu.IsOpen = true;
     }
 
@@ -176,6 +168,7 @@ public partial class SettingsWindow : Window
         remove.Click += (_, _) => _tiles.Remove(tile);
         var menu = new ContextMenu { PlacementTarget = button, Placement = PlacementMode.Bottom, Items = { rename, remove } };
         Strings.ApplyTo(menu);
+        AccessKeys.Attach(menu);
         menu.IsOpen = true;
     }
 

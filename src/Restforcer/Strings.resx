@@ -36,10 +36,11 @@
   <data name="ClockHint50" xml:space="preserve"><value>Breaks at :50 of every hour</value></data>
   <data name="ClockHint100" xml:space="preserve"><value>Breaks every two hours: 09:40, 11:40, 13:40 and so on</value></data>
   <data name="CallsTitle" xml:space="preserve"><value>Breaks don't interrupt calls</value></data>
-  <data name="CallsAndClock" xml:space="preserve"><value>When breaks go strictly by the clock, only what is left of the break remains after the call.</value></data>
+  <data name="CallsAndIdle" xml:space="preserve"><value>If a break is due, it starts a few seconds after the call, without another warning.</value></data>
+  <data name="CallsAndClock" xml:space="preserve"><value>After the call, you get only the time left in the scheduled break. If the break is already over, it’s skipped.</value></data>
   <data name="CallsPrivacy" xml:space="preserve"><value>A call is when an app selected below is using the microphone. Restforcer only sees that it is in use: it doesn't listen or record. Other apps don't delay breaks.</value></data>
   <data name="CallApps" xml:space="preserve"><value>Which apps do you make calls with?</value></data>
-  <data name="CallsHint" xml:space="preserve"><value>If it's time to rest while you are talking, the screen stays open. The break starts a few seconds after the call ends, without another warning.</value></data>
+  <data name="CallsHint" xml:space="preserve"><value>The screen stays unlocked during a call.</value></data>
   <data name="AddApp" xml:space="preserve"><value>A_dd</value></data>
   <data name="OpenApps" xml:space="preserve"><value>Open now</value></data>
   <data name="ChooseProgram" xml:space="preserve"><value>_Choose a program…</value></data>

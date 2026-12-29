@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Resources;
 using System.Runtime.CompilerServices;
+using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Markup;
 
@@ -77,6 +78,7 @@ public static class Strings
     public static string ClockHint50 => Get();
     public static string ClockHint100 => Get();
     public static string CallsTitle => Get();
+    public static string CallsAndIdle => Get();
     public static string CallsAndClock => Get();
     public static string CallsPrivacy => Get();
     public static string CallApps => Get();
@@ -95,6 +97,9 @@ public static class Strings
     public static string OledHint => Get();
     public static string Cancel => Get();
     public static string Save => Get();
+
+    /// <summary>The text without its access key, "_Save" or "保存(_S)", for screen readers.</summary>
+    public static string Spoken(string text) => Regex.Replace(text, @"\u200F?\(_.\)|_", "");
 
     private static string Get([CallerMemberName] string name = "") => Resources.GetString(name, _culture)!;
 }

@@ -33,7 +33,10 @@ internal static class Native
         }
     }
 
-    /// <summary>What a key types in each installed keyboard layout, the current one first.</summary>
+    /// <summary>
+    /// What a key types in each installed keyboard layout, the current one first. Then the Latin letter of the key,
+    /// for people who have only an Arabic or Hindi layout.
+    /// </summary>
     public static IEnumerable<string> Letters(int virtualKey)
     {
         var layouts = new nint[GetKeyboardLayoutList(0, null)];
@@ -45,6 +48,7 @@ internal static class Native
             if (ToUnicodeEx((uint)virtualKey, 0, new byte[256], typed, typed.Length, keepKeyboardState, layout) == 1)
                 yield return typed[0].ToString();
         }
+        if (virtualKey is >= 'A' and <= 'Z') yield return ((char)virtualKey).ToString();
     }
 
     public static bool ShuttingDown => GetSystemMetrics(0x2000) != 0;

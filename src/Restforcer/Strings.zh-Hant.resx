@@ -36,10 +36,11 @@
   <data name="ClockHint50" xml:space="preserve"><value>每小時的 50 分開始休息</value></data>
   <data name="ClockHint100" xml:space="preserve"><value>每兩小時休息一次：09:40、11:40、13:40，以此類推</value></data>
   <data name="CallsTitle" xml:space="preserve"><value>休息不會打斷通話</value></data>
-  <data name="CallsAndClock" xml:space="preserve"><value>如果嚴格依照固定時刻休息，通話結束後只會休息剩下的時間。</value></data>
+  <data name="CallsAndIdle" xml:space="preserve"><value>如果已到休息時間，通話結束幾秒後就會開始休息，不會再次提醒。</value></data>
+  <data name="CallsAndClock" xml:space="preserve"><value>通話結束後，只會休息原定時段內剩下的時間。如果已超過結束時間，就會略過這次休息。</value></data>
   <data name="CallsPrivacy" xml:space="preserve"><value>下方所選的應用程式正在使用麥克風時，就視為通話中。Restforcer 只知道麥克風是否正在使用，不會聆聽或錄音。其他應用程式不會延後休息。</value></data>
   <data name="CallApps" xml:space="preserve"><value>您用哪些應用程式通話？</value></data>
-  <data name="CallsHint" xml:space="preserve"><value>如果到了休息時間您還在通話，螢幕不會鎖定。通話結束幾秒後就會開始休息，不會再次提醒。</value></data>
+  <data name="CallsHint" xml:space="preserve"><value>通話期間螢幕不會鎖定。</value></data>
   <data name="AddApp" xml:space="preserve"><value>新增(_D)</value></data>
   <data name="OpenApps" xml:space="preserve"><value>目前開啟的應用程式</value></data>
   <data name="ChooseProgram" xml:space="preserve"><value>選擇程式(_C)…</value></data>

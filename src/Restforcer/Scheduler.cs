@@ -17,7 +17,6 @@ public sealed class Scheduler(State state, DateTimeOffset sessionStart)
 
     private DateTimeOffset _lastCall;
     private bool _ticked;
-    private bool _wasInWindow;
 
     public Status Tick(DateTimeOffset now, DateTimeOffset lastInput, bool micInCall)
     {
@@ -35,10 +34,11 @@ public sealed class Scheduler(State state, DateTimeOffset sessionStart)
         // The input that woke the computer must not hide the rest that came before it
         if (!wasOff) state.LastActive = Max(state.LastActive, call ? now : lastInput);
         var away = now - state.LastActive;
+        var lastSeen = state.LastSeen;
         state.LastSeen = now;
         _ticked = true;
 
-        return state.Active.Counting == Counting.Clock ? TickClock(now, call) : TickIdle(now, call, away);
+        return state.Active.Counting == Counting.Clock ? TickClock(now, call, lastSeen) : TickIdle(now, call, away);
     }
 
     private Status TickIdle(DateTimeOffset now, bool call, TimeSpan away)
@@ -56,18 +56,18 @@ public sealed class Scheduler(State state, DateTimeOffset sessionStart)
         }
         else if (!call && now - state.WorkStart >= state.Active.Work)
         {
-            state.BreakEnd = now + state.Active.Break;
+            // The rest right before the break is a part of it. Negative when the clock was set back
+            state.BreakEnd = now + state.Active.Break - (away > TimeSpan.Zero ? away : TimeSpan.Zero);
             return new Status(true, state.BreakEnd.Value, false, false);
         }
         return new Status(false, NextBreak(now), call, false);
     }
 
-    private Status TickClock(DateTimeOffset now, bool call)
+    private Status TickClock(DateTimeOffset now, bool call, DateTimeOffset lastSeen)
     {
         var (start, inWindow) = Period(now);
-        var ended = _wasInWindow && !inWindow;
-        _wasInWindow = inWindow;
-        if (ended) return Finish(now, call);
+        // A new period means that a break is over, even if the app was closed or the computer was asleep
+        if (start > lastSeen) return Finish(now, call);
         if (!inWindow) return new Status(false, NextBreak(now), call, false);
         return call
             ? new Status(false, start + state.Active.Work, true, false)
@@ -82,7 +82,6 @@ public sealed class Scheduler(State state, DateTimeOffset sessionStart)
         {
             state.Active = pending;
             state.Pending = null;
-            _wasInWindow = false;
         }
         if (!state.QuitRequested) return new Status(false, NextBreak(now), call, false);
         state.QuitRequested = false;

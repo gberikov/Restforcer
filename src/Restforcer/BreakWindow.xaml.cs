@@ -85,7 +85,7 @@ public partial class BreakWindow : Window
     {
         string[] shuffled = [.. ideas];
         new Random(until.GetHashCode()).Shuffle(shuffled);
-        return shuffled[(int)left.TotalMinutes % shuffled.Length];
+        return shuffled[Math.Max(0, (int)Math.Ceiling(left.TotalMinutes) - 1) % shuffled.Length];
     }
 
     private void ProtectPixels(DateTimeOffset now)

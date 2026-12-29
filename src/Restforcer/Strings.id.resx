@@ -36,10 +36,11 @@
   <data name="ClockHint50" xml:space="preserve"><value>Istirahat pada menit :50 setiap jam</value></data>
   <data name="ClockHint100" xml:space="preserve"><value>Istirahat setiap dua jam: 09:40, 11:40, 13:40, dan seterusnya</value></data>
   <data name="CallsTitle" xml:space="preserve"><value>Istirahat tidak memotong panggilan</value></data>
-  <data name="CallsAndClock" xml:space="preserve"><value>Jika istirahat selalu pada waktu yang tetap, setelah panggilan Anda hanya mendapat sisa waktu istirahat.</value></data>
+  <data name="CallsAndIdle" xml:space="preserve"><value>Jika waktu istirahat sudah tiba, istirahat dimulai beberapa detik setelah panggilan, tanpa peringatan lagi.</value></data>
+  <data name="CallsAndClock" xml:space="preserve"><value>Setelah panggilan berakhir, Anda hanya mendapat sisa waktu istirahat sesuai jadwal. Jika waktunya sudah habis, istirahat ini dilewati.</value></data>
   <data name="CallsPrivacy" xml:space="preserve"><value>Panggilan berarti aplikasi yang dipilih di bawah sedang menggunakan mikrofon. Restforcer hanya tahu bahwa mikrofon sedang digunakan: tidak mendengarkan atau merekam. Aplikasi lain tidak menunda istirahat.</value></data>
   <data name="CallApps" xml:space="preserve"><value>Aplikasi apa yang Anda pakai untuk panggilan?</value></data>
-  <data name="CallsHint" xml:space="preserve"><value>Jika waktu istirahat tiba saat Anda sedang berbicara, layar tidak akan terkunci. Istirahat dimulai beberapa detik setelah panggilan selesai, tanpa peringatan lagi.</value></data>
+  <data name="CallsHint" xml:space="preserve"><value>Layar tidak akan terkunci selama panggilan.</value></data>
   <data name="AddApp" xml:space="preserve"><value>T_ambah</value></data>
   <data name="OpenApps" xml:space="preserve"><value>Sedang terbuka</value></data>
   <data name="ChooseProgram" xml:space="preserve"><value>_Pilih program…</value></data>

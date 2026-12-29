@@ -36,10 +36,11 @@
   <data name="ClockHint50" xml:space="preserve"><value>Перерви о :50 кожної години</value></data>
   <data name="ClockHint100" xml:space="preserve"><value>Перерви кожні дві години: 09:40, 11:40, 13:40 і так далі</value></data>
   <data name="CallsTitle" xml:space="preserve"><value>Перерви не заважають дзвінкам</value></data>
-  <data name="CallsAndClock" xml:space="preserve"><value>Якщо перерви йдуть чітко за годинником, після дзвінка залишиться тільки решта перерви.</value></data>
+  <data name="CallsAndIdle" xml:space="preserve"><value>Якщо настав час перерви, вона почнеться за кілька секунд після дзвінка без повторного попередження.</value></data>
+  <data name="CallsAndClock" xml:space="preserve"><value>Після дзвінка ви матимете лише час, що залишився до кінця запланованої перерви. Якщо цей час уже минув, перерву буде пропущено.</value></data>
   <data name="CallsPrivacy" xml:space="preserve"><value>Дзвінком вважається час, коли вибрана нижче програма використовує мікрофон. Restforcer бачить лише те, що мікрофон зайнятий: він не слухає і не записує. Інші програми перерву не затримують.</value></data>
   <data name="CallApps" xml:space="preserve"><value>У яких програмах ви телефонуєте?</value></data>
-  <data name="CallsHint" xml:space="preserve"><value>Якщо настав час відпочити, а ви розмовляєте, екран не закриється. Перерва почнеться за кілька секунд після завершення дзвінка, без нового попередження.</value></data>
+  <data name="CallsHint" xml:space="preserve"><value>Під час дзвінка екран не заблокується.</value></data>
   <data name="AddApp" xml:space="preserve"><value>Дод_ати</value></data>
   <data name="OpenApps" xml:space="preserve"><value>Зараз відкриті</value></data>
   <data name="ChooseProgram" xml:space="preserve"><value>_Вибрати програму…</value></data>

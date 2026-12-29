@@ -36,10 +36,11 @@
   <data name="ClockHint50" xml:space="preserve"><value>매시 50분에 휴식</value></data>
   <data name="ClockHint100" xml:space="preserve"><value>2시간마다 휴식: 09:40, 11:40, 13:40 등</value></data>
   <data name="CallsTitle" xml:space="preserve"><value>통화 중에는 휴식이 시작되지 않습니다</value></data>
-  <data name="CallsAndClock" xml:space="preserve"><value>정해진 시각에 맞춰 쉬는 경우, 통화가 끝나면 남은 휴식 시간만큼만 쉽니다.</value></data>
+  <data name="CallsAndIdle" xml:space="preserve"><value>휴식 시간이 되었다면 통화가 끝나고 몇 초 후 별도 알림 없이 휴식이 시작됩니다.</value></data>
+  <data name="CallsAndClock" xml:space="preserve"><value>통화가 끝나면 예정된 휴식 시간 중 남은 시간만큼만 쉽니다. 휴식 시간이 이미 끝났다면 이번 휴식은 건너뜁니다.</value></data>
   <data name="CallsPrivacy" xml:space="preserve"><value>아래에서 선택한 앱이 마이크를 사용하는 동안을 통화로 봅니다. Restforcer는 마이크가 사용 중인지만 확인하며, 소리를 듣거나 녹음하지 않습니다. 다른 앱은 휴식을 늦추지 않습니다.</value></data>
   <data name="CallApps" xml:space="preserve"><value>어떤 앱으로 통화하시나요?</value></data>
-  <data name="CallsHint" xml:space="preserve"><value>통화 중에 휴식 시간이 되어도 화면은 잠기지 않습니다. 통화가 끝나면 몇 초 후 별도 알림 없이 휴식이 시작됩니다.</value></data>
+  <data name="CallsHint" xml:space="preserve"><value>통화 중에는 화면이 잠기지 않습니다.</value></data>
   <data name="AddApp" xml:space="preserve"><value>추가(_D)</value></data>
   <data name="OpenApps" xml:space="preserve"><value>현재 열려 있는 앱</value></data>
   <data name="ChooseProgram" xml:space="preserve"><value>프로그램 선택(_C)…</value></data>

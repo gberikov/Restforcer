@@ -8,7 +8,7 @@
   <data name="BreakSoonText" xml:space="preserve"><value>La pantalla se bloqueará en {0}. Guarda tu trabajo.</value></data>
   <data name="QuitAfterBreak" xml:space="preserve"><value>_Salir después del próximo descanso</value></data>
   <data name="OpenSettings" xml:space="preserve"><value>_Configuración…</value></data>
-  <data name="StatusOnBreak" xml:space="preserve"><value>En descanso, quedan {0}</value></data>
+  <data name="StatusOnBreak" xml:space="preserve"><value>En descanso · Tiempo restante: {0}</value></data>
   <data name="StatusWaitingForCall" xml:space="preserve"><value>El descanso espera a que termine la llamada</value></data>
   <data name="StatusNextBreak" xml:space="preserve"><value>Próximo descanso en {0}</value></data>
   <data name="Minutes" xml:space="preserve"><value>{0} min</value></data>
@@ -36,10 +36,11 @@
   <data name="ClockHint50" xml:space="preserve"><value>Descansos en el minuto :50 de cada hora</value></data>
   <data name="ClockHint100" xml:space="preserve"><value>Descansos cada dos horas: 09:40, 11:40, 13:40, etc.</value></data>
   <data name="CallsTitle" xml:space="preserve"><value>Los descansos no interrumpen las llamadas</value></data>
-  <data name="CallsAndClock" xml:space="preserve"><value>Si los descansos son a horas fijas, después de la llamada solo tendrás lo que quede del descanso.</value></data>
+  <data name="CallsAndIdle" xml:space="preserve"><value>Si ya toca descansar, el descanso empieza unos segundos después de la llamada, sin otro aviso.</value></data>
+  <data name="CallsAndClock" xml:space="preserve"><value>Después de la llamada, solo dispondrás del tiempo que quede del descanso programado. Si ya ha terminado, se omitirá ese descanso.</value></data>
   <data name="CallsPrivacy" xml:space="preserve"><value>Hay una llamada cuando una de las aplicaciones seleccionadas abajo usa el micrófono. Restforcer solo ve que está en uso: no escucha ni graba. Las demás aplicaciones no retrasan los descansos.</value></data>
   <data name="CallApps" xml:space="preserve"><value>¿Con qué aplicaciones haces llamadas?</value></data>
-  <data name="CallsHint" xml:space="preserve"><value>Si llega la hora de descansar mientras hablas, la pantalla no se bloquea. El descanso empieza unos segundos después de la llamada, sin otro aviso.</value></data>
+  <data name="CallsHint" xml:space="preserve"><value>La pantalla no se bloquea durante una llamada.</value></data>
   <data name="AddApp" xml:space="preserve"><value>Ag_regar</value></data>
   <data name="OpenApps" xml:space="preserve"><value>Abiertas ahora</value></data>
   <data name="ChooseProgram" xml:space="preserve"><value>_Elegir un programa…</value></data>

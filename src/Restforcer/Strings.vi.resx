@@ -36,10 +36,11 @@
   <data name="ClockHint50" xml:space="preserve"><value>Nghỉ vào phút 50 của mỗi giờ</value></data>
   <data name="ClockHint100" xml:space="preserve"><value>Nghỉ hai giờ một lần: 09:40, 11:40, 13:40, v.v.</value></data>
   <data name="CallsTitle" xml:space="preserve"><value>Giờ nghỉ không làm gián đoạn cuộc gọi</value></data>
-  <data name="CallsAndClock" xml:space="preserve"><value>Khi nghỉ đúng theo đồng hồ, sau cuộc gọi bạn chỉ nghỉ phần thời gian còn lại.</value></data>
+  <data name="CallsAndIdle" xml:space="preserve"><value>Nếu đã đến giờ nghỉ, giờ nghỉ sẽ bắt đầu vài giây sau cuộc gọi và không báo lại.</value></data>
+  <data name="CallsAndClock" xml:space="preserve"><value>Sau cuộc gọi, bạn chỉ nghỉ trong thời gian còn lại theo lịch. Nếu đã hết giờ nghỉ, lần nghỉ này sẽ được bỏ qua.</value></data>
   <data name="CallsPrivacy" xml:space="preserve"><value>Bạn được coi là đang gọi khi một ứng dụng đã chọn bên dưới sử dụng micrô. Restforcer chỉ biết micrô đang được sử dụng, không nghe và không ghi âm. Các ứng dụng khác không làm hoãn giờ nghỉ.</value></data>
   <data name="CallApps" xml:space="preserve"><value>Bạn gọi bằng những ứng dụng nào?</value></data>
-  <data name="CallsHint" xml:space="preserve"><value>Nếu đến giờ nghỉ mà bạn đang nói chuyện, màn hình sẽ không bị khóa. Giờ nghỉ bắt đầu vài giây sau khi cuộc gọi kết thúc và không báo lại.</value></data>
+  <data name="CallsHint" xml:space="preserve"><value>Màn hình sẽ không bị khóa trong khi bạn gọi.</value></data>
   <data name="AddApp" xml:space="preserve"><value>_Thêm</value></data>
   <data name="OpenApps" xml:space="preserve"><value>Đang mở</value></data>
   <data name="ChooseProgram" xml:space="preserve"><value>_Chọn chương trình…</value></data>

@@ -36,10 +36,11 @@
   <data name="ClockHint50" xml:space="preserve"><value>Перерывы в :50 каждого часа</value></data>
   <data name="ClockHint100" xml:space="preserve"><value>Перерывы раз в два часа: 09:40, 11:40, 13:40 и так далее</value></data>
   <data name="CallsTitle" xml:space="preserve"><value>Перерыв не прервёт звонок</value></data>
-  <data name="CallsAndClock" xml:space="preserve"><value>Если перерывы идут строго по часам, после звонка останется только остаток перерыва.</value></data>
+  <data name="CallsAndIdle" xml:space="preserve"><value>Если подошло время перерыва, он начнётся через несколько секунд после звонка без повторного предупреждения.</value></data>
+  <data name="CallsAndClock" xml:space="preserve"><value>После звонка останется только время до конца перерыва. Если оно истекло, этот перерыв пропускается.</value></data>
   <data name="CallsPrivacy" xml:space="preserve"><value>Звонком считается время, когда выбранное ниже приложение использует микрофон. Restforcer видит только то, что микрофон занят: он не слушает и не записывает. Остальные приложения перерыв не задерживают.</value></data>
   <data name="CallApps" xml:space="preserve"><value>В каких приложениях вы созваниваетесь?</value></data>
-  <data name="CallsHint" xml:space="preserve"><value>Если пора отдыхать, а вы разговариваете, экран не закроется. Перерыв начнётся через несколько секунд после звонка, без нового предупреждения.</value></data>
+  <data name="CallsHint" xml:space="preserve"><value>Во время звонка экран не заблокируется.</value></data>
   <data name="AddApp" xml:space="preserve"><value>_Добавить</value></data>
   <data name="OpenApps" xml:space="preserve"><value>Сейчас открыты</value></data>
   <data name="ChooseProgram" xml:space="preserve"><value>_Выбрать программу…</value></data>
@@ -50,7 +51,7 @@
   <data name="AppliesAtOnce" xml:space="preserve"><value>Сейчас настройки применятся сразу. В следующий раз изменения будут ждать конца ближайшего перерыва.</value></data>
   <data name="Language" xml:space="preserve"><value>_Язык</value></data>
   <data name="LanguageOfWindows" xml:space="preserve"><value>Как в системе</value></data>
-  <data name="OledFriendly" xml:space="preserve"><value>OLED-friendly: _беречь экран от выгорания</value></data>
+  <data name="OledFriendly" xml:space="preserve"><value>_Беречь OLED-экран от выгорания</value></data>
   <data name="OledHint" xml:space="preserve"><value>Чёрный фон и тусклый текст, который раз в минуту меняет место. От движения мыши он ненадолго становится ярче.</value></data>
   <data name="Cancel" xml:space="preserve"><value>_Отмена</value></data>
   <data name="Save" xml:space="preserve"><value>_Сохранить</value></data>

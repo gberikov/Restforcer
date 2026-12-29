@@ -36,10 +36,11 @@
   <data name="ClockHint50" xml:space="preserve"><value>Pause al minuto :50 di ogni ora</value></data>
   <data name="ClockHint100" xml:space="preserve"><value>Pause ogni due ore: 09:40, 11:40, 13:40 e così via</value></data>
   <data name="CallsTitle" xml:space="preserve"><value>Le pause non interrompono le chiamate</value></data>
-  <data name="CallsAndClock" xml:space="preserve"><value>Quando le pause sono a orari fissi, dopo la chiamata rimane solo la parte restante della pausa.</value></data>
+  <data name="CallsAndIdle" xml:space="preserve"><value>Se è ora di fare una pausa, inizia pochi secondi dopo la chiamata, senza un altro avviso.</value></data>
+  <data name="CallsAndClock" xml:space="preserve"><value>Dopo la chiamata avrai solo il tempo che resta della pausa programmata. Se la pausa è già finita, verrà saltata.</value></data>
   <data name="CallsPrivacy" xml:space="preserve"><value>Una chiamata è in corso quando un’app selezionata qui sotto usa il microfono. Restforcer vede solo che il microfono è in uso: non ascolta e non registra. Le altre app non ritardano le pause.</value></data>
   <data name="CallApps" xml:space="preserve"><value>Quali app usi per le chiamate?</value></data>
-  <data name="CallsHint" xml:space="preserve"><value>Se è ora di fare una pausa mentre stai parlando, lo schermo non si blocca. La pausa inizia pochi secondi dopo la fine della chiamata, senza un altro avviso.</value></data>
+  <data name="CallsHint" xml:space="preserve"><value>Lo schermo non si blocca durante una chiamata.</value></data>
   <data name="AddApp" xml:space="preserve"><value>Aggi_ungi</value></data>
   <data name="OpenApps" xml:space="preserve"><value>Aperte ora</value></data>
   <data name="ChooseProgram" xml:space="preserve"><value>_Scegli un programma…</value></data>

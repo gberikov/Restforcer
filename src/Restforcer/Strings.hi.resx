@@ -36,10 +36,11 @@
   <data name="ClockHint50" xml:space="preserve"><value>हर घंटे :50 पर ब्रेक</value></data>
   <data name="ClockHint100" xml:space="preserve"><value>हर दो घंटे में ब्रेक: 09:40, 11:40, 13:40 वगैरह</value></data>
   <data name="CallsTitle" xml:space="preserve"><value>ब्रेक से कॉल नहीं रुकती</value></data>
-  <data name="CallsAndClock" xml:space="preserve"><value>जब ब्रेक ठीक घड़ी के हिसाब से होते हैं, तो कॉल के बाद ब्रेक का सिर्फ़ बचा हुआ समय मिलता है।</value></data>
+  <data name="CallsAndIdle" xml:space="preserve"><value>अगर ब्रेक का समय हो चुका है, तो कॉल के कुछ सेकंड बाद ब्रेक शुरू होगा, दोबारा सूचना नहीं मिलेगी।</value></data>
+  <data name="CallsAndClock" xml:space="preserve"><value>कॉल के बाद आपको तय ब्रेक का सिर्फ़ बचा हुआ समय मिलेगा। अगर ब्रेक का समय खत्म हो चुका है, तो यह ब्रेक छोड़ दिया जाएगा।</value></data>
   <data name="CallsPrivacy" xml:space="preserve"><value>जब नीचे चुना गया कोई ऐप माइक्रोफ़ोन का उपयोग करता है, तो उसे कॉल माना जाता है। Restforcer को सिर्फ़ इतना पता चलता है कि माइक्रोफ़ोन उपयोग में है: वह न सुनता है, न रिकॉर्ड करता है। दूसरे ऐप ब्रेक में देरी नहीं करते।</value></data>
   <data name="CallApps" xml:space="preserve"><value>आप किन ऐप से कॉल करते हैं?</value></data>
-  <data name="CallsHint" xml:space="preserve"><value>अगर आराम के समय आप बात कर रहे हों, तो स्क्रीन खुली रहेगी। कॉल खत्म होने के कुछ सेकंड बाद ब्रेक शुरू होगा, दोबारा सूचना नहीं मिलेगी।</value></data>
+  <data name="CallsHint" xml:space="preserve"><value>कॉल के दौरान स्क्रीन लॉक नहीं होगी।</value></data>
   <data name="AddApp" xml:space="preserve"><value>जोड़ें(_D)</value></data>
   <data name="OpenApps" xml:space="preserve"><value>अभी खुले हैं</value></data>
   <data name="ChooseProgram" xml:space="preserve"><value>प्रोग्राम चुनें(_C)…</value></data>

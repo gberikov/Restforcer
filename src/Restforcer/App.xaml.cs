@@ -156,6 +156,8 @@ public partial class App : Application
             Items = { _statusItem, new Separator(), _settingsItem, _quitItem },
         };
 
+        AccessKeys.Attach(menu);
+
         using var icon = GetResourceStream(new Uri("app.ico", UriKind.Relative)).Stream;
         _tray = new TaskbarIcon
         {

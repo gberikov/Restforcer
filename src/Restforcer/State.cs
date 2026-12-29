@@ -63,12 +63,32 @@ public sealed class State
     {
         try
         {
-            return JsonSerializer.Deserialize<State>(File.ReadAllText(path), Json) ?? new State();
+            var state = JsonSerializer.Deserialize<State>(File.ReadAllText(path), Json) ?? new State();
+            state.Active = Repair(state.Active) ?? new Settings();
+            state.Pending = Repair(state.Pending);
+            return state;
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException)
         {
             return new State();
         }
+    }
+
+    /// <summary>Puts defaults in place of values that would crash the app at every start.</summary>
+    private static Settings? Repair(Settings? settings)
+    {
+        if (settings is null) return null;
+        var defaults = new Settings();
+        var day = TimeSpan.FromDays(1);
+        var usable = settings.Work > TimeSpan.Zero && settings.Work < day && settings.Break > TimeSpan.Zero && settings.Break < day;
+        return settings with
+        {
+            Work = usable ? settings.Work : defaults.Work,
+            Break = usable ? settings.Break : defaults.Break,
+            Counting = Enum.IsDefined(settings.Counting) ? settings.Counting : defaults.Counting,
+            CallApps = settings.CallApps?.Where(process => process is not null).ToArray() ?? defaults.CallApps,
+            CustomApps = settings.CustomApps?.Where(app => app?.Process is not null).ToArray() ?? defaults.CustomApps,
+        };
     }
 
     public void Save(string path)
