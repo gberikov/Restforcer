@@ -1,7 +1,7 @@
 # Restforcer
 
 A Windows tray app that makes you take breaks. When it's time to rest, it covers every monitor and blocks the
-keyboard and mouse until the break is over. The interface is in Russian.
+keyboard and mouse until the break is over. The interface is in English or Russian, following Windows.
 
 > **There is no way out of a break.** No skip, no postpone, no emergency exit. You get a warning 2 minutes and
 > 10 seconds before: save your work.
@@ -31,9 +31,14 @@ Put `artifacts\Restforcer.exe` where it will stay, because Windows will start it
 
 To try it safely, `dotnet run --project src/Restforcer -- --demo` works for 20 seconds, blocks for 6 and quits.
 
+## Translate
+
+Copy `src/Restforcer/Strings.resx` to `Strings.<language code>.resx`, for example `Strings.de.resx`, and translate the
+values. `dotnet test` checks that nothing is missing.
+
 ## Remove
 
-Choose "Выйти после перерыва" in the tray menu and wait for the break to end. Then delete the exe, the
+Choose "Quit after the next break" in the tray menu and wait for the break to end. Then delete the exe, the
 `%APPDATA%\Restforcer` folder and the `Restforcer` value in
 `HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run`.
 

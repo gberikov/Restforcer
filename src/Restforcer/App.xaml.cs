@@ -119,14 +119,14 @@ public partial class App : Application
         {
             if (_left <= threshold || left > threshold || left <= TimeSpan.Zero) continue;
             SystemSounds.Exclamation.Play();
-            _tray.ShowBalloonTip(5000, "Скоро перерыв", $"Экран заблокируется через {Format(left)}. Сохраните работу.", Forms.ToolTipIcon.Info);
+            _tray.ShowBalloonTip(5000, Strings.BreakSoonTitle, string.Format(Strings.BreakSoonText, Format(left)), Forms.ToolTipIcon.Info);
         }
     }
 
     private void CreateTray()
     {
         _statusItem = new Forms.ToolStripMenuItem { Enabled = false };
-        _quitItem = new Forms.ToolStripMenuItem("Выйти после перерыва") { CheckOnClick = true, Checked = _state.QuitRequested };
+        _quitItem = new Forms.ToolStripMenuItem(Strings.QuitAfterBreak) { CheckOnClick = true, Checked = _state.QuitRequested };
         _quitItem.Click += (_, _) =>
         {
             _state.QuitRequested = _quitItem.Checked;
@@ -134,7 +134,7 @@ public partial class App : Application
         };
         var menu = new Forms.ContextMenuStrip();
         menu.Items.AddRange(_statusItem, new Forms.ToolStripSeparator(),
-            new Forms.ToolStripMenuItem("Настройки…", null, (_, _) => OpenSettings()), _quitItem);
+            new Forms.ToolStripMenuItem(Strings.OpenSettings, null, (_, _) => OpenSettings()), _quitItem);
 
         using var icon = GetResourceStream(new Uri("app.ico", UriKind.Relative)).Stream;
         _tray = new Forms.NotifyIcon
@@ -150,9 +150,9 @@ public partial class App : Application
     {
         _statusItem.Text = status switch
         {
-            { Blocking: true } => $"Перерыв, осталось {Format(left)}",
-            { InCall: true } when left <= TimeSpan.Zero => "Перерыв ждёт конца звонка",
-            _ => $"До перерыва {Format(left)}",
+            { Blocking: true } => string.Format(Strings.StatusOnBreak, Format(left)),
+            { InCall: true } when left <= TimeSpan.Zero => Strings.StatusWaitingForCall,
+            _ => string.Format(Strings.StatusNextBreak, Format(left)),
         };
         _tray.Text = "Restforcer: " + _statusItem.Text;
     }
@@ -178,6 +178,6 @@ public partial class App : Application
 
     /// <summary>Rounds up, so the countdown shows zero only when time is up.</summary>
     private static string Format(TimeSpan left) => left > TimeSpan.FromMinutes(1)
-        ? $"{Math.Ceiling(left.TotalMinutes)} мин"
-        : $"{Math.Max(0, Math.Ceiling(left.TotalSeconds))} с";
+        ? string.Format(Strings.Minutes, Math.Ceiling(left.TotalMinutes))
+        : string.Format(Strings.Seconds, Math.Max(0, Math.Ceiling(left.TotalSeconds)));
 }

@@ -16,7 +16,7 @@ public partial class BreakWindow : Window
     {
         var left = TimeSpan.FromSeconds(Math.Ceiling((until - now).TotalSeconds));
         Countdown.Text = $"{(int)left.TotalMinutes}:{left.Seconds:00}";
-        EndTime.Text = $"до {until.LocalDateTime:HH:mm}";
+        EndTime.Text = string.Format(Strings.Until, until.LocalDateTime);
 
         var handle = new WindowInteropHelper(this).EnsureHandle();
         if (!IsVisible)

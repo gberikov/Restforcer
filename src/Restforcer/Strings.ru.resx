@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="BreakSoonTitle" xml:space="preserve"><value>Скоро перерыв</value></data>
+  <data name="BreakSoonText" xml:space="preserve"><value>Экран заблокируется через {0}. Сохраните работу.</value></data>
+  <data name="QuitAfterBreak" xml:space="preserve"><value>Выйти после перерыва</value></data>
+  <data name="OpenSettings" xml:space="preserve"><value>Настройки…</value></data>
+  <data name="StatusOnBreak" xml:space="preserve"><value>Перерыв, осталось {0}</value></data>
+  <data name="StatusWaitingForCall" xml:space="preserve"><value>Перерыв ждёт конца звонка</value></data>
+  <data name="StatusNextBreak" xml:space="preserve"><value>До перерыва {0}</value></data>
+  <data name="Minutes" xml:space="preserve"><value>{0} мин</value></data>
+  <data name="Seconds" xml:space="preserve"><value>{0} с</value></data>
+  <data name="BreakWindowTitle" xml:space="preserve"><value>Restforcer: перерыв</value></data>
+  <data name="TakeBreak" xml:space="preserve"><value>Перерыв</value></data>
+  <data name="Until" xml:space="preserve"><value>до {0:HH:mm}</value></data>
+  <data name="SettingsTitle" xml:space="preserve"><value>Restforcer: настройки</value></data>
+  <data name="Schedule" xml:space="preserve"><value>_Работа и перерыв</value></data>
+  <data name="ScheduleItem" xml:space="preserve"><value>{0} минут работы, {1} минут отдыха</value></data>
+  <data name="WhenToBreak" xml:space="preserve"><value>Когда начинать перерыв</value></data>
+  <data name="IdleCounting" xml:space="preserve"><value>После непрерывной работы</value></data>
+  <data name="IdleHint" xml:space="preserve"><value>Время вдали от компьютера считается отдыхом</value></data>
+  <data name="ClockCounting" xml:space="preserve"><value>Строго по часам</value></data>
+  <data name="ClockHint25" xml:space="preserve"><value>Перерывы в :25 и :55 каждого часа</value></data>
+  <data name="ClockHint50" xml:space="preserve"><value>Перерывы в :50 каждого часа</value></data>
+  <data name="ClockHint100" xml:space="preserve"><value>Перерывы раз в два часа: 09:40, 11:40, 13:40 и так далее</value></data>
+  <data name="CallApps" xml:space="preserve"><value>_Приложения для звонков, по одному в строке</value></data>
+  <data name="MicrophoneUsed" xml:space="preserve"><value>Сейчас микрофон занимают: {0}</value></data>
+  <data name="MicrophoneFree" xml:space="preserve"><value>Сейчас микрофон никто не занимает. Чтобы узнать имя приложения, откройте это окно во время звонка.</value></data>
+  <data name="AppliesAfterBreak" xml:space="preserve"><value>Изменения вступят в силу после ближайшего перерыва.</value></data>
+  <data name="AppliesAtOnce" xml:space="preserve"><value>Сейчас настройки применятся сразу. В следующий раз изменения будут ждать конца ближайшего перерыва.</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Отмена</value></data>
+  <data name="Save" xml:space="preserve"><value>Сохранить</value></data>
+</root>

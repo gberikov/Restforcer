@@ -1,11 +1,12 @@
 <Window x:Class="Restforcer.BreakWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Restforcer: перерыв"
+        xmlns:local="clr-namespace:Restforcer"
+        Title="{x:Static local:Strings.BreakWindowTitle}"
         WindowStyle="None" ResizeMode="NoResize" ShowInTaskbar="False" Topmost="True"
         WindowStartupLocation="Manual" Background="#0E1512" Cursor="None">
     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-        <TextBlock Text="Перерыв" FontSize="28" Foreground="#8FA89B" HorizontalAlignment="Center" />
+        <TextBlock Text="{x:Static local:Strings.TakeBreak}" FontSize="28" Foreground="#8FA89B" HorizontalAlignment="Center" />
         <TextBlock x:Name="Countdown" FontSize="160" FontWeight="Light" Foreground="#E6F2EB"
                    HorizontalAlignment="Center" Typography.NumeralAlignment="Tabular" />
         <TextBlock x:Name="EndTime" FontSize="28" Foreground="#8FA89B" HorizontalAlignment="Center" />

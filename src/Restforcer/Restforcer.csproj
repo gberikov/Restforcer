@@ -13,6 +13,7 @@
     <ApplicationIcon>app.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <Version>0.1.0</Version>
+    <NeutralLanguage>en</NeutralLanguage>
     <Description>Makes you take breaks: locks the screen, keyboard and mouse on a schedule</Description>
     <!-- WPF0001: the Fluent ThemeMode API is still marked experimental. WFO0003: DPI awareness is in the manifest because this is a WPF app -->
     <NoWarn>$(NoWarn);WPF0001;WFO0003</NoWarn>

@@ -5,11 +5,11 @@ namespace Restforcer;
 
 public partial class SettingsWindow : Window
 {
-    private static readonly (string Name, int Work, int Break, string Clock)[] Schedules =
+    private static readonly (int Work, int Break, string Clock)[] Schedules =
     [
-        ("25 минут работы, 5 минут отдыха", 25, 5, "Перерывы в :25 и :55 каждого часа"),
-        ("50 минут работы, 10 минут отдыха", 50, 10, "Перерывы в :50 каждого часа"),
-        ("100 минут работы, 20 минут отдыха", 100, 20, "Перерывы раз в два часа: 09:40, 11:40, 13:40 и так далее"),
+        (25, 5, Strings.ClockHint25),
+        (50, 10, Strings.ClockHint50),
+        (100, 20, Strings.ClockHint100),
     ];
 
     private readonly State _state;
@@ -23,7 +23,7 @@ public partial class SettingsWindow : Window
 
         var settings = state.Pending ?? state.Active;
         Schedule.SelectionChanged += (_, _) => ClockHint.Text = Schedules[Schedule.SelectedIndex].Clock;
-        Schedule.ItemsSource = Schedules.Select(s => s.Name).ToArray();
+        Schedule.ItemsSource = Schedules.Select(s => string.Format(Strings.ScheduleItem, s.Work, s.Break)).ToArray();
         Schedule.SelectedIndex = Math.Max(0, Array.FindIndex(Schedules, s => s.Work == settings.Work.TotalMinutes));
         IdleCounting.IsChecked = settings.Counting == Counting.Idle;
         ClockCounting.IsChecked = settings.Counting == Counting.Clock;
@@ -31,11 +31,11 @@ public partial class SettingsWindow : Window
 
         var recording = Microphone.Users();
         Recording.Text = recording.Count > 0
-            ? $"Сейчас микрофон занимают: {string.Join(", ", recording)}"
-            : "Сейчас микрофон никто не занимает. Чтобы узнать имя приложения, откройте это окно во время звонка.";
+            ? string.Format(Strings.MicrophoneUsed, string.Join(", ", recording))
+            : Strings.MicrophoneFree;
         Note.Text = state.Configured
-            ? "Изменения вступят в силу после ближайшего перерыва."
-            : "Сейчас настройки применятся сразу. В следующий раз изменения будут ждать конца ближайшего перерыва.";
+            ? Strings.AppliesAfterBreak
+            : Strings.AppliesAtOnce;
     }
 
     private void Save(object sender, RoutedEventArgs e)
