@@ -61,6 +61,20 @@ public sealed class SoundRow(SoundMoment moment, string name, CustomSound sound)
             PropertyChanged?.Invoke(this, new(nameof(Source)));
         }
     }
+
+    public string ListenGlyph => Playing ? "\uE769" : "\uE768";
+    public string ListenText => Playing ? Strings.StopListening : Strings.Listen;
+
+    public bool Playing
+    {
+        get;
+        set
+        {
+            field = value;
+            PropertyChanged?.Invoke(this, new(nameof(ListenGlyph)));
+            PropertyChanged?.Invoke(this, new(nameof(ListenText)));
+        }
+    }
 }
 
 public partial class SettingsWindow : Window
@@ -214,7 +228,7 @@ public partial class SettingsWindow : Window
         if (style == _soundStyle) return;
         _soundStyle = style;
         ShowSoundRows();
-        // Files can be long, so they are played one by one
+        // Someone who makes a theme picks the sounds first
         PlaySounds(style is SoundStyle.Custom or SoundStyle.Off ? [] : _soundRows);
     }
 
@@ -225,18 +239,27 @@ public partial class SettingsWindow : Window
         CustomHint.Visibility = _soundStyle == SoundStyle.Custom ? Visibility.Visible : Visibility.Collapsed;
     }
 
-    private void Listen(object sender, RoutedEventArgs e) => PlaySounds((SoundRow)((Button)sender).Tag);
+    /// <summary>Plays from this sound to the last one.</summary>
+    private void ListenOrStop(object sender, RoutedEventArgs e)
+    {
+        var row = (SoundRow)((Button)sender).Tag;
+        PlaySounds(row.Playing ? [] : _soundRows[(int)row.Moment..]);
+    }
 
-    /// <summary>Takes the place of what is playing, but a sound of a theme ends first.</summary>
+    /// <summary>Takes the place of what is playing.</summary>
     private async void PlaySounds(params SoundRow[] rows)
     {
         _listening.Cancel();
+        foreach (var row in _soundRows) row.Playing = false;
         var stop = (_listening = new()).Token;
         var style = _soundStyle;
         foreach (var row in rows)
         {
-            if (stop.IsCancellationRequested) return;
+            row.Playing = true;
             await Sounds.Play(style == SoundStyle.Custom ? row.Sound : new CustomSound(style), row.Moment, stop);
+            // The buttons belong to whoever stopped this
+            if (stop.IsCancellationRequested) return;
+            row.Playing = false;
         }
     }
 

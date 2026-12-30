@@ -89,7 +89,7 @@ public static class Sounds
         _ => Electric[(int)moment],
     };
 
-    /// <summary>Ends when the sound does. Only a file can be stopped earlier.</summary>
+    /// <summary>Ends when the sound does or is stopped.</summary>
     public static async Task Play(CustomSound sound, SoundMoment moment, CancellationToken stop = default)
     {
         // A file that is gone or broken must not hide the end of a break
@@ -98,7 +98,7 @@ public static class Sounds
             if (await PlayFile(file, moment == SoundMoment.BreakEnd ? 1 : 0.5, stop)) return;
             sound = new(SoundStyle.Electric);
         }
-        if (Of(sound.Style, moment) is { } chime) await chime.Play();
+        if (Of(sound.Style, moment) is { } chime) await chime.Play(stop);
     }
 
     /// <summary>On a thread of its own, because starting the media player can hold up the input hooks.</summary>

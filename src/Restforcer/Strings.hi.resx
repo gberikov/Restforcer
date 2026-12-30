@@ -78,6 +78,7 @@
   <data name="SoundSynthesizer" xml:space="preserve"><value>सिंथेसाइज़र</value></data>
   <data name="SoundOff" xml:space="preserve"><value>बंद</value></data>
   <data name="Listen" xml:space="preserve"><value>सुनें</value></data>
+  <data name="StopListening" xml:space="preserve"><value>रोकें</value></data>
   <data name="Cancel" xml:space="preserve"><value>रद्द करें(_N)</value></data>
   <data name="Save" xml:space="preserve"><value>सहेजें(_S)</value></data>
 </root>

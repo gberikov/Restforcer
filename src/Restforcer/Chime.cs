@@ -16,17 +16,23 @@ public sealed record Timbre(double Echo, double Bend, Func<double, double, doubl
 /// <summary>A few notes, each of which can slide to another pitch. Made here, so there are no sound files to ship or to license.</summary>
 public sealed record Chime(Timbre Timbre, double Volume, params (double At, double Length, double From, double To)[] Notes)
 {
-    private const int Rate = 44100;
+    private const int Rate = 44100, Header = 44;
 
     /// <summary>Seconds for the echo to fade.</summary>
     private const double Tail = 1;
 
-    /// <summary>Ends when the sound does.</summary>
-    public Task Play() => Task.Run(() =>
+    /// <summary>Ends when the sound does. Windows plays one such sound at a time, so a new one cuts this one off.</summary>
+    public async Task Play(CancellationToken stop = default)
     {
-        using var player = new SoundPlayer(new MemoryStream(Wave()));
-        player.PlaySync();
-    });
+        var wave = await Task.Run(Wave);
+        if (stop.IsCancellationRequested) return;
+        using var player = new SoundPlayer(new MemoryStream(wave));
+        // At once, not after the wait: by then it would stop the sound that came next
+        using var stopping = stop.Register(player.Stop);
+        player.Play();
+        var length = TimeSpan.FromSeconds((double)(wave.Length - Header) / sizeof(short) / Rate);
+        await Task.Delay(length, stop).ConfigureAwait(ConfigureAwaitOptions.ContinueOnCapturedContext | ConfigureAwaitOptions.SuppressThrowing);
+    }
 
     /// <summary>A mono 16-bit WAV file.</summary>
     public byte[] Wave()

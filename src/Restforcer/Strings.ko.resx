@@ -78,6 +78,7 @@
   <data name="SoundSynthesizer" xml:space="preserve"><value>신시사이저</value></data>
   <data name="SoundOff" xml:space="preserve"><value>끔</value></data>
   <data name="Listen" xml:space="preserve"><value>들어 보기</value></data>
+  <data name="StopListening" xml:space="preserve"><value>중지</value></data>
   <data name="Cancel" xml:space="preserve"><value>취소(_N)</value></data>
   <data name="Save" xml:space="preserve"><value>저장(_S)</value></data>
 </root>

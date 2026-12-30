@@ -78,6 +78,7 @@
   <data name="SoundSynthesizer" xml:space="preserve"><value>Синтезатор</value></data>
   <data name="SoundOff" xml:space="preserve"><value>Вимкнено</value></data>
   <data name="Listen" xml:space="preserve"><value>Прослухати</value></data>
+  <data name="StopListening" xml:space="preserve"><value>Зупинити</value></data>
   <data name="Cancel" xml:space="preserve"><value>_Скасувати</value></data>
   <data name="Save" xml:space="preserve"><value>_Зберегти</value></data>
 </root>

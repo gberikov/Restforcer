@@ -348,8 +348,8 @@
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
                             <DockPanel Margin="0,0,0,4">
-                                <Button DockPanel.Dock="Right" Tag="{Binding}" Click="Listen" Content="&#xE768;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
-                                        Margin="8,0,0,0" ToolTip="{x:Static local:Strings.Listen}" AutomationProperties.Name="{x:Static local:Strings.Listen}"
+                                <Button DockPanel.Dock="Right" Tag="{Binding}" Click="ListenOrStop" Content="{Binding ListenGlyph}" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                        Margin="8,0,0,0" ToolTip="{Binding ListenText}" AutomationProperties.Name="{Binding ListenText}"
                                         AutomationProperties.HelpText="{Binding Name}" />
                                 <Button DockPanel.Dock="Right" Tag="{Binding}" Click="OpenSoundMenu" Width="170" Margin="8,0,0,0" HorizontalContentAlignment="Stretch"
                                         AutomationProperties.Name="{Binding Source}" AutomationProperties.HelpText="{Binding Name}"

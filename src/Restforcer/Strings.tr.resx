@@ -78,6 +78,7 @@
   <data name="SoundSynthesizer" xml:space="preserve"><value>Sentezleyici</value></data>
   <data name="SoundOff" xml:space="preserve"><value>Kapalı</value></data>
   <data name="Listen" xml:space="preserve"><value>Dinle</value></data>
+  <data name="StopListening" xml:space="preserve"><value>Durdur</value></data>
   <data name="Cancel" xml:space="preserve"><value>İ_ptal</value></data>
   <data name="Save" xml:space="preserve"><value>_Kaydet</value></data>
 </root>

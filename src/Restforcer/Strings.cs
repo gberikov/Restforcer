@@ -120,6 +120,7 @@ public static class Strings
     public static string SoundSynthesizer => Get();
     public static string SoundOff => Get();
     public static string Listen => Get();
+    public static string StopListening => Get();
     public static string Cancel => Get();
     public static string Save => Get();
 

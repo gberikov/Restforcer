@@ -78,6 +78,7 @@
   <data name="SoundSynthesizer" xml:space="preserve"><value>合成器</value></data>
   <data name="SoundOff" xml:space="preserve"><value>關閉</value></data>
   <data name="Listen" xml:space="preserve"><value>試聽</value></data>
+  <data name="StopListening" xml:space="preserve"><value>停止</value></data>
   <data name="Cancel" xml:space="preserve"><value>取消(_N)</value></data>
   <data name="Save" xml:space="preserve"><value>儲存(_S)</value></data>
 </root>

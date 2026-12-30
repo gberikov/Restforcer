@@ -78,6 +78,7 @@
   <data name="SoundSynthesizer" xml:space="preserve"><value>Synthesizer</value></data>
   <data name="SoundOff" xml:space="preserve"><value>Nonaktif</value></data>
   <data name="Listen" xml:space="preserve"><value>Dengarkan</value></data>
+  <data name="StopListening" xml:space="preserve"><value>Hentikan</value></data>
   <data name="Cancel" xml:space="preserve"><value>_Batal</value></data>
   <data name="Save" xml:space="preserve"><value>_Simpan</value></data>
 </root>

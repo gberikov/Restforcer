@@ -78,6 +78,7 @@
   <data name="SoundSynthesizer" xml:space="preserve"><value>Sintetizzatore</value></data>
   <data name="SoundOff" xml:space="preserve"><value>Disattivati</value></data>
   <data name="Listen" xml:space="preserve"><value>Ascolta</value></data>
+  <data name="StopListening" xml:space="preserve"><value>Interrompi</value></data>
   <data name="Cancel" xml:space="preserve"><value>A_nnulla</value></data>
   <data name="Save" xml:space="preserve"><value>_Salva</value></data>
 </root>
