@@ -54,7 +54,7 @@
   <data name="Language" xml:space="preserve"><value>Ba_hasa</value></data>
   <data name="LanguageOfWindows" xml:space="preserve"><value>Sama dengan sistem</value></data>
   <data name="OledFriendly" xml:space="preserve"><value>Layar istirahat ramah _OLED</value></data>
-  <data name="OledHint" xml:space="preserve"><value>Latar belakang hitam dan teks redup yang berpindah setiap menit. Gerakkan mouse untuk membuatnya lebih terang sejenak.</value></data>
+  <data name="OledHint" xml:space="preserve"><value>Latar belakang hitam dan teks redup. Gerakkan mouse untuk membuatnya lebih terang sejenak.</value></data>
   <data name="Cancel" xml:space="preserve"><value>_Batal</value></data>
   <data name="Save" xml:space="preserve"><value>_Simpan</value></data>
 </root>

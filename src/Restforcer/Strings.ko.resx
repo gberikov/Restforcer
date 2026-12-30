@@ -54,7 +54,7 @@
   <data name="Language" xml:space="preserve"><value>언어(_L)</value></data>
   <data name="LanguageOfWindows" xml:space="preserve"><value>시스템과 동일</value></data>
   <data name="OledFriendly" xml:space="preserve"><value>OLED 보호용 휴식 화면(_O)</value></data>
-  <data name="OledHint" xml:space="preserve"><value>검은 배경에 어두운 글자가 표시되고 1분마다 위치가 바뀝니다. 마우스를 움직이면 잠시 밝아집니다.</value></data>
+  <data name="OledHint" xml:space="preserve"><value>검은 배경에 어두운 글자가 표시됩니다. 마우스를 움직이면 잠시 밝아집니다.</value></data>
   <data name="Cancel" xml:space="preserve"><value>취소(_N)</value></data>
   <data name="Save" xml:space="preserve"><value>저장(_S)</value></data>
 </root>

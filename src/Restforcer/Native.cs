@@ -85,13 +85,39 @@ internal static class Native
         return result;
     }
 
-    /// <summary>Hides the window from Alt+Tab and Task View.</summary>
-    public static void MakeToolWindow(nint window)
+    /// <summary>Hides the window from Alt+Tab and Task View, and makes it see-through until <see cref="SetOpacity"/>.</summary>
+    public static void MakeOverlay(nint window)
     {
-        const int exStyle = -20, toolWindow = 0x80;
-        SetWindowLongPtr(window, exStyle, GetWindowLongPtr(window, exStyle) | toolWindow);
+        const int toolWindow = 0x80;
+        SetWindowSubclass(window, KeepLayered, 1, 0);
+        AddExStyle(window, toolWindow | Layered);
+        SetOpacity(window, 0);
     }
 
+    /// <summary>Fades the whole window. AllowsTransparency would do it too, but draws a full screen much slower.</summary>
+    public static void SetOpacity(nint window, double opacity)
+    {
+        const uint alpha = 2;
+        SetLayeredWindowAttributes(window, 0, (byte)Math.Round(opacity * 255), alpha);
+    }
+
+    public static void LetClicksThrough(nint window) => AddExStyle(window, 0x20);
+
+    private const int ExStyle = -20, Layered = 0x80000;
+
+    private static void AddExStyle(nint window, int style) =>
+        SetWindowLongPtr(window, ExStyle, GetWindowLongPtr(window, ExStyle) | (nint)style);
+
+    /// <summary>WPF takes the layered style off whenever the window is moved, so put it back before the change is made.</summary>
+    private static readonly SubclassProc KeepLayered = (window, message, which, styles, _, _) =>
+    {
+        const uint styleChanging = 0x7C;
+        if (message != styleChanging || which != ExStyle) return DefSubclassProc(window, message, which, styles);
+        // STYLESTRUCT: the old style, then the new one
+        Marshal.WriteInt32(styles, 4, Marshal.ReadInt32(styles, 4) | Layered);
+        return 0;
+    };
+    private delegate nint SubclassProc(nint window, uint message, nint wParam, nint lParam, nuint id, nuint data);
     /// <summary>Puts the window above all others at the given place, in physical pixels.</summary>
     public static void PinTopmost(nint window, System.Drawing.Rectangle bounds)
     {
@@ -146,6 +172,9 @@ internal static class Native
     [DllImport("user32.dll")] private static extern bool EnumDisplayMonitors(nint context, nint clip, MonitorProc proc, nint data);
     [DllImport("user32.dll", EntryPoint = "GetWindowLongPtrW")] private static extern nint GetWindowLongPtr(nint window, int index);
     [DllImport("user32.dll", EntryPoint = "SetWindowLongPtrW")] private static extern nint SetWindowLongPtr(nint window, int index, nint value);
+    [DllImport("comctl32.dll")] private static extern bool SetWindowSubclass(nint window, SubclassProc proc, nuint id, nuint data);
+    [DllImport("comctl32.dll")] private static extern nint DefSubclassProc(nint window, uint message, nint wParam, nint lParam);
+    [DllImport("user32.dll")] private static extern bool SetLayeredWindowAttributes(nint window, uint colorKey, byte alpha, uint flags);
     [DllImport("user32.dll")] private static extern bool SetWindowPos(nint window, nint after, int x, int y, int width, int height, uint flags);
     [DllImport("wtsapi32.dll", EntryPoint = "WTSQuerySessionInformationW", SetLastError = true)]
     private static extern bool WTSQuerySessionInformation(nint server, int session, int infoClass, out nint buffer, out int bytes);

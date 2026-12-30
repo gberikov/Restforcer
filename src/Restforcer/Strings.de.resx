@@ -54,7 +54,7 @@
   <data name="Language" xml:space="preserve"><value>Spra_che</value></data>
   <data name="LanguageOfWindows" xml:space="preserve"><value>Wie im System</value></data>
   <data name="OledFriendly" xml:space="preserve"><value>_OLED-schonender Pausenbildschirm</value></data>
-  <data name="OledHint" xml:space="preserve"><value>Schwarzer Hintergrund und gedimmter Text, der einmal pro Minute die Position wechselt. Wenn Sie die Maus bewegen, wird er kurz heller.</value></data>
+  <data name="OledHint" xml:space="preserve"><value>Schwarzer Hintergrund und gedimmter Text. Wenn Sie die Maus bewegen, wird er kurz heller.</value></data>
   <data name="Cancel" xml:space="preserve"><value>_Abbrechen</value></data>
   <data name="Save" xml:space="preserve"><value>_Speichern</value></data>
 </root>

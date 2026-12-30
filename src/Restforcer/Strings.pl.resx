@@ -54,7 +54,7 @@
   <data name="Language" xml:space="preserve"><value>_Język</value></data>
   <data name="LanguageOfWindows" xml:space="preserve"><value>Taki jak w systemie</value></data>
   <data name="OledFriendly" xml:space="preserve"><value>_Ekran przerwy przyjazny dla OLED</value></data>
-  <data name="OledHint" xml:space="preserve"><value>Czarne tło i przygaszony tekst, który co minutę zmienia miejsce. Ruch myszy na chwilę go rozjaśnia.</value></data>
+  <data name="OledHint" xml:space="preserve"><value>Czarne tło i przygaszony tekst. Ruch myszy na chwilę go rozjaśnia.</value></data>
   <data name="Cancel" xml:space="preserve"><value>_Anuluj</value></data>
   <data name="Save" xml:space="preserve"><value>_Zapisz</value></data>
 </root>

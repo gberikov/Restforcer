@@ -135,7 +135,7 @@ public partial class App : Application
     private void EndBreak()
     {
         _blocker.Dispose();
-        foreach (var window in _breakWindows) window.CloseForReal();
+        foreach (var window in _breakWindows) window.FadeAway();
         _breakWindows.Clear();
         SystemSounds.Asterisk.Play();
     }
@@ -237,9 +237,11 @@ public partial class App : Application
         _settingsWindow.Activate();
     }
 
-    private void Quit()
+    private async void Quit()
     {
         _timer.Stop();
+        // Let the break screen fade first
+        await Task.Delay(BreakWindow.FadeOut);
         _quit.Set();
         _tray.Dispose();
         Shutdown();

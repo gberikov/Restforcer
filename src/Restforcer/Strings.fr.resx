@@ -54,7 +54,7 @@
   <data name="Language" xml:space="preserve"><value>_Langue</value></data>
   <data name="LanguageOfWindows" xml:space="preserve"><value>Identique au système</value></data>
   <data name="OledFriendly" xml:space="preserve"><value>Écran de pause adapté aux écrans _OLED</value></data>
-  <data name="OledHint" xml:space="preserve"><value>Fond noir et texte atténué qui se déplace une fois par minute. Bougez la souris pour l’éclaircir un instant.</value></data>
+  <data name="OledHint" xml:space="preserve"><value>Fond noir et texte atténué. Bougez la souris pour l’éclaircir un instant.</value></data>
   <data name="Cancel" xml:space="preserve"><value>A_nnuler</value></data>
   <data name="Save" xml:space="preserve"><value>_Enregistrer</value></data>
 </root>

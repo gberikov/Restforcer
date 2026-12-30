@@ -54,7 +54,7 @@
   <data name="Language" xml:space="preserve"><value>اللغة(_L)</value></data>
   <data name="LanguageOfWindows" xml:space="preserve"><value>مثل لغة النظام</value></data>
   <data name="OledFriendly" xml:space="preserve"><value>شاشة استراحة ملائمة لشاشات OLED&#x200F;(_O)</value></data>
-  <data name="OledHint" xml:space="preserve"><value>خلفية سوداء ونص خافت يغيّر مكانه كل دقيقة. عند تحريك الماوس يصبح النص أكثر سطوعًا للحظات.</value></data>
+  <data name="OledHint" xml:space="preserve"><value>خلفية سوداء ونص خافت. عند تحريك الماوس يصبح النص أكثر سطوعًا للحظات.</value></data>
   <data name="Cancel" xml:space="preserve"><value>إلغاء(_N)</value></data>
   <data name="Save" xml:space="preserve"><value>حفظ(_S)</value></data>
 </root>

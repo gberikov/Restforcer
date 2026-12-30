@@ -54,7 +54,7 @@
   <data name="Language" xml:space="preserve"><value>_Тіл</value></data>
   <data name="LanguageOfWindows" xml:space="preserve"><value>Жүйедегідей</value></data>
   <data name="OledFriendly" xml:space="preserve"><value>OLED-ке зиянсыз үзіліс _экраны</value></data>
-  <data name="OledHint" xml:space="preserve"><value>Қара фон және минут сайын орнын ауыстыратын күңгірт мәтін. Тінтуірді қозғасаңыз, мәтін аз уақытқа жарығырақ болады.</value></data>
+  <data name="OledHint" xml:space="preserve"><value>Қара фон және күңгірт мәтін. Тінтуірді қозғасаңыз, мәтін аз уақытқа жарығырақ болады.</value></data>
   <data name="Cancel" xml:space="preserve"><value>_Болдырмау</value></data>
   <data name="Save" xml:space="preserve"><value>С_ақтау</value></data>
 </root>

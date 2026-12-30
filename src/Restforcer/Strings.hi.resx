@@ -54,7 +54,7 @@
   <data name="Language" xml:space="preserve"><value>भाषा(_L)</value></data>
   <data name="LanguageOfWindows" xml:space="preserve"><value>सिस्टम के अनुसार</value></data>
   <data name="OledFriendly" xml:space="preserve"><value>OLED के अनुकूल ब्रेक स्क्रीन(_O)</value></data>
-  <data name="OledHint" xml:space="preserve"><value>काली पृष्ठभूमि और धुंधला टेक्स्ट, जो हर मिनट अपनी जगह बदलता है। माउस हिलाने पर टेक्स्ट थोड़ी देर के लिए चमकीला हो जाता है।</value></data>
+  <data name="OledHint" xml:space="preserve"><value>काली पृष्ठभूमि और धुंधला टेक्स्ट। माउस हिलाने पर टेक्स्ट थोड़ी देर के लिए चमकीला हो जाता है।</value></data>
   <data name="Cancel" xml:space="preserve"><value>रद्द करें(_N)</value></data>
   <data name="Save" xml:space="preserve"><value>सहेजें(_S)</value></data>
 </root>

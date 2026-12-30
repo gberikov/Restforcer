@@ -54,7 +54,7 @@
   <data name="Language" xml:space="preserve"><value>语言(_L)</value></data>
   <data name="LanguageOfWindows" xml:space="preserve"><value>与系统相同</value></data>
   <data name="OledFriendly" xml:space="preserve"><value>保护 OLED 屏幕的休息画面(_O)</value></data>
-  <data name="OledHint" xml:space="preserve"><value>黑色背景配暗淡文字，文字每分钟移动一次位置。移动鼠标时会短暂变亮。</value></data>
+  <data name="OledHint" xml:space="preserve"><value>黑色背景配暗淡文字。移动鼠标时会短暂变亮。</value></data>
   <data name="Cancel" xml:space="preserve"><value>取消(_N)</value></data>
   <data name="Save" xml:space="preserve"><value>保存(_S)</value></data>
 </root>

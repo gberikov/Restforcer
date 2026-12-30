@@ -54,7 +54,7 @@
   <data name="Language" xml:space="preserve"><value>_Idioma</value></data>
   <data name="LanguageOfWindows" xml:space="preserve"><value>El mismo que el sistema</value></data>
   <data name="OledFriendly" xml:space="preserve"><value>_Pantalla de descanso apta para OLED</value></data>
-  <data name="OledHint" xml:space="preserve"><value>Fondo negro y texto tenue que cambia de lugar cada minuto. Al mover el mouse, se ilumina más por un momento.</value></data>
+  <data name="OledHint" xml:space="preserve"><value>Fondo negro y texto tenue. Al mover el mouse, se ilumina más por un momento.</value></data>
   <data name="Cancel" xml:space="preserve"><value>_Cancelar</value></data>
   <data name="Save" xml:space="preserve"><value>G_uardar</value></data>
 </root>

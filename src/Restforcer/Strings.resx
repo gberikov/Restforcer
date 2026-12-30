@@ -54,7 +54,7 @@
   <data name="Language" xml:space="preserve"><value>_Language</value></data>
   <data name="LanguageOfWindows" xml:space="preserve"><value>Same as the system</value></data>
   <data name="OledFriendly" xml:space="preserve"><value>_OLED-friendly break screen</value></data>
-  <data name="OledHint" xml:space="preserve"><value>Black background and dim text that moves once a minute. Moving the mouse makes it brighter for a moment.</value></data>
+  <data name="OledHint" xml:space="preserve"><value>Black background and dim text. Moving the mouse makes it brighter for a moment.</value></data>
   <data name="Cancel" xml:space="preserve"><value>Ca_ncel</value></data>
   <data name="Save" xml:space="preserve"><value>_Save</value></data>
 </root>

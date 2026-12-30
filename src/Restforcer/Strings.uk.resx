@@ -54,7 +54,7 @@
   <data name="Language" xml:space="preserve"><value>_Мова</value></data>
   <data name="LanguageOfWindows" xml:space="preserve"><value>Як у системі</value></data>
   <data name="OledFriendly" xml:space="preserve"><value>Екран перерви, _безпечний для OLED</value></data>
-  <data name="OledHint" xml:space="preserve"><value>Чорне тло й тьмяний текст, який щохвилини змінює місце. Якщо поворушити мишею, він ненадовго стане яскравішим.</value></data>
+  <data name="OledHint" xml:space="preserve"><value>Чорне тло й тьмяний текст. Якщо поворушити мишею, він ненадовго стане яскравішим.</value></data>
   <data name="Cancel" xml:space="preserve"><value>_Скасувати</value></data>
   <data name="Save" xml:space="preserve"><value>_Зберегти</value></data>
 </root>

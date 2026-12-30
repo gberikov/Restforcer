@@ -54,7 +54,7 @@
   <data name="Language" xml:space="preserve"><value>_Dil</value></data>
   <data name="LanguageOfWindows" xml:space="preserve"><value>Sistemle aynı</value></data>
   <data name="OledFriendly" xml:space="preserve"><value>_OLED dostu mola ekranı</value></data>
-  <data name="OledHint" xml:space="preserve"><value>Siyah arka plan ve dakikada bir yer değiştiren soluk metin. Fareyi hareket ettirince metin kısa süreliğine parlaklaşır.</value></data>
+  <data name="OledHint" xml:space="preserve"><value>Siyah arka plan ve soluk metin. Fareyi hareket ettirince metin kısa süreliğine parlaklaşır.</value></data>
   <data name="Cancel" xml:space="preserve"><value>İ_ptal</value></data>
   <data name="Save" xml:space="preserve"><value>_Kaydet</value></data>
 </root>

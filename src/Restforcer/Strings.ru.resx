@@ -54,7 +54,7 @@
   <data name="Language" xml:space="preserve"><value>_Язык</value></data>
   <data name="LanguageOfWindows" xml:space="preserve"><value>Как в системе</value></data>
   <data name="OledFriendly" xml:space="preserve"><value>_Беречь OLED-экран от выгорания</value></data>
-  <data name="OledHint" xml:space="preserve"><value>Чёрный фон и тусклый текст, который раз в минуту меняет место. От движения мыши он ненадолго становится ярче.</value></data>
+  <data name="OledHint" xml:space="preserve"><value>Чёрный фон и тусклый текст. От движения мыши он ненадолго становится ярче.</value></data>
   <data name="Cancel" xml:space="preserve"><value>_Отмена</value></data>
   <data name="Save" xml:space="preserve"><value>_Сохранить</value></data>
 </root>

@@ -54,7 +54,7 @@
   <data name="Language" xml:space="preserve"><value>言語(_L)</value></data>
   <data name="LanguageOfWindows" xml:space="preserve"><value>システムと同じ</value></data>
   <data name="OledFriendly" xml:space="preserve"><value>OLED にやさしい休憩画面(_O)</value></data>
-  <data name="OledHint" xml:space="preserve"><value>黒い背景に暗めの文字を表示し、1 分ごとに位置を変えます。マウスを動かすと、少しの間明るくなります。</value></data>
+  <data name="OledHint" xml:space="preserve"><value>黒い背景に暗めの文字を表示します。マウスを動かすと、少しの間明るくなります。</value></data>
   <data name="Cancel" xml:space="preserve"><value>キャンセル(_N)</value></data>
   <data name="Save" xml:space="preserve"><value>保存(_S)</value></data>
 </root>

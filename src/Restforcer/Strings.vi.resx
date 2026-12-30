@@ -54,7 +54,7 @@
   <data name="Language" xml:space="preserve"><value>Ngôn ngữ hiển _thị</value></data>
   <data name="LanguageOfWindows" xml:space="preserve"><value>Giống hệ thống</value></data>
   <data name="OledFriendly" xml:space="preserve"><value>Màn hình nghỉ thân thiện với _OLED</value></data>
-  <data name="OledHint" xml:space="preserve"><value>Nền đen và chữ mờ, đổi vị trí mỗi phút một lần. Khi bạn di chuyển chuột, chữ sẽ sáng lên trong giây lát.</value></data>
+  <data name="OledHint" xml:space="preserve"><value>Nền đen và chữ mờ. Khi bạn di chuyển chuột, chữ sẽ sáng lên trong giây lát.</value></data>
   <data name="Cancel" xml:space="preserve"><value>_Hủy</value></data>
   <data name="Save" xml:space="preserve"><value>_Lưu</value></data>
 </root>

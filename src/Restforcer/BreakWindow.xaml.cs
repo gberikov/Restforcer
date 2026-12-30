@@ -10,13 +10,21 @@ namespace Restforcer;
 public partial class BreakWindow : Window
 {
     private const double DimOpacity = 0.25, AwakeOpacity = 0.6;
-    private static readonly TimeSpan AwakeFor = TimeSpan.FromSeconds(3), MoveEvery = TimeSpan.FromMinutes(1);
+    private static readonly TimeSpan AwakeFor = TimeSpan.FromSeconds(3), IdeaFade = TimeSpan.FromSeconds(1);
     private static readonly TimeSpan WakeFade = TimeSpan.FromSeconds(0.4), DimFade = TimeSpan.FromSeconds(1.5);
+    private static readonly TimeSpan FadeIn = TimeSpan.FromSeconds(2.5);
+    public static readonly TimeSpan FadeOut = TimeSpan.FromSeconds(1.5);
+
+    /// <summary>How much of the screen behind the window is hidden, from 0 to 1.</summary>
+    private static readonly DependencyProperty CoverageProperty = DependencyProperty.Register("Coverage", typeof(double),
+        typeof(BreakWindow), new PropertyMetadata(0.0, (window, e) =>
+            Native.SetOpacity(new WindowInteropHelper((Window)window).Handle, (double)e.NewValue)));
 
     private readonly bool _oledFriendly;
     private bool _mayClose, _woken;
     private double _opacity = AwakeOpacity;
-    private DateTimeOffset _dimAt, _moveAt;
+    private DateTimeOffset _dimAt;
+    private string? _idea;
 
     private readonly TimeSpan _length;
     private readonly string[] _ideas;
@@ -49,11 +57,13 @@ public partial class BreakWindow : Window
     {
         if (_opacity == opacity) return;
         _opacity = opacity;
-        Info.BeginAnimation(OpacityProperty, new DoubleAnimation(opacity, duration)
-        {
-            EasingFunction = new CubicEase { EasingMode = EasingMode.EaseInOut },
-        });
+        Info.BeginAnimation(OpacityProperty, Ease(opacity, duration));
     }
+
+    private static DoubleAnimation Ease(double to, TimeSpan duration) => new(to, duration)
+    {
+        EasingFunction = new CubicEase { EasingMode = EasingMode.EaseInOut },
+    };
 
     /// <summary>Called every second: puts the window back on top if something got above it or moved it.</summary>
     public void Cover(System.Drawing.Rectangle bounds, DateTimeOffset until, DateTimeOffset now)
@@ -66,16 +76,17 @@ public partial class BreakWindow : Window
         Ring.StrokeDashArray = [share * around, around];
         EndTime.Text = string.Format(Strings.Until, until.LocalDateTime);
 
-        Idea.Text = PickIdea(_ideas, until, left);
+        ShowIdea(PickIdea(_ideas, until, left));
 
-        if (_oledFriendly) ProtectPixels(now);
+        if (_oledFriendly) Dim(now);
 
         var handle = new WindowInteropHelper(this).EnsureHandle();
         if (!IsVisible)
         {
-            Native.MakeToolWindow(handle);
             Native.PinTopmost(handle, bounds);
+            Native.MakeOverlay(handle);
             Show();
+            BeginAnimation(CoverageProperty, Ease(1, FadeIn));
         }
         Native.PinTopmost(handle, bounds);
     }
@@ -88,19 +99,39 @@ public partial class BreakWindow : Window
         return shuffled[Math.Max(0, (int)Math.Ceiling(left.TotalMinutes) - 1) % shuffled.Length];
     }
 
-    private void ProtectPixels(DateTimeOffset now)
+    private void ShowIdea(string idea)
+    {
+        if (idea == _idea) return;
+        var first = _idea is null;
+        _idea = idea;
+        if (first)
+        {
+            Idea.Text = idea;
+            return;
+        }
+        var fade = Ease(0, IdeaFade);
+        fade.Completed += (_, _) =>
+        {
+            Idea.Text = _idea;
+            Idea.BeginAnimation(OpacityProperty, Ease(1, IdeaFade));
+        };
+        Idea.BeginAnimation(OpacityProperty, fade);
+    }
+
+    private void Dim(DateTimeOffset now)
     {
         if (_woken) _dimAt = now + AwakeFor;
         _woken = false;
         if (now >= _dimAt) FadeTo(DimOpacity, DimFade);
+    }
 
-        if (_moveAt == default) _moveAt = now + MoveEvery;
-        if (now < _moveAt) return;
-        _moveAt = now + MoveEvery;
-        // Burn-in comes from an image that stays put; keep a margin, because the text can get wider
-        Info.RenderTransform = new TranslateTransform(
-            (Random.Shared.NextDouble() - 0.5) * 0.9 * Math.Max(0, ActualWidth - Info.ActualWidth),
-            (Random.Shared.NextDouble() - 0.5) * 0.9 * Math.Max(0, ActualHeight - Info.ActualHeight));
+    /// <summary>The break is over: the mouse already works on what is behind the window.</summary>
+    public void FadeAway()
+    {
+        Native.LetClicksThrough(new WindowInteropHelper(this).Handle);
+        var fade = Ease(0, FadeOut);
+        fade.Completed += (_, _) => CloseForReal();
+        BeginAnimation(CoverageProperty, fade);
     }
 
     public void CloseForReal()

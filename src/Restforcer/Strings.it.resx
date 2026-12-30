@@ -54,7 +54,7 @@
   <data name="Language" xml:space="preserve"><value>_Lingua</value></data>
   <data name="LanguageOfWindows" xml:space="preserve"><value>Come il sistema</value></data>
   <data name="OledFriendly" xml:space="preserve"><value>Schermata di pausa adatta agli _OLED</value></data>
-  <data name="OledHint" xml:space="preserve"><value>Sfondo nero e testo attenuato che si sposta una volta al minuto. Se muovi il mouse, diventa più luminoso per un momento.</value></data>
+  <data name="OledHint" xml:space="preserve"><value>Sfondo nero e testo attenuato. Se muovi il mouse, diventa più luminoso per un momento.</value></data>
   <data name="Cancel" xml:space="preserve"><value>A_nnulla</value></data>
   <data name="Save" xml:space="preserve"><value>_Salva</value></data>
 </root>

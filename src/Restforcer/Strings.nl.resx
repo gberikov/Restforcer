@@ -54,7 +54,7 @@
   <data name="Language" xml:space="preserve"><value>_Taal</value></data>
   <data name="LanguageOfWindows" xml:space="preserve"><value>Zelfde als het systeem</value></data>
   <data name="OledFriendly" xml:space="preserve"><value>OLED-_vriendelijk pauzescherm</value></data>
-  <data name="OledHint" xml:space="preserve"><value>Zwarte achtergrond en gedimde tekst die eens per minuut verschuift. Als je de muis beweegt, wordt de tekst even helderder.</value></data>
+  <data name="OledHint" xml:space="preserve"><value>Zwarte achtergrond en gedimde tekst. Als je de muis beweegt, wordt de tekst even helderder.</value></data>
   <data name="Cancel" xml:space="preserve"><value>_Annuleren</value></data>
   <data name="Save" xml:space="preserve"><value>Op_slaan</value></data>
 </root>
