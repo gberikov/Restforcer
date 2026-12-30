@@ -72,7 +72,12 @@
   <data name="SoundEnd" xml:space="preserve"><value>ब्रेक खत्म</value></data>
   <data name="ChooseFile" xml:space="preserve"><value>फ़ाइल चुनें…</value></data>
   <data name="AudioFiles" xml:space="preserve"><value>ऑडियो फ़ाइलें</value></data>
-  <data name="SoundCustomHint" xml:space="preserve"><value>फ़ाइल के अधिकतम 15 सेकंड चलते हैं। फ़ाइल न मिलने पर इलेक्ट्रिक ध्वनि सुनाई देती है।</value></data>
+  <data name="SoundCustomHint" xml:space="preserve"><value>फ़ाइल के अधिकतम 15 सेकंड चलते हैं। फ़ाइल न मिलने पर डिफ़ॉल्ट ध्वनि सुनाई देती है।</value></data>
+  <data name="SoundGlass" xml:space="preserve"><value>काँच</value></data>
+  <data name="SoundMarimba" xml:space="preserve"><value>मारिम्बा</value></data>
+  <data name="SoundElectricPiano" xml:space="preserve"><value>इलेक्ट्रिक पियानो</value></data>
+  <data name="SoundKalimba" xml:space="preserve"><value>कलिम्बा</value></data>
+  <data name="SoundSpaceship" xml:space="preserve"><value>अंतरिक्ष यान</value></data>
   <data name="SoundElectric" xml:space="preserve"><value>इलेक्ट्रिक</value></data>
   <data name="SoundDrops" xml:space="preserve"><value>बूँदें</value></data>
   <data name="SoundSynthesizer" xml:space="preserve"><value>सिंथेसाइज़र</value></data>

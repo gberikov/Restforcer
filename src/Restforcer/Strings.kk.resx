@@ -72,7 +72,12 @@
   <data name="SoundEnd" xml:space="preserve"><value>Үзіліс аяқталғанда</value></data>
   <data name="ChooseFile" xml:space="preserve"><value>Файл таңдау…</value></data>
   <data name="AudioFiles" xml:space="preserve"><value>Аудио файлдар</value></data>
-  <data name="SoundCustomHint" xml:space="preserve"><value>Файлдың ең көбі 15 секунды ойнатылады. Файл табылмаса, электрлік дыбыс естіледі.</value></data>
+  <data name="SoundCustomHint" xml:space="preserve"><value>Файлдың ең көбі 15 секунды ойнатылады. Файл табылмаса, әдепкі дыбыс естіледі.</value></data>
+  <data name="SoundGlass" xml:space="preserve"><value>Шыны</value></data>
+  <data name="SoundMarimba" xml:space="preserve"><value>Маримба</value></data>
+  <data name="SoundElectricPiano" xml:space="preserve"><value>Электропиано</value></data>
+  <data name="SoundKalimba" xml:space="preserve"><value>Калимба</value></data>
+  <data name="SoundSpaceship" xml:space="preserve"><value>Ғарыш кемесі</value></data>
   <data name="SoundElectric" xml:space="preserve"><value>Электрлік</value></data>
   <data name="SoundDrops" xml:space="preserve"><value>Тамшылар</value></data>
   <data name="SoundSynthesizer" xml:space="preserve"><value>Синтезатор</value></data>

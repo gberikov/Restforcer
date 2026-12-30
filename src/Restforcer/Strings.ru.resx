@@ -72,7 +72,12 @@
   <data name="SoundEnd" xml:space="preserve"><value>Конец перерыва</value></data>
   <data name="ChooseFile" xml:space="preserve"><value>Выбрать файл…</value></data>
   <data name="AudioFiles" xml:space="preserve"><value>Звуковые файлы</value></data>
-  <data name="SoundCustomHint" xml:space="preserve"><value>Из файла звучат первые 15 секунд. Если файл пропал, вы услышите электрический сигнал.</value></data>
+  <data name="SoundCustomHint" xml:space="preserve"><value>Из файла звучат первые 15 секунд. Если файл пропал, вы услышите стандартный сигнал.</value></data>
+  <data name="SoundGlass" xml:space="preserve"><value>Стекло</value></data>
+  <data name="SoundMarimba" xml:space="preserve"><value>Маримба</value></data>
+  <data name="SoundElectricPiano" xml:space="preserve"><value>Электропиано</value></data>
+  <data name="SoundKalimba" xml:space="preserve"><value>Калимба</value></data>
+  <data name="SoundSpaceship" xml:space="preserve"><value>Космос</value></data>
   <data name="SoundElectric" xml:space="preserve"><value>Электрические</value></data>
   <data name="SoundDrops" xml:space="preserve"><value>Капли</value></data>
   <data name="SoundSynthesizer" xml:space="preserve"><value>Синтезатор</value></data>

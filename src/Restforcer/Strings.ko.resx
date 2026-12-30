@@ -72,7 +72,12 @@
   <data name="SoundEnd" xml:space="preserve"><value>휴식 종료</value></data>
   <data name="ChooseFile" xml:space="preserve"><value>파일 선택…</value></data>
   <data name="AudioFiles" xml:space="preserve"><value>오디오 파일</value></data>
-  <data name="SoundCustomHint" xml:space="preserve"><value>파일은 최대 15초까지 재생됩니다. 파일이 없으면 전기음이 울립니다.</value></data>
+  <data name="SoundCustomHint" xml:space="preserve"><value>파일은 최대 15초까지 재생됩니다. 파일이 없으면 기본 소리가 울립니다.</value></data>
+  <data name="SoundGlass" xml:space="preserve"><value>유리</value></data>
+  <data name="SoundMarimba" xml:space="preserve"><value>마림바</value></data>
+  <data name="SoundElectricPiano" xml:space="preserve"><value>전자 피아노</value></data>
+  <data name="SoundKalimba" xml:space="preserve"><value>칼림바</value></data>
+  <data name="SoundSpaceship" xml:space="preserve"><value>우주선</value></data>
   <data name="SoundElectric" xml:space="preserve"><value>전기음</value></data>
   <data name="SoundDrops" xml:space="preserve"><value>물방울</value></data>
   <data name="SoundSynthesizer" xml:space="preserve"><value>신시사이저</value></data>

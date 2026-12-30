@@ -72,7 +72,12 @@
   <data name="SoundEnd" xml:space="preserve"><value>休憩の終了</value></data>
   <data name="ChooseFile" xml:space="preserve"><value>ファイルを選択…</value></data>
   <data name="AudioFiles" xml:space="preserve"><value>音声ファイル</value></data>
-  <data name="SoundCustomHint" xml:space="preserve"><value>ファイルは最長 15 秒まで再生されます。見つからない場合はエレクトリックの音が鳴ります。</value></data>
+  <data name="SoundCustomHint" xml:space="preserve"><value>ファイルは最長 15 秒まで再生されます。見つからない場合は標準の音が鳴ります。</value></data>
+  <data name="SoundGlass" xml:space="preserve"><value>ガラス</value></data>
+  <data name="SoundMarimba" xml:space="preserve"><value>マリンバ</value></data>
+  <data name="SoundElectricPiano" xml:space="preserve"><value>エレピ</value></data>
+  <data name="SoundKalimba" xml:space="preserve"><value>カリンバ</value></data>
+  <data name="SoundSpaceship" xml:space="preserve"><value>宇宙船</value></data>
   <data name="SoundElectric" xml:space="preserve"><value>エレクトリック</value></data>
   <data name="SoundDrops" xml:space="preserve"><value>しずく</value></data>
   <data name="SoundSynthesizer" xml:space="preserve"><value>シンセサイザー</value></data>

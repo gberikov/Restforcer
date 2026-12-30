@@ -72,7 +72,12 @@
   <data name="SoundEnd" xml:space="preserve"><value>نهاية الاستراحة</value></data>
   <data name="ChooseFile" xml:space="preserve"><value>اختيار ملف…</value></data>
   <data name="AudioFiles" xml:space="preserve"><value>ملفات صوتية</value></data>
-  <data name="SoundCustomHint" xml:space="preserve"><value>يُشغَّل ما يصل إلى 15 ثانية من الملف. وإذا لم يُعثر عليه فستسمع الصوت الكهربائي.</value></data>
+  <data name="SoundCustomHint" xml:space="preserve"><value>يُشغَّل ما يصل إلى 15 ثانية من الملف. وإذا لم يُعثر عليه فستسمع الصوت الافتراضي.</value></data>
+  <data name="SoundGlass" xml:space="preserve"><value>زجاج</value></data>
+  <data name="SoundMarimba" xml:space="preserve"><value>ماريمبا</value></data>
+  <data name="SoundElectricPiano" xml:space="preserve"><value>بيانو كهربائي</value></data>
+  <data name="SoundKalimba" xml:space="preserve"><value>كاليمبا</value></data>
+  <data name="SoundSpaceship" xml:space="preserve"><value>مركبة فضائية</value></data>
   <data name="SoundElectric" xml:space="preserve"><value>كهربائي</value></data>
   <data name="SoundDrops" xml:space="preserve"><value>قطرات</value></data>
   <data name="SoundSynthesizer" xml:space="preserve"><value>مُركِّب صوتي</value></data>

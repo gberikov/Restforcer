@@ -327,27 +327,27 @@
                 <ItemsControl x:Name="SoundCards" KeyboardNavigation.TabNavigation="Once" Focusable="False" Margin="0,0,-8,0">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
-                            <UniformGrid Columns="3" />
+                            <UniformGrid Columns="4" />
                         </ItemsPanelTemplate>
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
                             <RadioButton GroupName="Sound" Style="{StaticResource Tile}" IsChecked="{Binding Selected}" Checked="SoundChosen" Loaded="SoundChosen"
-                                         AutomationProperties.Name="{Binding Name}" Height="84" Margin="0,0,8,8">
+                                         AutomationProperties.Name="{Binding Name}" Height="64" Margin="0,0,8,6">
                                 <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Text="{Binding Glyph}" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="26" Foreground="#F0702A"
+                                    <TextBlock Text="{Binding Glyph}" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="22" Foreground="#F0702A"
                                                HorizontalAlignment="Center" />
-                                    <TextBlock Text="{Binding Name}" HorizontalAlignment="Center" Margin="4,8,4,0" />
+                                    <TextBlock Text="{Binding Name}" FontSize="12" TextTrimming="CharacterEllipsis" HorizontalAlignment="Center" Margin="4,5,4,0" />
                                 </StackPanel>
                             </RadioButton>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
                 <!-- The tag tells whether the sounds can be changed -->
-                <ItemsControl x:Name="SoundRows" Focusable="False" Margin="0,12,0,0">
+                <ItemsControl x:Name="SoundRows" Focusable="False" Margin="0,8,0,0">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <DockPanel Margin="0,0,0,4">
+                            <DockPanel Margin="0,0,0,3">
                                 <Button DockPanel.Dock="Right" Tag="{Binding}" Click="ListenOrStop" Content="{Binding ListenGlyph}" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
                                         Margin="8,0,0,0" ToolTip="{Binding ListenText}" AutomationProperties.Name="{Binding ListenText}"
                                         AutomationProperties.HelpText="{Binding Name}" />

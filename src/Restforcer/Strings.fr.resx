@@ -72,7 +72,12 @@
   <data name="SoundEnd" xml:space="preserve"><value>Fin de la pause</value></data>
   <data name="ChooseFile" xml:space="preserve"><value>Choisir un fichier…</value></data>
   <data name="AudioFiles" xml:space="preserve"><value>Fichiers audio</value></data>
-  <data name="SoundCustomHint" xml:space="preserve"><value>Jusqu’à 15 secondes du fichier sont lues. S’il est introuvable, vous entendez le son électrique.</value></data>
+  <data name="SoundCustomHint" xml:space="preserve"><value>Jusqu’à 15 secondes du fichier sont lues. S’il est introuvable, vous entendez le son par défaut.</value></data>
+  <data name="SoundGlass" xml:space="preserve"><value>Verre</value></data>
+  <data name="SoundMarimba" xml:space="preserve"><value>Marimba</value></data>
+  <data name="SoundElectricPiano" xml:space="preserve"><value>Piano électrique</value></data>
+  <data name="SoundKalimba" xml:space="preserve"><value>Kalimba</value></data>
+  <data name="SoundSpaceship" xml:space="preserve"><value>Vaisseau spatial</value></data>
   <data name="SoundElectric" xml:space="preserve"><value>Électrique</value></data>
   <data name="SoundDrops" xml:space="preserve"><value>Gouttes</value></data>
   <data name="SoundSynthesizer" xml:space="preserve"><value>Synthétiseur</value></data>

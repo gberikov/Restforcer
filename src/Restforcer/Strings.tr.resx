@@ -72,7 +72,12 @@
   <data name="SoundEnd" xml:space="preserve"><value>Mola bittiğinde</value></data>
   <data name="ChooseFile" xml:space="preserve"><value>Dosya seç…</value></data>
   <data name="AudioFiles" xml:space="preserve"><value>Ses dosyaları</value></data>
-  <data name="SoundCustomHint" xml:space="preserve"><value>Dosyanın en fazla 15 saniyesi çalınır. Dosya bulunamazsa elektrikli ses duyulur.</value></data>
+  <data name="SoundCustomHint" xml:space="preserve"><value>Dosyanın en fazla 15 saniyesi çalınır. Dosya bulunamazsa varsayılan ses duyulur.</value></data>
+  <data name="SoundGlass" xml:space="preserve"><value>Cam</value></data>
+  <data name="SoundMarimba" xml:space="preserve"><value>Marimba</value></data>
+  <data name="SoundElectricPiano" xml:space="preserve"><value>Elektrikli piyano</value></data>
+  <data name="SoundKalimba" xml:space="preserve"><value>Kalimba</value></data>
+  <data name="SoundSpaceship" xml:space="preserve"><value>Uzay gemisi</value></data>
   <data name="SoundElectric" xml:space="preserve"><value>Elektrikli</value></data>
   <data name="SoundDrops" xml:space="preserve"><value>Damlalar</value></data>
   <data name="SoundSynthesizer" xml:space="preserve"><value>Sentezleyici</value></data>

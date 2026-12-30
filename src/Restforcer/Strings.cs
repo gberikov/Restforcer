@@ -115,6 +115,11 @@ public static class Strings
     public static string ChooseFile => Get();
     public static string AudioFiles => Get();
     public static string SoundCustomHint => Get();
+    public static string SoundGlass => Get();
+    public static string SoundMarimba => Get();
+    public static string SoundElectricPiano => Get();
+    public static string SoundKalimba => Get();
+    public static string SoundSpaceship => Get();
     public static string SoundElectric => Get();
     public static string SoundDrops => Get();
     public static string SoundSynthesizer => Get();

@@ -72,7 +72,12 @@
   <data name="SoundEnd" xml:space="preserve"><value>Kết thúc nghỉ</value></data>
   <data name="ChooseFile" xml:space="preserve"><value>Chọn tệp…</value></data>
   <data name="AudioFiles" xml:space="preserve"><value>Tệp âm thanh</value></data>
-  <data name="SoundCustomHint" xml:space="preserve"><value>Tệp được phát tối đa 15 giây. Nếu không tìm thấy tệp, bạn sẽ nghe âm thanh điện tử.</value></data>
+  <data name="SoundCustomHint" xml:space="preserve"><value>Tệp được phát tối đa 15 giây. Nếu không tìm thấy tệp, bạn sẽ nghe âm thanh mặc định.</value></data>
+  <data name="SoundGlass" xml:space="preserve"><value>Thủy tinh</value></data>
+  <data name="SoundMarimba" xml:space="preserve"><value>Marimba</value></data>
+  <data name="SoundElectricPiano" xml:space="preserve"><value>Piano điện</value></data>
+  <data name="SoundKalimba" xml:space="preserve"><value>Kalimba</value></data>
+  <data name="SoundSpaceship" xml:space="preserve"><value>Tàu vũ trụ</value></data>
   <data name="SoundElectric" xml:space="preserve"><value>Điện tử</value></data>
   <data name="SoundDrops" xml:space="preserve"><value>Giọt nước</value></data>
   <data name="SoundSynthesizer" xml:space="preserve"><value>Bộ tổng hợp</value></data>

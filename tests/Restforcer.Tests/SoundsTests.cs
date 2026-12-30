@@ -6,7 +6,7 @@ public class SoundsTests
     [Fact]
     public void Chimes_are_valid_quiet_at_both_ends_and_not_clipped()
     {
-        foreach (var style in new[] { SoundStyle.Electric, SoundStyle.Drops, SoundStyle.Synthesizer })
+        foreach (var style in Enum.GetValues<SoundStyle>().Where(style => style != SoundStyle.Off))
         foreach (var moment in Enum.GetValues<SoundMoment>())
         {
             var chime = Sounds.Of(style, moment)!;

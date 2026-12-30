@@ -96,6 +96,11 @@ public partial class SettingsWindow : Window
 
     private readonly SoundCard[] _sounds =
     [
+        new(SoundStyle.Glass, NameOf(SoundStyle.Glass), "\uE735"),
+        new(SoundStyle.Marimba, NameOf(SoundStyle.Marimba), "\uE9D9"),
+        new(SoundStyle.ElectricPiano, NameOf(SoundStyle.ElectricPiano), "\uE8D6"),
+        new(SoundStyle.Kalimba, NameOf(SoundStyle.Kalimba), "\uE8BE"),
+        new(SoundStyle.Spaceship, NameOf(SoundStyle.Spaceship), "\uE7C8"),
         new(SoundStyle.Electric, NameOf(SoundStyle.Electric), "\uE945"),
         new(SoundStyle.Drops, NameOf(SoundStyle.Drops), "\uEB42"),
         new(SoundStyle.Synthesizer, NameOf(SoundStyle.Synthesizer), "\uEC4F"),
@@ -211,11 +216,16 @@ public partial class SettingsWindow : Window
 
     public static string NameOf(SoundStyle style) => style switch
     {
+        SoundStyle.Marimba => Strings.SoundMarimba,
+        SoundStyle.ElectricPiano => Strings.SoundElectricPiano,
+        SoundStyle.Kalimba => Strings.SoundKalimba,
+        SoundStyle.Spaceship => Strings.SoundSpaceship,
+        SoundStyle.Electric => Strings.SoundElectric,
         SoundStyle.Drops => Strings.SoundDrops,
         SoundStyle.Synthesizer => Strings.SoundSynthesizer,
         SoundStyle.Custom => Strings.SoundCustom,
         SoundStyle.Off => Strings.SoundOff,
-        _ => Strings.SoundElectric,
+        _ => Strings.SoundGlass,
     };
 
     private void SoundChosen(object sender, RoutedEventArgs e)
@@ -284,7 +294,7 @@ public partial class SettingsWindow : Window
         choose.Click += (_, _) =>
         {
             var dialog = new OpenFileDialog { Filter = Strings.AudioFiles + "|*.wav;*.mp3;*.m4a;*.aac;*.wma;*.flac", FileName = row.Sound.File ?? "" };
-            if (dialog.ShowDialog(this) == true) Choose(new CustomSound(SoundStyle.Electric, dialog.FileName));
+            if (dialog.ShowDialog(this) == true) Choose(new CustomSound(SoundStyle.Glass, dialog.FileName));
         };
         menu.Items.Add(choose);
         Strings.ApplyTo(menu);

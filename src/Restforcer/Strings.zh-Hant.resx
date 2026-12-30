@@ -72,7 +72,12 @@
   <data name="SoundEnd" xml:space="preserve"><value>休息結束</value></data>
   <data name="ChooseFile" xml:space="preserve"><value>選擇檔案…</value></data>
   <data name="AudioFiles" xml:space="preserve"><value>音訊檔案</value></data>
-  <data name="SoundCustomHint" xml:space="preserve"><value>最多播放檔案的前 15 秒。如果找不到檔案，則播放電流聲。</value></data>
+  <data name="SoundCustomHint" xml:space="preserve"><value>最多播放檔案的前 15 秒。如果找不到檔案，則播放預設聲音。</value></data>
+  <data name="SoundGlass" xml:space="preserve"><value>玻璃</value></data>
+  <data name="SoundMarimba" xml:space="preserve"><value>馬林巴</value></data>
+  <data name="SoundElectricPiano" xml:space="preserve"><value>電鋼琴</value></data>
+  <data name="SoundKalimba" xml:space="preserve"><value>卡林巴</value></data>
+  <data name="SoundSpaceship" xml:space="preserve"><value>太空船</value></data>
   <data name="SoundElectric" xml:space="preserve"><value>電流</value></data>
   <data name="SoundDrops" xml:space="preserve"><value>水滴</value></data>
   <data name="SoundSynthesizer" xml:space="preserve"><value>合成器</value></data>

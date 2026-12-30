@@ -72,7 +72,12 @@
   <data name="SoundEnd" xml:space="preserve"><value>Istirahat berakhir</value></data>
   <data name="ChooseFile" xml:space="preserve"><value>Pilih file…</value></data>
   <data name="AudioFiles" xml:space="preserve"><value>File audio</value></data>
-  <data name="SoundCustomHint" xml:space="preserve"><value>File diputar hingga 15 detik. Jika tidak ditemukan, Anda mendengar suara elektrik.</value></data>
+  <data name="SoundCustomHint" xml:space="preserve"><value>File diputar hingga 15 detik. Jika tidak ditemukan, Anda mendengar suara bawaan.</value></data>
+  <data name="SoundGlass" xml:space="preserve"><value>Kaca</value></data>
+  <data name="SoundMarimba" xml:space="preserve"><value>Marimba</value></data>
+  <data name="SoundElectricPiano" xml:space="preserve"><value>Piano elektrik</value></data>
+  <data name="SoundKalimba" xml:space="preserve"><value>Kalimba</value></data>
+  <data name="SoundSpaceship" xml:space="preserve"><value>Luar angkasa</value></data>
   <data name="SoundElectric" xml:space="preserve"><value>Elektrik</value></data>
   <data name="SoundDrops" xml:space="preserve"><value>Tetesan</value></data>
   <data name="SoundSynthesizer" xml:space="preserve"><value>Synthesizer</value></data>
