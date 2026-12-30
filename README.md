@@ -8,11 +8,21 @@ keyboard and mouse until the break is over. The interface is in 20 languages.
 
 ## Install
 
-Download the setup from the [latest release](https://github.com/gberikov/Restforcer/releases/latest) and run it:
-`win-x64-Setup` for most computers, `win-arm64-Setup` for the ones with an ARM processor, such as Snapdragon. It needs 64-bit
-Windows 10 or 11, no administrator rights and nothing else.
+Get it from the [Microsoft Store](https://apps.microsoft.com/detail/9PFZWJGLPMS4), or with one command:
 
-The setup isn't signed yet, so Windows may warn that it protected your PC: choose "More info", then "Run anyway".
+```powershell
+winget install --id 9PFZWJGLPMS4 --source msstore
+```
+
+It needs 64-bit Windows 10 or 11. The Store keeps it up to date.
+
+### Without the Store
+
+Download the setup from the [latest release](https://github.com/gberikov/Restforcer/releases/latest) and run it:
+`win-x64-Setup` for most computers, `win-arm64-Setup` for the ones with an ARM processor, such as Snapdragon. It needs no
+administrator rights and nothing else. New versions appear here first.
+
+This setup isn't signed, so Windows may warn that it protected your PC: choose "More info", then "Run anyway".
 
 It updates itself. A new version is downloaded in the background, a notification tells you about it, and it is installed after
 you restart the computer, so it never gets in the way of your work or a break.
