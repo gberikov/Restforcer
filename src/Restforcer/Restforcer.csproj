@@ -11,7 +11,7 @@
     <EnableDefaultApplicationDefinition>false</EnableDefaultApplicationDefinition>
     <ApplicationIcon>app.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>0.2.0</Version>
+    <Version>0.3.0</Version>
     <NeutralLanguage>en</NeutralLanguage>
     <Description>Makes you take breaks: locks the screen, keyboard and mouse on a schedule</Description>
     <!-- WPF0001: the Fluent ThemeMode API is still marked experimental. -->
