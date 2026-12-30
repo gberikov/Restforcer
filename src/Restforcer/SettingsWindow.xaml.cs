@@ -168,7 +168,7 @@ public partial class SettingsWindow : Window
         ];
         SoundRows.ItemsSource = _soundRows = [.. moments.Select((name, i) => new SoundRow((SoundMoment)i, name, state.CustomSounds[i]))];
         ShowSoundRows();
-        Closed += (_, _) => _listening.Cancel();
+        Closed += (_, _) => StopSounds();
         (_warnings.FirstOrDefault(w => w.Style == state.WarningStyle) ?? _warnings[0]).Selected = true;
         WarningCards.ItemsSource = _warnings;
 
@@ -255,6 +255,8 @@ public partial class SettingsWindow : Window
         var row = (SoundRow)((Button)sender).Tag;
         PlaySounds(row.Playing ? [] : _soundRows[(int)row.Moment..]);
     }
+
+    public void StopSounds() => PlaySounds();
 
     /// <summary>Takes the place of what is playing.</summary>
     private async void PlaySounds(params SoundRow[] rows)

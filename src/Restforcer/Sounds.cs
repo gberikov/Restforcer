@@ -40,6 +40,15 @@ public static class Sounds
 
     public static Chime? Of(SoundStyle style, SoundMoment moment) => SoundThemes.Of(style)?[(int)moment];
 
+    /// <summary>The warning for the time left before a break, or null when it is too early or too late for one.</summary>
+    public static SoundMoment? Before(TimeSpan left) => Math.Ceiling(left.TotalMinutes) switch
+    {
+        1 => SoundMoment.OneMinute,
+        2 => SoundMoment.TwoMinutes,
+        3 => SoundMoment.ThreeMinutes,
+        _ => null,
+    };
+
     /// <summary>Ends when the sound does or is stopped.</summary>
     public static async Task Play(CustomSound sound, SoundMoment moment, CancellationToken stop = default)
     {

@@ -31,7 +31,7 @@ public partial class App : Application
     private DateTimeOffset _savedAt, _ideasRefreshedAt, _updatesCheckedAt;
     private volatile string? _downloadedVersion;
     private Warning _warning;
-    private int _warnedMinute;
+    private SoundMoment? _warnedMoment;
     private Task _sound = Task.CompletedTask;
     private bool _blocking;
 
@@ -82,14 +82,19 @@ public partial class App : Application
         var recording = Microphone.Users();
         var status = _scheduler.Tick(now, now - Native.IdleTime(), _state.Active.CallApps.Any(recording.Contains));
 
-        if (status.Blocking && !_blocking) Play(SoundMoment.BreakStart);
+        if (status.Blocking && !_blocking)
+        {
+            // Or the end of a break could be heard during it
+            _settingsWindow?.StopSounds();
+            Play(SoundMoment.BreakStart);
+        }
         if (status.Blocking) ShowBreak(status.Until, now);
         else if (_blocking) EndBreak();
 
         var left = status.Until - now;
         UpdateTray(status, left);
         var free = !status.Blocking && !status.InCall;
-        Warn(free ? WarningWindow.At(_state.WarningStyle, left) : Warning.None, left);
+        Warn(free, left);
         if (free) TellAboutUpdate();
 
         if (status.Blocking != _blocking || now - _savedAt >= SaveEvery || status.Quit)
@@ -141,12 +146,14 @@ public partial class App : Application
     }
 
     /// <summary>In windows of its own: "Do not disturb" hides the notifications of Windows.</summary>
-    private void Warn(Warning warning, TimeSpan left)
+    private void Warn(bool free, TimeSpan left)
     {
-        var minute = (int)Math.Ceiling(left.TotalMinutes);
-        var nudge = warning != Warning.None && (warning != _warning || minute != _warnedMinute);
-        _warnedMinute = minute;
-        if (nudge) Play(minute switch { <= 1 => SoundMoment.OneMinute, 2 => SoundMoment.TwoMinutes, _ => SoundMoment.ThreeMinutes });
+        var warning = free ? WarningWindow.At(_state.WarningStyle, left) : Warning.None;
+        var moment = Sounds.Before(left);
+        var nudge = warning != Warning.None && (warning != _warning || moment != _warnedMoment);
+        // Every minute has a sound, also when there is nothing to see yet: the glow comes only in the last one
+        if (free && moment is { } sound && (nudge || moment != _warnedMoment)) Play(sound);
+        _warnedMoment = moment;
 
         var screens = warning == Warning.None ? [] : Native.Monitors();
         if (warning != _warning || screens.Count != _warningWindows.Count)

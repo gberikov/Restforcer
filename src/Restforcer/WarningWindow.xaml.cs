@@ -40,7 +40,6 @@ public partial class WarningWindow : Window
     public WarningWindow(Warning warning)
     {
         InitializeComponent();
-        Strings.ApplyTo(this);
         _warning = warning;
         var shown = warning switch
         {
@@ -77,6 +76,9 @@ public partial class WarningWindow : Window
     /// <param name="nudge">Whether to catch the eye now.</param>
     public void Update(System.Drawing.Rectangle bounds, TimeSpan left, string text, bool nudge)
     {
+        // Every time, because the language can change while this is shown
+        Strings.ApplyTo(this);
+        Title = CardTitle.Text = Strings.BreakSoonTitle;
         CountdownText.Text = BreakWindow.Clock(left);
         CountdownRing.StrokeDashArray = BreakWindow.Dashes(CountdownRing.StrokeThickness, 36, left / First);
         CardRing.StrokeDashArray = BreakWindow.Dashes(CardRing.StrokeThickness, 68, left / First);

@@ -21,6 +21,17 @@ public class SoundsTests
     }
 
     [Theory]
+    [InlineData(181, null)]
+    [InlineData(180, SoundMoment.ThreeMinutes)]
+    [InlineData(121, SoundMoment.ThreeMinutes)]
+    [InlineData(120, SoundMoment.TwoMinutes)]
+    [InlineData(60, SoundMoment.OneMinute)]
+    [InlineData(1, SoundMoment.OneMinute)]
+    [InlineData(0, null)]
+    public void Every_minute_before_a_break_has_its_sound(int secondsLeft, SoundMoment? expected) =>
+        Assert.Equal(expected, Sounds.Before(TimeSpan.FromSeconds(secondsLeft)));
+
+    [Theory]
     [InlineData("""{ "SoundStyle": "Custom", "CustomSounds": null }""")]
     [InlineData("""{ "SoundStyle": "Custom", "CustomSounds": [{ "Style": "Drops" }] }""")]
     [InlineData("""{ "SoundStyle": "Custom", "CustomSounds": [null, null, null, null, null] }""")]

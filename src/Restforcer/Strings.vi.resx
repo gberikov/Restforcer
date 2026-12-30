@@ -64,8 +64,8 @@
   <data name="WarningGlowHint" xml:space="preserve"><value>Các cạnh màn hình dần chuyển sang màu cam trong phút cuối.</value></data>
   <data name="WarningCardThenCountdown" xml:space="preserve"><value>Thẻ, rồi đồng hồ</value></data>
   <data name="WarningCardThenCountdownHint" xml:space="preserve"><value>Thẻ hiện khi còn 3 và 2 phút, đồng hồ đếm ngược hiện trong phút cuối.</value></data>
-  <data name="SectionSounds" xml:space="preserve"><value>_Âm thanh</value></data>
-  <data name="SoundTheme" xml:space="preserve"><value>Ch_ủ đề âm thanh</value></data>
+  <data name="SectionSounds" xml:space="preserve"><value>Âm thanh(_F)</value></data>
+  <data name="SoundTheme" xml:space="preserve"><value>Chủ đề âm _thanh</value></data>
   <data name="SoundCustom" xml:space="preserve"><value>Tùy chỉnh</value></data>
   <data name="SoundBefore" xml:space="preserve"><value>Trước giờ nghỉ {0} phút</value></data>
   <data name="SoundStart" xml:space="preserve"><value>Bắt đầu nghỉ</value></data>

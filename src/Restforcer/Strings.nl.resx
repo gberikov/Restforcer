@@ -72,7 +72,7 @@
   <data name="SoundEnd" xml:space="preserve"><value>Einde van de pauze</value></data>
   <data name="ChooseFile" xml:space="preserve"><value>Kies een bestand…</value></data>
   <data name="AudioFiles" xml:space="preserve"><value>Audiobestanden</value></data>
-  <data name="SoundCustomHint" xml:space="preserve"><value>Van een bestand worden maximaal 15 seconden afgespeeld. Ontbreekt het, dan hoort u het standaardgeluid.</value></data>
+  <data name="SoundCustomHint" xml:space="preserve"><value>Van een bestand worden maximaal 15 seconden afgespeeld. Ontbreekt het, dan hoor je het standaardgeluid.</value></data>
   <data name="SoundGlass" xml:space="preserve"><value>Glas</value></data>
   <data name="SoundMarimba" xml:space="preserve"><value>Marimba</value></data>
   <data name="SoundElectricPiano" xml:space="preserve"><value>Elektrische piano</value></data>

@@ -54,6 +54,8 @@ public class StringsTests
                     .Select(name => Regex.Match(Strings.Resources.GetString(name, new CultureInfo(language))!, "_(.)").Groups[1].Value.ToUpperInvariant())
                     .ToArray();
                 Assert.DoesNotContain("", keys);
+                // Letters with marks, such as Ź or Ủ, have no key of their own on most keyboards
+                Assert.All(keys, key => Assert.Matches("^[A-ZА-Я]$", key));
                 Assert.Equal(keys.Length, keys.Distinct().Count());
             }
         }
