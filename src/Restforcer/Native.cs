@@ -73,6 +73,13 @@ internal static class Native
 
     public static int SmallIconSize => GetSystemMetrics(49);
 
+    /// <summary>In physical pixels. Not always near a corner of the screen: other programs can move the tray.</summary>
+    public static System.Drawing.Point? TrayIconLocation(nint window, Guid icon)
+    {
+        var id = new NotifyIconIdentifier { Size = (uint)Marshal.SizeOf<NotifyIconIdentifier>(), Window = window, Icon = icon };
+        return Shell_NotifyIconGetRect(ref id, out var rect) == 0 ? new(rect.Left, rect.Top) : null;
+    }
+
     /// <summary>Bounds of every monitor, in physical pixels.</summary>
     public static List<System.Drawing.Rectangle> Monitors()
     {
@@ -162,6 +169,15 @@ internal static class Native
     }
 
     [StructLayout(LayoutKind.Sequential)]
+    private struct NotifyIconIdentifier
+    {
+        public uint Size;
+        public nint Window;
+        public uint Number;
+        public Guid Icon;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
     private struct LastInputInfo
     {
         public uint Size;
@@ -206,6 +222,7 @@ internal static class Native
     [DllImport("comctl32.dll")] private static extern nint DefSubclassProc(nint window, uint message, nint wParam, nint lParam);
     [DllImport("user32.dll")] private static extern bool SetLayeredWindowAttributes(nint window, uint colorKey, byte alpha, uint flags);
     [DllImport("user32.dll")] private static extern bool SetWindowPos(nint window, nint after, int x, int y, int width, int height, uint flags);
+    [DllImport("shell32.dll")] private static extern int Shell_NotifyIconGetRect(ref NotifyIconIdentifier id, out Rect rect);
     [DllImport("wtsapi32.dll", EntryPoint = "WTSQuerySessionInformationW", SetLastError = true)]
     private static extern bool WTSQuerySessionInformation(nint server, int session, int infoClass, out nint buffer, out int bytes);
     [DllImport("wtsapi32.dll")] private static extern void WTSFreeMemory(nint memory);

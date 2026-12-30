@@ -204,7 +204,12 @@ public partial class App : Application
         };
         _tray.TrayMouseDoubleClick += (_, _) => OpenSettings();
         _tray.TrayKeyboardKeySelect += (_, _) => OpenSettings();
-        _tray.TrayKeyboardContextMenu += (_, _) => _tray.ShowContextMenu(TrayInfo.GetTrayLocation(0));
+        _tray.TrayKeyboardContextMenu += (_, _) =>
+        {
+            // Windows sends this for a right click too, when the menu is already open at the mouse
+            if (menu.IsOpen) return;
+            _tray.ShowContextMenu(Native.TrayIconLocation(_tray.TrayIcon.WindowHandle, _tray.TrayIcon.Id) ?? TrayInfo.GetTrayLocation(0));
+        };
     }
 
     private void UpdateTray(Status status, TimeSpan left)
