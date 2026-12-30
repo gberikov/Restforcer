@@ -62,6 +62,7 @@ public partial class App : Application
 #endif
         CreateTray();
         _blocker.MouseMoved += () => _breakWindows.ForEach(w => w.WakeUp());
+        _blocker.KeyPressed += () => _breakWindows.ForEach(w => w.Refuse());
         _timer.Tick += (_, _) => Tick();
         _timer.Start();
         Tick();

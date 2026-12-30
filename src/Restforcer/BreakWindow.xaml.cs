@@ -9,9 +9,10 @@ namespace Restforcer;
 /// <summary>Covers one monitor for the length of a break.</summary>
 public partial class BreakWindow : Window
 {
-    private const double DimOpacity = 0.25, AwakeOpacity = 0.6;
+    private const double DimOpacity = 0.1, AwakeOpacity = 0.6;
     private static readonly TimeSpan AwakeFor = TimeSpan.FromSeconds(3), IdeaFade = TimeSpan.FromSeconds(1);
-    private static readonly TimeSpan WakeFade = TimeSpan.FromSeconds(0.4), DimFade = TimeSpan.FromSeconds(1.5);
+    private static readonly TimeSpan WakeFade = TimeSpan.FromSeconds(0.4), DimFade = TimeSpan.FromSeconds(1.5),
+        RefuseFor = TimeSpan.FromSeconds(0.6);
     private static readonly TimeSpan FadeIn = TimeSpan.FromSeconds(2.5);
     public static readonly TimeSpan FadeOut = TimeSpan.FromSeconds(1.5);
 
@@ -21,7 +22,7 @@ public partial class BreakWindow : Window
             Native.SetOpacity(new WindowInteropHelper((Window)window).Handle, (double)e.NewValue)));
 
     private readonly bool _oledFriendly;
-    private bool _mayClose, _woken;
+    private bool _mayClose, _woken, _refusing;
     private double _opacity = AwakeOpacity;
     private DateTimeOffset _dimAt;
     private string? _idea;
@@ -51,6 +52,34 @@ public partial class BreakWindow : Window
         if (!_oledFriendly || _woken) return;
         _woken = true;
         FadeTo(AwakeOpacity, WakeFade);
+    }
+
+    /// <summary>Answers a key press: the end of the break shakes, like a password field does when the password is wrong.</summary>
+    public void Refuse()
+    {
+        if (_refusing) return;
+        _refusing = true;
+        // A dimmed screen needs a moment before anything can be seen on it
+        var start = _oledFriendly && _opacity == DimOpacity ? WakeFade / 2 : TimeSpan.Zero;
+        WakeUp();
+
+        var shake = new DoubleAnimationUsingKeyFrames { BeginTime = start, Duration = RefuseFor };
+        double[] offsets = [0, -26, 26, -18, 18, -9, 9, 0];
+        foreach (var offset in offsets)
+            shake.KeyFrames.Add(new EasingDoubleKeyFrame(offset, KeyTime.Uniform, new SineEase { EasingMode = EasingMode.EaseInOut }));
+        shake.Completed += (_, _) => _refusing = false;
+        var place = new TranslateTransform();
+        EndTime.RenderTransform = place;
+        place.BeginAnimation(TranslateTransform.XProperty, shake);
+
+        var color = new SolidColorBrush(((SolidColorBrush)EndTime.Foreground).Color);
+        EndTime.Foreground = color;
+        color.BeginAnimation(SolidColorBrush.ColorProperty, new ColorAnimation(((SolidColorBrush)Countdown.Foreground).Color, RefuseFor / 2)
+        {
+            BeginTime = start,
+            AutoReverse = true,
+            FillBehavior = FillBehavior.Stop,
+        });
     }
 
     private void FadeTo(double opacity, TimeSpan duration)

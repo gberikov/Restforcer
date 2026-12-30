@@ -294,9 +294,9 @@
                         <DataTemplate>
                             <RadioButton GroupName="Warning" Style="{StaticResource Tile}" IsChecked="{Binding Selected}" Checked="WarningChosen" Loaded="WarningChosen"
                                          AutomationProperties.Name="{Binding Name}" AutomationProperties.HelpText="{Binding Hint}" Height="76" Margin="0,0,8,8">
-                                <DockPanel Margin="32,0,12,0">
+                                <DockPanel Margin="16,0,12,0">
                                     <!-- A small screen. The accents are thicker than in real life, to be seen at this size -->
-                                    <Border DockPanel.Dock="Right" Width="76" Height="48" CornerRadius="5" Margin="8,0,0,0" BorderThickness="1.5"
+                                    <Border DockPanel.Dock="Left" Width="76" Height="48" CornerRadius="5" Margin="0,0,14,0" BorderThickness="1.5"
                                             BorderBrush="{DynamicResource TextFillColorTertiaryBrush}">
                                         <Grid>
                                             <Border BorderBrush="#F0702A" BorderThickness="4" CornerRadius="3.5" Opacity="0.75"
