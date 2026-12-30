@@ -63,10 +63,7 @@ public partial class BreakWindow : Window
         var start = _oledFriendly && _opacity == DimOpacity ? WakeFade / 2 : TimeSpan.Zero;
         WakeUp();
 
-        var shake = new DoubleAnimationUsingKeyFrames { BeginTime = start, Duration = RefuseFor };
-        double[] offsets = [0, -26, 26, -18, 18, -9, 9, 0];
-        foreach (var offset in offsets)
-            shake.KeyFrames.Add(new EasingDoubleKeyFrame(offset, KeyTime.Uniform, new SineEase { EasingMode = EasingMode.EaseInOut }));
+        var shake = Shake(26, start, RefuseFor);
         shake.Completed += (_, _) => _refusing = false;
         var place = new TranslateTransform();
         EndTime.RenderTransform = place;
@@ -80,6 +77,16 @@ public partial class BreakWindow : Window
             AutoReverse = true,
             FillBehavior = FillBehavior.Stop,
         });
+    }
+
+    /// <summary>From side to side, weaker and weaker.</summary>
+    internal static DoubleAnimationUsingKeyFrames Shake(double width, TimeSpan start, TimeSpan duration)
+    {
+        var shake = new DoubleAnimationUsingKeyFrames { BeginTime = start, Duration = duration };
+        double[] offsets = [0, -1, 1, -0.7, 0.7, -0.35, 0.35, 0];
+        foreach (var offset in offsets)
+            shake.KeyFrames.Add(new EasingDoubleKeyFrame(offset * width, KeyTime.Uniform, new SineEase { EasingMode = EasingMode.EaseInOut }));
+        return shake;
     }
 
     private void FadeTo(double opacity, TimeSpan duration)

@@ -64,6 +64,8 @@
   <data name="WarningGlowHint" xml:space="preserve"><value>最後の 1 分間、画面の縁が少しずつオレンジ色になります。</value></data>
   <data name="WarningCardThenCountdown" xml:space="preserve"><value>カードの後にタイマー</value></data>
   <data name="WarningCardThenCountdownHint" xml:space="preserve"><value>休憩の 3 分前と 2 分前にカードを、最後の 1 分間はタイマーを表示します。</value></data>
+  <data name="Sounds" xml:space="preserve"><value>サウンド(_U)</value></data>
+  <data name="SoundsHint" xml:space="preserve"><value>休憩の前、開始時、終了時に鳴ります。</value></data>
   <data name="Cancel" xml:space="preserve"><value>キャンセル(_N)</value></data>
   <data name="Save" xml:space="preserve"><value>保存(_S)</value></data>
 </root>

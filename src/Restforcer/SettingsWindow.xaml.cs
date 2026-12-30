@@ -99,6 +99,7 @@ public partial class SettingsWindow : Window
         LanguageChoice.SelectedIndex = Array.IndexOf(Strings.Languages, state.Language) + 1;
 
         OledFriendly.IsChecked = state.OledFriendly;
+        Sounds.IsChecked = state.Sounds;
         (_warnings.FirstOrDefault(w => w.Style == state.WarningStyle) ?? _warnings[0]).Selected = true;
         WarningCards.ItemsSource = _warnings;
 
@@ -123,6 +124,7 @@ public partial class SettingsWindow : Window
         _state.Language = LanguageChoice.SelectedIndex > 0 ? Strings.Languages[LanguageChoice.SelectedIndex - 1] : null;
         Strings.Use(_state.Language);
         _state.OledFriendly = OledFriendly.IsChecked == true;
+        _state.Sounds = Sounds.IsChecked == true;
         _state.WarningStyle = _warnings.Single(w => w.Selected).Style;
         _save();
         Close();

@@ -12,7 +12,7 @@
         <!-- Fixed sizes, scaled to the window, which App places in physical pixels -->
         <Viewbox x:Name="Countdown" Visibility="Collapsed">
             <Grid Width="200" Height="84">
-                <Border Background="#F0151210" CornerRadius="26" Height="52" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Border x:Name="CountdownPlate" Background="#F0151210" CornerRadius="26" Height="52" HorizontalAlignment="Center" VerticalAlignment="Center">
                     <Border.Effect>
                         <DropShadowEffect BlurRadius="16" ShadowDepth="3" Opacity="0.35" />
                     </Border.Effect>
@@ -38,7 +38,7 @@
         </Viewbox>
         <Viewbox x:Name="Card" Visibility="Collapsed">
             <Grid Width="420" Height="180">
-                <Border Background="#F5151210" CornerRadius="16" Padding="18,14,24,14" Margin="16" VerticalAlignment="Bottom">
+                <Border x:Name="CardPlate" Background="#F5151210" CornerRadius="16" Padding="18,14,24,14" Margin="16" VerticalAlignment="Bottom">
                     <Border.Effect>
                         <DropShadowEffect BlurRadius="20" ShadowDepth="4" Opacity="0.35" />
                     </Border.Effect>

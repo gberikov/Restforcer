@@ -42,7 +42,7 @@ public class StringsTests
         [
             ["ScheduleShort", "ScheduleHourly", "ScheduleLong", "IdleCounting", "ClockCounting"],
             ["AddApp"],
-            ["Language", "OledFriendly", "WarningTitle"],
+            ["Language", "OledFriendly", "WarningTitle", "Sounds"],
         ];
         string[][] menus = [["OpenSettings", "QuitAfterBreak"], ["Rename", "Remove"]];
         foreach (var language in Strings.Languages)

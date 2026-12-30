@@ -64,6 +64,8 @@
   <data name="WarningGlowHint" xml:space="preserve"><value>تتحول حواف الشاشة تدريجيًا إلى البرتقالي في الدقيقة الأخيرة.</value></data>
   <data name="WarningCardThenCountdown" xml:space="preserve"><value>بطاقة ثم مؤقت</value></data>
   <data name="WarningCardThenCountdownHint" xml:space="preserve"><value>بطاقة قبل الاستراحة بـ 3 دقائق ودقيقتين، ثم مؤقت في الدقيقة الأخيرة.</value></data>
+  <data name="Sounds" xml:space="preserve"><value>الأصوات&#x200F;(_U)</value></data>
+  <data name="SoundsHint" xml:space="preserve"><value>قبل الاستراحة وعند بدايتها وعند نهايتها.</value></data>
   <data name="Cancel" xml:space="preserve"><value>إلغاء(_N)</value></data>
   <data name="Save" xml:space="preserve"><value>حفظ(_S)</value></data>
 </root>

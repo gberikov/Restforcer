@@ -64,6 +64,8 @@
   <data name="WarningGlowHint" xml:space="preserve"><value>В останню хвилину краї екрана поступово стають помаранчевими.</value></data>
   <data name="WarningCardThenCountdown" xml:space="preserve"><value>Картка, потім таймер</value></data>
   <data name="WarningCardThenCountdownHint" xml:space="preserve"><value>Картка за 3 і 2 хвилини до перерви, в останню хвилину таймер.</value></data>
+  <data name="Sounds" xml:space="preserve"><value>Зв_укові сигнали</value></data>
+  <data name="SoundsHint" xml:space="preserve"><value>Перед перервою, на її початку й наприкінці.</value></data>
   <data name="Cancel" xml:space="preserve"><value>_Скасувати</value></data>
   <data name="Save" xml:space="preserve"><value>_Зберегти</value></data>
 </root>

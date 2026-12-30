@@ -51,6 +51,9 @@ public sealed class State
 
     public WarningStyle WarningStyle { get; set; }
 
+    /// <summary>Before a break, when it starts and when it ends.</summary>
+    public bool Sounds { get; set; } = true;
+
     /// <summary>False until the user saves settings for the first time; the first save applies at once.</summary>
     public bool Configured { get; set; }
 

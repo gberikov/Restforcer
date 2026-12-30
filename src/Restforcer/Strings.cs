@@ -106,6 +106,8 @@ public static class Strings
     public static string WarningGlowHint => Get();
     public static string WarningCardThenCountdown => Get();
     public static string WarningCardThenCountdownHint => Get();
+    public static string Sounds => Get();
+    public static string SoundsHint => Get();
     public static string Cancel => Get();
     public static string Save => Get();
 

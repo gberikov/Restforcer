@@ -1,6 +1,5 @@
 using System.Diagnostics;
 using System.IO;
-using System.Media;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -32,6 +31,8 @@ public partial class App : Application
     private DateTimeOffset _savedAt, _ideasRefreshedAt, _updatesCheckedAt;
     private volatile string? _downloadedVersion;
     private Warning _warning;
+    private int _warnedMinute;
+    private Task _sound = Task.CompletedTask;
     private bool _blocking;
 
     public App(EventWaitHandle quit)
@@ -81,6 +82,7 @@ public partial class App : Application
         var recording = Microphone.Users();
         var status = _scheduler.Tick(now, now - Native.IdleTime(), _state.Active.CallApps.Any(recording.Contains));
 
+        if (status.Blocking && !_blocking) Play(Chime.BreakStart);
         if (status.Blocking) ShowBreak(status.Until, now);
         else if (_blocking) EndBreak();
 
@@ -135,12 +137,17 @@ public partial class App : Application
         _blocker.Dispose();
         foreach (var window in _breakWindows) window.FadeAway();
         _breakWindows.Clear();
-        SystemSounds.Asterisk.Play();
+        Play(Chime.BreakEnd);
     }
 
     /// <summary>In windows of its own: "Do not disturb" hides the notifications of Windows.</summary>
     private void Warn(Warning warning, TimeSpan left)
     {
+        var minute = (int)Math.Ceiling(left.TotalMinutes);
+        var nudge = warning != Warning.None && (warning != _warning || minute != _warnedMinute);
+        _warnedMinute = minute;
+        if (nudge) Play(Chime.Warning);
+
         var screens = warning == Warning.None ? [] : Native.Monitors();
         if (warning != _warning || screens.Count != _warningWindows.Count)
         {
@@ -150,7 +157,12 @@ public partial class App : Application
             _warning = warning;
         }
         for (var i = 0; i < screens.Count; i++)
-            _warningWindows[i].Update(screens[i], left, string.Format(Strings.BreakSoonText, Format(left)));
+            _warningWindows[i].Update(screens[i], left, string.Format(Strings.BreakSoonText, Format(left)), nudge);
+    }
+
+    private void Play(Chime chime)
+    {
+        if (_state.Sounds) _sound = chime.Play();
     }
 
     private void TellAboutUpdate()
@@ -242,8 +254,8 @@ public partial class App : Application
     private async void Quit()
     {
         _timer.Stop();
-        // Let the break screen fade first
-        await Task.Delay(BreakWindow.FadeOut);
+        // Let the break screen fade and the sound finish first
+        await Task.WhenAll(Task.Delay(BreakWindow.FadeOut), _sound);
         _quit.Set();
         _tray.Dispose();
         Shutdown();

@@ -64,6 +64,8 @@
   <data name="WarningGlowHint" xml:space="preserve"><value>Соңғы минутта экранның шеттері біртіндеп қызғылт сары түске боялады.</value></data>
   <data name="WarningCardThenCountdown" xml:space="preserve"><value>Карточка, сосын таймер</value></data>
   <data name="WarningCardThenCountdownHint" xml:space="preserve"><value>Үзіліске 3 және 2 минут қалғанда карточка, соңғы минутта таймер шығады.</value></data>
+  <data name="Sounds" xml:space="preserve"><value>_Дыбыстық белгілер</value></data>
+  <data name="SoundsHint" xml:space="preserve"><value>Үзіліс алдында, басталғанда және аяқталғанда.</value></data>
   <data name="Cancel" xml:space="preserve"><value>_Болдырмау</value></data>
   <data name="Save" xml:space="preserve"><value>С_ақтау</value></data>
 </root>

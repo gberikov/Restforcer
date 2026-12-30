@@ -315,6 +315,8 @@
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
                 <TextBlock x:Name="WarningHint" Style="{StaticResource Hint}" />
+                <CheckBox x:Name="Sounds" Style="{StaticResource Switch}" Content="{x:Static local:Strings.Sounds}" Margin="0,20,0,0" />
+                <TextBlock Style="{StaticResource Hint}" Text="{x:Static local:Strings.SoundsHint}" Margin="0,4,56,0" />
             </StackPanel>
         </Grid>
     </DockPanel>

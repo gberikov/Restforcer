@@ -64,6 +64,8 @@
   <data name="WarningGlowHint" xml:space="preserve"><value>Tepi layar perlahan menjadi oranye pada menit terakhir.</value></data>
   <data name="WarningCardThenCountdown" xml:space="preserve"><value>Kartu, lalu timer</value></data>
   <data name="WarningCardThenCountdownHint" xml:space="preserve"><value>Kartu 3 dan 2 menit sebelum istirahat, lalu timer pada menit terakhir.</value></data>
+  <data name="Sounds" xml:space="preserve"><value>S_uara</value></data>
+  <data name="SoundsHint" xml:space="preserve"><value>Sebelum istirahat, saat dimulai, dan saat berakhir.</value></data>
   <data name="Cancel" xml:space="preserve"><value>_Batal</value></data>
   <data name="Save" xml:space="preserve"><value>_Simpan</value></data>
 </root>

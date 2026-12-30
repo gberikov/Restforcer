@@ -64,6 +64,8 @@
   <data name="WarningGlowHint" xml:space="preserve"><value>Los bordes de la pantalla se vuelven naranjas poco a poco en el último minuto.</value></data>
   <data name="WarningCardThenCountdown" xml:space="preserve"><value>Tarjeta y temporizador</value></data>
   <data name="WarningCardThenCountdownHint" xml:space="preserve"><value>Una tarjeta 3 y 2 minutos antes del descanso y un temporizador en el último minuto.</value></data>
+  <data name="Sounds" xml:space="preserve"><value>S_onidos</value></data>
+  <data name="SoundsHint" xml:space="preserve"><value>Antes de un descanso, cuando empieza y cuando termina.</value></data>
   <data name="Cancel" xml:space="preserve"><value>_Cancelar</value></data>
   <data name="Save" xml:space="preserve"><value>G_uardar</value></data>
 </root>

@@ -64,6 +64,8 @@
   <data name="WarningGlowHint" xml:space="preserve"><value>The edges of the screen slowly turn orange in the last minute.</value></data>
   <data name="WarningCardThenCountdown" xml:space="preserve"><value>Card, then timer</value></data>
   <data name="WarningCardThenCountdownHint" xml:space="preserve"><value>A card 3 and 2 minutes before the break, then a timer in the last minute.</value></data>
+  <data name="Sounds" xml:space="preserve"><value>So_unds</value></data>
+  <data name="SoundsHint" xml:space="preserve"><value>Before a break, when it starts and when it ends.</value></data>
   <data name="Cancel" xml:space="preserve"><value>Ca_ncel</value></data>
   <data name="Save" xml:space="preserve"><value>_Save</value></data>
 </root>

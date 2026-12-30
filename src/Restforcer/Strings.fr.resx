@@ -64,6 +64,8 @@
   <data name="WarningGlowHint" xml:space="preserve"><value>Les bords de l’écran deviennent peu à peu orange pendant la dernière minute.</value></data>
   <data name="WarningCardThenCountdown" xml:space="preserve"><value>Carte, puis minuteur</value></data>
   <data name="WarningCardThenCountdownHint" xml:space="preserve"><value>Une carte 3 et 2 minutes avant la pause, puis un minuteur pendant la dernière minute.</value></data>
+  <data name="Sounds" xml:space="preserve"><value>_Sons</value></data>
+  <data name="SoundsHint" xml:space="preserve"><value>Avant une pause, à son début et à sa fin.</value></data>
   <data name="Cancel" xml:space="preserve"><value>A_nnuler</value></data>
   <data name="Save" xml:space="preserve"><value>_Enregistrer</value></data>
 </root>

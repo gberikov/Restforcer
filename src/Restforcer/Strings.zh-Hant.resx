@@ -64,6 +64,8 @@
   <data name="WarningGlowHint" xml:space="preserve"><value>最後一分鐘螢幕邊緣會慢慢變成橘色。</value></data>
   <data name="WarningCardThenCountdown" xml:space="preserve"><value>先卡片，後計時器</value></data>
   <data name="WarningCardThenCountdownHint" xml:space="preserve"><value>休息前 3 分鐘和 2 分鐘顯示卡片，最後一分鐘顯示計時器。</value></data>
+  <data name="Sounds" xml:space="preserve"><value>聲音(_U)</value></data>
+  <data name="SoundsHint" xml:space="preserve"><value>在休息前、休息開始和結束時播放。</value></data>
   <data name="Cancel" xml:space="preserve"><value>取消(_N)</value></data>
   <data name="Save" xml:space="preserve"><value>儲存(_S)</value></data>
 </root>

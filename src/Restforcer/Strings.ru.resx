@@ -64,6 +64,8 @@
   <data name="WarningGlowHint" xml:space="preserve"><value>В последнюю минуту края экрана постепенно становятся оранжевыми.</value></data>
   <data name="WarningCardThenCountdown" xml:space="preserve"><value>Карточка, затем таймер</value></data>
   <data name="WarningCardThenCountdownHint" xml:space="preserve"><value>Карточка за 3 и 2 минуты до перерыва, в последнюю минуту таймер.</value></data>
+  <data name="Sounds" xml:space="preserve"><value>Зв_уковые сигналы</value></data>
+  <data name="SoundsHint" xml:space="preserve"><value>Перед перерывом, в его начале и в конце.</value></data>
   <data name="Cancel" xml:space="preserve"><value>_Отмена</value></data>
   <data name="Save" xml:space="preserve"><value>_Сохранить</value></data>
 </root>

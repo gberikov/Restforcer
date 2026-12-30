@@ -64,6 +64,8 @@
   <data name="WarningGlowHint" xml:space="preserve"><value>마지막 1분 동안 화면 가장자리가 서서히 주황색으로 변합니다.</value></data>
   <data name="WarningCardThenCountdown" xml:space="preserve"><value>카드 후 타이머</value></data>
   <data name="WarningCardThenCountdownHint" xml:space="preserve"><value>휴식 3분 전과 2분 전에는 카드, 마지막 1분에는 타이머가 표시됩니다.</value></data>
+  <data name="Sounds" xml:space="preserve"><value>소리(_U)</value></data>
+  <data name="SoundsHint" xml:space="preserve"><value>휴식 전, 휴식이 시작될 때와 끝날 때 울립니다.</value></data>
   <data name="Cancel" xml:space="preserve"><value>취소(_N)</value></data>
   <data name="Save" xml:space="preserve"><value>저장(_S)</value></data>
 </root>
