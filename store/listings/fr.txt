@@ -1,0 +1,19 @@
+Restforcer vous oblige à faire des pauses. Quand vient l’heure de se reposer, il couvre tous les écrans et bloque le clavier et la souris jusqu’à la fin de la pause.
+
+IL N’Y A AUCUN MOYEN DE SORTIR D’UNE PAUSE : impossible de la passer ou de la reporter, et pas de sortie de secours. Vous êtes averti à l’avance pour pouvoir enregistrer votre travail. Si vous pouvez avoir besoin de l’ordinateur à tout moment, cette application n’est pas faite pour vous.
+
+• 25/5, 50/10 ou 100/20 minutes de travail et de repos
+• Compte le travail continu, le temps passé loin de l’ordinateur valant comme pause, ou fonctionne à heures fixes
+• N’interrompt pas les appels dans les applications que vous choisissez
+• Suggère quoi faire pendant la pause
+• Avertit avant la pause comme vous le souhaitez : un minuteur, une carte ou une lueur sur les bords de l’écran
+• Des sons avant la pause, à son début et à sa fin. Choisissez l’un des huit thèmes, utilisez vos propres fichiers ou désactivez-les
+• Écran de pause adapté aux écrans OLED
+• Démarre avec Windows. Vous pouvez désactiver cela dans les Paramètres de Windows, sous Applications, Démarrage
+• Les nouveaux réglages et la fermeture prennent effet après la prochaine pause
+• 20 langues, gratuit et open source, sans publicité ni compte
+---
+C’est l’heure de la pause : écran, clavier et souris sont bloqués jusqu’à la fin
+Choisissez la durée du travail et du repos, et la façon de compter le temps
+20 langues, thèmes clair et sombre, et un écran de pause adapté aux écrans OLED
+L’écran de pause adapté aux écrans OLED : fond noir et texte atténué

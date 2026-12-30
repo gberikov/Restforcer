@@ -1,0 +1,19 @@
+Restforcer te obliga a tomar descansos. Cuando llega el momento de descansar, cubre todos los monitores y bloquea el teclado y el mouse hasta que termina el descanso.
+
+NO HAY FORMA DE SALIR DE UN DESCANSO: no se puede omitir ni aplazar, y no hay salida de emergencia. Recibes un aviso con antelación para que puedas guardar tu trabajo. Si puedes necesitar el equipo en cualquier momento, esta aplicación no es para ti.
+
+• 25/5, 50/10 o 100/20 minutos de trabajo y descanso
+• Cuenta el trabajo continuo, y el tiempo lejos del equipo vale como descanso, o funciona siempre a horas fijas
+• No interrumpe las llamadas en las aplicaciones que elijas
+• Sugiere qué hacer durante el descanso
+• Avisa antes del descanso como tú elijas: con un temporizador, una tarjeta o un brillo en los bordes de la pantalla
+• Sonidos antes del descanso, al empezar y al terminar. Elige uno de los ocho temas, usa tus propios archivos o desactívalos
+• Pantalla de descanso apta para OLED
+• Se inicia con Windows. Puedes desactivarlo en la Configuración de Windows, en Aplicaciones, Inicio
+• Los nuevos ajustes y la opción de salir se aplican después del próximo descanso
+• 20 idiomas, gratis y de código abierto, sin anuncios ni cuentas
+---
+Hora de descansar: la pantalla, el teclado y el mouse quedan bloqueados hasta que termine el descanso
+Elige cuánto trabajar y descansar, y cómo contar el tiempo
+20 idiomas, temas claro y oscuro, y una pantalla de descanso apta para OLED
+La pantalla de descanso apta para OLED: fondo negro y texto tenue

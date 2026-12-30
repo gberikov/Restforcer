@@ -1,0 +1,19 @@
+Restforcer mola vermenizi sağlar. Dinlenme zamanı geldiğinde tüm monitörleri kaplar, mola bitene kadar klavyeyi ve fareyi kilitler.
+
+MOLADAN ÇIKIŞ YOKTUR: atlamak, ertelemek veya acil çıkış yapmak mümkün değildir. İşinizi kaydedebilmeniz için önceden uyarılırsınız. Bilgisayara her an ihtiyaç duyabilecekseniz bu uygulama size göre değildir.
+
+• 25/5, 50/10 veya 100/20 dakika çalışma ve dinlenme
+• Aralıksız çalışmayı sayar ve bilgisayardan uzakta geçen süreyi dinlenme kabul eder ya da her zaman sabit saatlerde çalışır
+• Seçtiğiniz uygulamalardaki görüşmeleri bölmez
+• Molada ne yapabileceğinizi önerir
+• Moladan önce seçtiğiniz şekilde uyarır: sayaç, kart veya ekranın kenarlarında ışıltı
+• Moladan önce, mola başlarken ve biterken sesler. Sekiz temadan birini seçin, kendi dosyalarınızı kullanın veya sesleri kapatın
+• OLED dostu mola ekranı
+• Windows ile birlikte başlar. Bunu Windows Ayarları'nda Uygulamalar, Başlangıç bölümünden kapatabilirsiniz
+• Yeni ayarlar ve çıkış, sonraki molanın ardından geçerli olur
+• 20 dil, ücretsiz ve açık kaynak, reklam yok, hesap yok
+---
+Dinlenme zamanı: ekran, klavye ve fare mola bitene kadar kilitli
+Ne kadar çalışıp dinleneceğinizi ve sürenin nasıl sayılacağını seçin
+20 dil, açık ve koyu tema, OLED dostu mola ekranı
+OLED dostu mola ekranı: siyah arka plan ve soluk metin

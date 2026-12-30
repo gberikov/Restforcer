@@ -46,6 +46,18 @@ Pushing a tag runs the workflow; it can also be started by hand. Download `store
 > • New settings and "quit" take effect after the next break
 > • 20 languages, free and open source, no ads, no accounts
 
+**Screenshot captions**
+
+> 1. Time to rest: the screen, keyboard and mouse are locked until the break is over
+> 2. Choose how long to work and rest, and how to count the time
+> 3. 20 languages, light and dark themes, and an OLED-friendly break screen
+> 4. The OLED-friendly break screen: black background and dim text
+
+**Other languages**
+
+[listings](listings) has the description and, below the line, the captions in the other 19 languages, under the language codes of the
+Store. Keep them in step with the English text. To enter them all at once, use Export listing and Import listings in Partner Center.
+
 **Why the app needs runFullTrust**
 
 > Restforcer is a WPF desktop app. During a break the user has scheduled, it covers all monitors and holds back keyboard and mouse

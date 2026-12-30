@@ -11,7 +11,7 @@ keyboard and mouse until the break is over. The interface is in 20 languages.
 Get it from the [Microsoft Store](https://apps.microsoft.com/detail/9PFZWJGLPMS4), or with one command:
 
 ```powershell
-winget install --id 9PFZWJGLPMS4 --source msstore
+winget install Restforcer --source msstore
 ```
 
 It needs 64-bit Windows 10 or 11. The Store keeps it up to date.

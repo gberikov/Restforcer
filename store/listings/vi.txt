@@ -1,0 +1,19 @@
+Restforcer buộc bạn phải nghỉ giải lao. Khi đến giờ nghỉ, ứng dụng che tất cả màn hình và khóa bàn phím cùng chuột cho đến khi hết giờ nghỉ.
+
+KHÔNG CÓ CÁCH NÀO THOÁT KHỎI GIỜ NGHỈ: không bỏ qua, không hoãn lại, không có lối thoát khẩn cấp. Bạn được báo trước để kịp lưu công việc. Nếu bạn có thể cần đến máy tính bất cứ lúc nào, ứng dụng này không dành cho bạn.
+
+• 25/5, 50/10 hoặc 100/20 phút làm việc và nghỉ
+• Tính thời gian làm việc liên tục, trong đó thời gian rời máy tính được tính là nghỉ, hoặc chạy đúng theo đồng hồ
+• Không làm gián đoạn cuộc gọi trong các ứng dụng bạn chọn
+• Gợi ý việc nên làm trong giờ nghỉ
+• Báo trước giờ nghỉ theo cách bạn chọn: đồng hồ đếm ngược, thẻ hoặc viền màn hình phát sáng
+• Âm thanh trước giờ nghỉ, khi bắt đầu và khi kết thúc. Chọn một trong tám chủ đề, dùng tệp của bạn hoặc tắt đi
+• Màn hình nghỉ thân thiện với OLED
+• Khởi động cùng Windows. Bạn có thể tắt trong Cài đặt Windows, mục Ứng dụng, Khởi động
+• Cài đặt mới và lệnh thoát có hiệu lực sau lần nghỉ tới
+• 20 ngôn ngữ, miễn phí và mã nguồn mở, không quảng cáo, không cần tài khoản
+---
+Đến giờ nghỉ: màn hình, bàn phím và chuột bị khóa cho đến khi hết giờ nghỉ
+Chọn thời gian làm việc, thời gian nghỉ và cách tính giờ
+20 ngôn ngữ, giao diện sáng và tối, màn hình nghỉ thân thiện với OLED
+Màn hình nghỉ thân thiện với OLED: nền đen và chữ mờ

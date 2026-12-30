@@ -1,0 +1,19 @@
+Restforcer ti obbliga a fare pause. Quando è ora di riposare, copre tutti i monitor e blocca tastiera e mouse fino alla fine della pausa.
+
+NON C’È MODO DI USCIRE DA UNA PAUSA: non si può saltare né rimandare, e non c’è un’uscita di emergenza. Ricevi un avviso in anticipo, così puoi salvare il lavoro. Se il computer potrebbe servirti in qualsiasi momento, questa app non fa per te.
+
+• 25/5, 50/10 o 100/20 minuti di lavoro e riposo
+• Conta il lavoro continuo, e il tempo lontano dal computer vale come pausa, oppure segue orari fissi
+• Non interrompe le chiamate nelle app che scegli
+• Suggerisce cosa fare durante la pausa
+• Avvisa prima della pausa come preferisci: con un timer, una scheda o un bagliore ai bordi dello schermo
+• Suoni prima della pausa, all’inizio e alla fine. Scegli uno degli otto temi, usa i tuoi file o disattivali
+• Schermata di pausa adatta agli OLED
+• Si avvia con Windows. Puoi disattivarlo nelle Impostazioni di Windows, in App, Avvio
+• Le nuove impostazioni e l’uscita hanno effetto dopo la prossima pausa
+• 20 lingue, gratuita e open source, senza pubblicità né account
+---
+È ora di riposare: schermo, tastiera e mouse restano bloccati fino alla fine della pausa
+Scegli quanto lavorare e riposare e come contare il tempo
+20 lingue, temi chiaro e scuro e una schermata di pausa adatta agli OLED
+La schermata di pausa adatta agli OLED: sfondo nero e testo attenuato

@@ -1,0 +1,19 @@
+O Restforcer faz você fazer pausas. Quando chega a hora de descansar, ele cobre todos os monitores e bloqueia o teclado e o mouse até a pausa terminar.
+
+NÃO HÁ COMO SAIR DE UMA PAUSA: não dá para pular nem adiar, e não existe saída de emergência. Você recebe um aviso antes para poder salvar seu trabalho. Se você pode precisar do computador a qualquer momento, este aplicativo não é para você.
+
+• 25/5, 50/10 ou 100/20 minutos de trabalho e descanso
+• Conta o trabalho contínuo, e o tempo longe do computador vale como descanso, ou funciona sempre em horários fixos
+• Não interrompe chamadas nos aplicativos que você escolher
+• Sugere o que fazer durante a pausa
+• Avisa antes da pausa do jeito que você escolher: com um timer, um cartão ou um brilho nas bordas da tela
+• Sons antes da pausa, no início e no fim. Escolha um dos oito temas, use seus próprios arquivos ou desative os sons
+• Tela de pausa ideal para OLED
+• Inicia com o Windows. Você pode desativar isso nas Configurações do Windows, em Aplicativos, Inicialização
+• As novas configurações e a opção de sair valem após a próxima pausa
+• 20 idiomas, gratuito e de código aberto, sem anúncios e sem contas
+---
+Hora de descansar: a tela, o teclado e o mouse ficam bloqueados até a pausa terminar
+Escolha quanto tempo trabalhar e descansar e como contar o tempo
+20 idiomas, temas claro e escuro e uma tela de pausa ideal para OLED
+A tela de pausa ideal para OLED: fundo preto e texto suave

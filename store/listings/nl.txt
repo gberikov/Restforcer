@@ -1,0 +1,19 @@
+Restforcer laat je pauzes nemen. Als het tijd is om te rusten, bedekt het alle beeldschermen en vergrendelt het toetsenbord en muis tot de pauze voorbij is.
+
+ER IS GEEN UITWEG UIT EEN PAUZE: niet overslaan, niet uitstellen, geen nooduitgang. Je wordt vooraf gewaarschuwd, zodat je je werk kunt opslaan. Als je de computer op elk moment nodig kunt hebben, is deze app niets voor jou.
+
+• 25/5, 50/10 of 100/20 minuten werk en rust
+• Telt onafgebroken werk, waarbij tijd weg van de computer als pauze telt, of werkt strikt volgens de klok
+• Onderbreekt geen oproepen in de apps die je kiest
+• Stelt voor wat je in de pauze kunt doen
+• Waarschuwt voor de pauze zoals jij dat wilt: met een timer, een kaart of een gloed langs de randen van het scherm
+• Geluiden voor de pauze, aan het begin en aan het einde. Kies een van de acht thema’s, gebruik je eigen bestanden of zet ze uit
+• OLED-vriendelijk pauzescherm
+• Start met Windows. Je kunt dit uitzetten in de Windows-instellingen, onder Apps, Opstarten
+• Nieuwe instellingen en afsluiten gaan in na de volgende pauze
+• 20 talen, gratis en open source, geen advertenties, geen accounts
+---
+Tijd voor rust: scherm, toetsenbord en muis zijn vergrendeld tot de pauze voorbij is
+Kies hoelang je werkt en rust en hoe de tijd wordt geteld
+20 talen, een licht en een donker thema en een OLED-vriendelijk pauzescherm
+Het OLED-vriendelijke pauzescherm: zwarte achtergrond en gedimde tekst

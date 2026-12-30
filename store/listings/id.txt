@@ -1,0 +1,19 @@
+Restforcer membuat Anda beristirahat. Saat waktunya istirahat, aplikasi ini menutupi semua monitor serta mengunci keyboard dan mouse sampai istirahat selesai.
+
+TIDAK ADA JALAN KELUAR DARI ISTIRAHAT: tidak bisa dilewati, tidak bisa ditunda, tidak ada jalan keluar darurat. Anda diperingatkan sebelumnya agar sempat menyimpan pekerjaan. Jika Anda mungkin membutuhkan komputer kapan saja, aplikasi ini bukan untuk Anda.
+
+• 25/5, 50/10, atau 100/20 menit kerja dan istirahat
+• Menghitung kerja tanpa henti, dan waktu jauh dari komputer dihitung sebagai istirahat, atau selalu pada waktu yang tetap
+• Tidak mengganggu panggilan di aplikasi yang Anda pilih
+• Menyarankan apa yang bisa dilakukan saat istirahat
+• Memperingatkan sebelum istirahat dengan cara yang Anda pilih: timer, kartu, atau cahaya di tepi layar
+• Suara sebelum istirahat, saat mulai, dan saat selesai. Pilih satu dari delapan tema, gunakan file Anda sendiri, atau matikan
+• Layar istirahat ramah OLED
+• Dimulai bersama Windows. Anda dapat mematikannya di Pengaturan Windows, di bagian Aplikasi, Startup
+• Pengaturan baru dan perintah keluar berlaku setelah istirahat berikutnya
+• 20 bahasa, gratis dan sumber terbuka, tanpa iklan, tanpa akun
+---
+Waktunya istirahat: layar, keyboard, dan mouse terkunci sampai istirahat selesai
+Pilih lama kerja dan istirahat, serta cara menghitung waktunya
+20 bahasa, tema terang dan gelap, serta layar istirahat ramah OLED
+Layar istirahat ramah OLED: latar belakang hitam dan teks redup

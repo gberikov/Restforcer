@@ -1,0 +1,19 @@
+Restforcer zmusza do robienia przerw. Gdy nadchodzi pora odpoczynku, zasłania wszystkie monitory i blokuje klawiaturę oraz mysz aż do końca przerwy.
+
+Z PRZERWY NIE MA WYJŚCIA: nie można jej pominąć ani odłożyć, nie ma też wyjścia awaryjnego. Ostrzeżenie pojawia się wcześniej, aby można było zapisać pracę. Jeśli komputer może być potrzebny w każdej chwili, ta aplikacja nie jest dla Ciebie.
+
+• 25/5, 50/10 lub 100/20 minut pracy i odpoczynku
+• Liczy nieprzerwaną pracę, a czas z dala od komputera uznaje za odpoczynek, albo działa zawsze o stałych porach
+• Nie przerywa rozmów w wybranych aplikacjach
+• Podpowiada, co robić podczas przerwy
+• Ostrzega przed przerwą w wybrany sposób: minutnikiem, kartą lub poświatą na krawędziach ekranu
+• Dźwięki przed przerwą, na jej początku i na końcu. Wybierz jeden z ośmiu motywów, użyj własnych plików albo je wyłącz
+• Ekran przerwy przyjazny dla OLED
+• Uruchamia się razem z systemem Windows. Można to wyłączyć w Ustawieniach systemu Windows, w sekcji Aplikacje, Autostart
+• Nowe ustawienia i zakończenie programu działają dopiero po następnej przerwie
+• 20 języków, bezpłatna i otwartoźródłowa, bez reklam i bez kont
+---
+Pora na odpoczynek: ekran, klawiatura i mysz są zablokowane do końca przerwy
+Wybierz, jak długo pracować i odpoczywać oraz jak liczyć czas
+20 języków, jasny i ciemny motyw oraz ekran przerwy przyjazny dla OLED
+Ekran przerwy przyjazny dla OLED: czarne tło i przygaszony tekst
