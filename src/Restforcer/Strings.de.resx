@@ -55,6 +55,15 @@
   <data name="LanguageOfWindows" xml:space="preserve"><value>Wie im System</value></data>
   <data name="OledFriendly" xml:space="preserve"><value>_OLED-schonender Pausenbildschirm</value></data>
   <data name="OledHint" xml:space="preserve"><value>Schwarzer Hintergrund und gedimmter Text. Wenn Sie die Maus bewegen, wird er kurz heller.</value></data>
+  <data name="WarningTitle" xml:space="preserve"><value>_Warnung vor der Pause</value></data>
+  <data name="WarningCountdown" xml:space="preserve"><value>Timer oben</value></data>
+  <data name="WarningCountdownHint" xml:space="preserve"><value>Ein kleiner Timer am oberen Bildschirmrand in den letzten 3 Minuten.</value></data>
+  <data name="WarningCard" xml:space="preserve"><value>Karte in der Ecke</value></data>
+  <data name="WarningCardHint" xml:space="preserve"><value>Eine Karte für einige Sekunden, 3, 2 und 1 Minute vor der Pause.</value></data>
+  <data name="WarningGlow" xml:space="preserve"><value>Leuchtende Ränder</value></data>
+  <data name="WarningGlowHint" xml:space="preserve"><value>Die Bildschirmränder färben sich in der letzten Minute langsam orange.</value></data>
+  <data name="WarningCardThenCountdown" xml:space="preserve"><value>Karte, dann Timer</value></data>
+  <data name="WarningCardThenCountdownHint" xml:space="preserve"><value>Eine Karte 3 und 2 Minuten vor der Pause, in der letzten Minute ein Timer.</value></data>
   <data name="Cancel" xml:space="preserve"><value>_Abbrechen</value></data>
   <data name="Save" xml:space="preserve"><value>_Speichern</value></data>
 </root>

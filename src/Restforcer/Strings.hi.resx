@@ -55,6 +55,15 @@
   <data name="LanguageOfWindows" xml:space="preserve"><value>सिस्टम के अनुसार</value></data>
   <data name="OledFriendly" xml:space="preserve"><value>OLED के अनुकूल ब्रेक स्क्रीन(_O)</value></data>
   <data name="OledHint" xml:space="preserve"><value>काली पृष्ठभूमि और धुंधला टेक्स्ट। माउस हिलाने पर टेक्स्ट थोड़ी देर के लिए चमकीला हो जाता है।</value></data>
+  <data name="WarningTitle" xml:space="preserve"><value>ब्रेक से पहले चेतावनी(_W)</value></data>
+  <data name="WarningCountdown" xml:space="preserve"><value>ऊपर टाइमर</value></data>
+  <data name="WarningCountdownHint" xml:space="preserve"><value>आखिरी 3 मिनट में स्क्रीन के ऊपर एक छोटा टाइमर।</value></data>
+  <data name="WarningCard" xml:space="preserve"><value>कोने में कार्ड</value></data>
+  <data name="WarningCardHint" xml:space="preserve"><value>ब्रेक से 3, 2 और 1 मिनट पहले कुछ सेकंड के लिए एक कार्ड।</value></data>
+  <data name="WarningGlow" xml:space="preserve"><value>किनारों पर चमक</value></data>
+  <data name="WarningGlowHint" xml:space="preserve"><value>आखिरी मिनट में स्क्रीन के किनारे धीरे-धीरे नारंगी हो जाते हैं।</value></data>
+  <data name="WarningCardThenCountdown" xml:space="preserve"><value>पहले कार्ड, फिर टाइमर</value></data>
+  <data name="WarningCardThenCountdownHint" xml:space="preserve"><value>ब्रेक से 3 और 2 मिनट पहले कार्ड, फिर आखिरी मिनट में टाइमर।</value></data>
   <data name="Cancel" xml:space="preserve"><value>रद्द करें(_N)</value></data>
   <data name="Save" xml:space="preserve"><value>सहेजें(_S)</value></data>
 </root>

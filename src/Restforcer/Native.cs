@@ -103,6 +103,13 @@ internal static class Native
 
     public static void LetClicksThrough(nint window) => AddExStyle(window, 0x20);
 
+    /// <summary>For a window that is only looked at: no clicks, no focus, not in Alt+Tab.</summary>
+    public static void MakeGhost(nint window)
+    {
+        const int toolWindow = 0x80, transparent = 0x20, noActivate = 0x08000000;
+        AddExStyle(window, toolWindow | transparent | noActivate);
+    }
+
     private const int ExStyle = -20, Layered = 0x80000;
 
     private static void AddExStyle(nint window, int style) =>
@@ -126,12 +133,32 @@ internal static class Native
         SetWindowPos(window, topmost, bounds.X, bounds.Y, bounds.Width, bounds.Height, noActivate);
     }
 
+    /// <summary>The part of a monitor without the taskbar, in physical pixels, and the scale of the monitor.</summary>
+    public static (System.Drawing.Rectangle Area, double Scale) WorkArea(System.Drawing.Rectangle bounds)
+    {
+        const uint nearest = 2;
+        var rect = new Rect { Left = bounds.Left, Top = bounds.Top, Right = bounds.Right, Bottom = bounds.Bottom };
+        var monitor = MonitorFromRect(ref rect, nearest);
+        var info = new MonitorInfo { Size = (uint)Marshal.SizeOf<MonitorInfo>() };
+        // Fails when the monitor has just been unplugged
+        if (!GetMonitorInfo(monitor, ref info) || GetDpiForMonitor(monitor, 0, out var dpi, out _) != 0) return (bounds, 1);
+        return (System.Drawing.Rectangle.FromLTRB(info.Work.Left, info.Work.Top, info.Work.Right, info.Work.Bottom), dpi / 96.0);
+    }
+
     private delegate bool MonitorProc(nint monitor, nint context, ref Rect bounds, nint data);
 
     [StructLayout(LayoutKind.Sequential)]
     private struct Rect
     {
         public int Left, Top, Right, Bottom;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct MonitorInfo
+    {
+        public uint Size;
+        public Rect Monitor, Work;
+        public uint Flags;
     }
 
     [StructLayout(LayoutKind.Sequential)]
@@ -170,6 +197,9 @@ internal static class Native
     [DllImport("user32.dll")] private static extern bool GetLastInputInfo(ref LastInputInfo info);
     [DllImport("user32.dll")] private static extern int GetSystemMetrics(int index);
     [DllImport("user32.dll")] private static extern bool EnumDisplayMonitors(nint context, nint clip, MonitorProc proc, nint data);
+    [DllImport("user32.dll")] private static extern nint MonitorFromRect(ref Rect rect, uint flags);
+    [DllImport("user32.dll", EntryPoint = "GetMonitorInfoW")] private static extern bool GetMonitorInfo(nint monitor, ref MonitorInfo info);
+    [DllImport("shcore.dll")] private static extern int GetDpiForMonitor(nint monitor, int type, out uint x, out uint y);
     [DllImport("user32.dll", EntryPoint = "GetWindowLongPtrW")] private static extern nint GetWindowLongPtr(nint window, int index);
     [DllImport("user32.dll", EntryPoint = "SetWindowLongPtrW")] private static extern nint SetWindowLongPtr(nint window, int index, nint value);
     [DllImport("comctl32.dll")] private static extern bool SetWindowSubclass(nint window, SubclassProc proc, nuint id, nuint data);

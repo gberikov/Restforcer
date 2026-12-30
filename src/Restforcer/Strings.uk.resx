@@ -55,6 +55,15 @@
   <data name="LanguageOfWindows" xml:space="preserve"><value>Як у системі</value></data>
   <data name="OledFriendly" xml:space="preserve"><value>Екран перерви, _безпечний для OLED</value></data>
   <data name="OledHint" xml:space="preserve"><value>Чорне тло й тьмяний текст. Якщо поворушити мишею, він ненадовго стане яскравішим.</value></data>
+  <data name="WarningTitle" xml:space="preserve"><value>_Попередження перед перервою</value></data>
+  <data name="WarningCountdown" xml:space="preserve"><value>Таймер угорі</value></data>
+  <data name="WarningCountdownHint" xml:space="preserve"><value>Маленький таймер угорі екрана останні 3 хвилини.</value></data>
+  <data name="WarningCard" xml:space="preserve"><value>Картка в кутку</value></data>
+  <data name="WarningCardHint" xml:space="preserve"><value>Картка на кілька секунд за 3, 2 і 1 хвилину до перерви.</value></data>
+  <data name="WarningGlow" xml:space="preserve"><value>Сяйво по краях</value></data>
+  <data name="WarningGlowHint" xml:space="preserve"><value>В останню хвилину краї екрана поступово стають помаранчевими.</value></data>
+  <data name="WarningCardThenCountdown" xml:space="preserve"><value>Картка, потім таймер</value></data>
+  <data name="WarningCardThenCountdownHint" xml:space="preserve"><value>Картка за 3 і 2 хвилини до перерви, в останню хвилину таймер.</value></data>
   <data name="Cancel" xml:space="preserve"><value>_Скасувати</value></data>
   <data name="Save" xml:space="preserve"><value>_Зберегти</value></data>
 </root>

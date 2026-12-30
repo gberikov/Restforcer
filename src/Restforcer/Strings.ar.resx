@@ -55,6 +55,15 @@
   <data name="LanguageOfWindows" xml:space="preserve"><value>مثل لغة النظام</value></data>
   <data name="OledFriendly" xml:space="preserve"><value>شاشة استراحة ملائمة لشاشات OLED&#x200F;(_O)</value></data>
   <data name="OledHint" xml:space="preserve"><value>خلفية سوداء ونص خافت. عند تحريك الماوس يصبح النص أكثر سطوعًا للحظات.</value></data>
+  <data name="WarningTitle" xml:space="preserve"><value>تنبيه قبل الاستراحة(_W)</value></data>
+  <data name="WarningCountdown" xml:space="preserve"><value>مؤقت في الأعلى</value></data>
+  <data name="WarningCountdownHint" xml:space="preserve"><value>مؤقت صغير أعلى الشاشة خلال آخر 3 دقائق.</value></data>
+  <data name="WarningCard" xml:space="preserve"><value>بطاقة في الزاوية</value></data>
+  <data name="WarningCardHint" xml:space="preserve"><value>بطاقة تظهر لبضع ثوانٍ قبل الاستراحة بـ 3 دقائق ودقيقتين ودقيقة.</value></data>
+  <data name="WarningGlow" xml:space="preserve"><value>توهج عند الحواف</value></data>
+  <data name="WarningGlowHint" xml:space="preserve"><value>تتحول حواف الشاشة تدريجيًا إلى البرتقالي في الدقيقة الأخيرة.</value></data>
+  <data name="WarningCardThenCountdown" xml:space="preserve"><value>بطاقة ثم مؤقت</value></data>
+  <data name="WarningCardThenCountdownHint" xml:space="preserve"><value>بطاقة قبل الاستراحة بـ 3 دقائق ودقيقتين، ثم مؤقت في الدقيقة الأخيرة.</value></data>
   <data name="Cancel" xml:space="preserve"><value>إلغاء(_N)</value></data>
   <data name="Save" xml:space="preserve"><value>حفظ(_S)</value></data>
 </root>

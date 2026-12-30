@@ -283,6 +283,38 @@
                 <ComboBox x:Name="LanguageChoice" HorizontalAlignment="Stretch" />
                 <CheckBox x:Name="OledFriendly" Style="{StaticResource Switch}" Content="{x:Static local:Strings.OledFriendly}" Margin="0,24,0,0" />
                 <TextBlock Style="{StaticResource Hint}" Text="{x:Static local:Strings.OledHint}" Margin="0,4,56,0" />
+                <Label x:Name="WarningTitle" Content="{x:Static local:Strings.WarningTitle}" Padding="0,24,0,10" />
+                <ItemsControl x:Name="WarningCards" KeyboardNavigation.TabNavigation="Once" Focusable="False" Margin="0,0,-8,0">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Columns="2" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <RadioButton GroupName="Warning" Style="{StaticResource Tile}" IsChecked="{Binding Selected}" Checked="WarningChosen" Loaded="WarningChosen"
+                                         AutomationProperties.Name="{Binding Name}" AutomationProperties.HelpText="{Binding Hint}" Height="76" Margin="0,0,8,8">
+                                <DockPanel Margin="32,0,12,0">
+                                    <!-- A small screen. The accents are thicker than in real life, to be seen at this size -->
+                                    <Border DockPanel.Dock="Right" Width="76" Height="48" CornerRadius="5" Margin="8,0,0,0" BorderThickness="1.5"
+                                            BorderBrush="{DynamicResource TextFillColorTertiaryBrush}">
+                                        <Grid>
+                                            <Border BorderBrush="#F0702A" BorderThickness="4" CornerRadius="3.5" Opacity="0.75"
+                                                    Visibility="{Binding HasGlow, Converter={StaticResource VisibleIf}}" />
+                                            <Border Background="#F0702A" Width="24" Height="8" CornerRadius="4" Margin="0,5,0,0" VerticalAlignment="Top"
+                                                    Visibility="{Binding HasTimer, Converter={StaticResource VisibleIf}}" />
+                                            <Border Background="#F0702A" Width="30" Height="14" CornerRadius="3" Margin="0,0,5,5"
+                                                    HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                                                    Visibility="{Binding HasCard, Converter={StaticResource VisibleIf}}" />
+                                        </Grid>
+                                    </Border>
+                                    <TextBlock Text="{Binding Name}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                </DockPanel>
+                            </RadioButton>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <TextBlock x:Name="WarningHint" Style="{StaticResource Hint}" />
             </StackPanel>
         </Grid>
     </DockPanel>

@@ -55,6 +55,15 @@
   <data name="LanguageOfWindows" xml:space="preserve"><value>Same as the system</value></data>
   <data name="OledFriendly" xml:space="preserve"><value>_OLED-friendly break screen</value></data>
   <data name="OledHint" xml:space="preserve"><value>Black background and dim text. Moving the mouse makes it brighter for a moment.</value></data>
+  <data name="WarningTitle" xml:space="preserve"><value>_Warning before a break</value></data>
+  <data name="WarningCountdown" xml:space="preserve"><value>Timer at the top</value></data>
+  <data name="WarningCountdownHint" xml:space="preserve"><value>A small timer at the top of the screen for the last 3 minutes.</value></data>
+  <data name="WarningCard" xml:space="preserve"><value>Card in the corner</value></data>
+  <data name="WarningCardHint" xml:space="preserve"><value>A card for a few seconds, 3, 2 and 1 minute before the break.</value></data>
+  <data name="WarningGlow" xml:space="preserve"><value>Glow at the edges</value></data>
+  <data name="WarningGlowHint" xml:space="preserve"><value>The edges of the screen slowly turn orange in the last minute.</value></data>
+  <data name="WarningCardThenCountdown" xml:space="preserve"><value>Card, then timer</value></data>
+  <data name="WarningCardThenCountdownHint" xml:space="preserve"><value>A card 3 and 2 minutes before the break, then a timer in the last minute.</value></data>
   <data name="Cancel" xml:space="preserve"><value>Ca_ncel</value></data>
   <data name="Save" xml:space="preserve"><value>_Save</value></data>
 </root>

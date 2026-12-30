@@ -55,6 +55,15 @@
   <data name="LanguageOfWindows" xml:space="preserve"><value>시스템과 동일</value></data>
   <data name="OledFriendly" xml:space="preserve"><value>OLED 보호용 휴식 화면(_O)</value></data>
   <data name="OledHint" xml:space="preserve"><value>검은 배경에 어두운 글자가 표시됩니다. 마우스를 움직이면 잠시 밝아집니다.</value></data>
+  <data name="WarningTitle" xml:space="preserve"><value>휴식 전 알림(_W)</value></data>
+  <data name="WarningCountdown" xml:space="preserve"><value>위쪽 타이머</value></data>
+  <data name="WarningCountdownHint" xml:space="preserve"><value>마지막 3분 동안 화면 위쪽에 작은 타이머가 표시됩니다.</value></data>
+  <data name="WarningCard" xml:space="preserve"><value>모서리 카드</value></data>
+  <data name="WarningCardHint" xml:space="preserve"><value>휴식 3분, 2분, 1분 전에 카드가 몇 초 동안 표시됩니다.</value></data>
+  <data name="WarningGlow" xml:space="preserve"><value>가장자리 빛</value></data>
+  <data name="WarningGlowHint" xml:space="preserve"><value>마지막 1분 동안 화면 가장자리가 서서히 주황색으로 변합니다.</value></data>
+  <data name="WarningCardThenCountdown" xml:space="preserve"><value>카드 후 타이머</value></data>
+  <data name="WarningCardThenCountdownHint" xml:space="preserve"><value>휴식 3분 전과 2분 전에는 카드, 마지막 1분에는 타이머가 표시됩니다.</value></data>
   <data name="Cancel" xml:space="preserve"><value>취소(_N)</value></data>
   <data name="Save" xml:space="preserve"><value>저장(_S)</value></data>
 </root>

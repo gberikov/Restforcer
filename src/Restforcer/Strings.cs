@@ -97,6 +97,15 @@ public static class Strings
     public static string LanguageOfWindows => Get();
     public static string OledFriendly => Get();
     public static string OledHint => Get();
+    public static string WarningTitle => Get();
+    public static string WarningCountdown => Get();
+    public static string WarningCountdownHint => Get();
+    public static string WarningCard => Get();
+    public static string WarningCardHint => Get();
+    public static string WarningGlow => Get();
+    public static string WarningGlowHint => Get();
+    public static string WarningCardThenCountdown => Get();
+    public static string WarningCardThenCountdownHint => Get();
     public static string Cancel => Get();
     public static string Save => Get();
 

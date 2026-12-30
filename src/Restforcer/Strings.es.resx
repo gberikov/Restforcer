@@ -55,6 +55,15 @@
   <data name="LanguageOfWindows" xml:space="preserve"><value>El mismo que el sistema</value></data>
   <data name="OledFriendly" xml:space="preserve"><value>_Pantalla de descanso apta para OLED</value></data>
   <data name="OledHint" xml:space="preserve"><value>Fondo negro y texto tenue. Al mover el mouse, se ilumina más por un momento.</value></data>
+  <data name="WarningTitle" xml:space="preserve"><value>A_viso antes del descanso</value></data>
+  <data name="WarningCountdown" xml:space="preserve"><value>Temporizador arriba</value></data>
+  <data name="WarningCountdownHint" xml:space="preserve"><value>Un pequeño temporizador en la parte superior durante los últimos 3 minutos.</value></data>
+  <data name="WarningCard" xml:space="preserve"><value>Tarjeta en la esquina</value></data>
+  <data name="WarningCardHint" xml:space="preserve"><value>Una tarjeta durante unos segundos, 3, 2 y 1 minuto antes del descanso.</value></data>
+  <data name="WarningGlow" xml:space="preserve"><value>Brillo en los bordes</value></data>
+  <data name="WarningGlowHint" xml:space="preserve"><value>Los bordes de la pantalla se vuelven naranjas poco a poco en el último minuto.</value></data>
+  <data name="WarningCardThenCountdown" xml:space="preserve"><value>Tarjeta y temporizador</value></data>
+  <data name="WarningCardThenCountdownHint" xml:space="preserve"><value>Una tarjeta 3 y 2 minutos antes del descanso y un temporizador en el último minuto.</value></data>
   <data name="Cancel" xml:space="preserve"><value>_Cancelar</value></data>
   <data name="Save" xml:space="preserve"><value>G_uardar</value></data>
 </root>

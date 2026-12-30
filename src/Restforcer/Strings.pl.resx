@@ -55,6 +55,15 @@
   <data name="LanguageOfWindows" xml:space="preserve"><value>Taki jak w systemie</value></data>
   <data name="OledFriendly" xml:space="preserve"><value>_Ekran przerwy przyjazny dla OLED</value></data>
   <data name="OledHint" xml:space="preserve"><value>Czarne tło i przygaszony tekst. Ruch myszy na chwilę go rozjaśnia.</value></data>
+  <data name="WarningTitle" xml:space="preserve"><value>_Ostrzeżenie przed przerwą</value></data>
+  <data name="WarningCountdown" xml:space="preserve"><value>Minutnik u góry</value></data>
+  <data name="WarningCountdownHint" xml:space="preserve"><value>Mały minutnik u góry ekranu przez ostatnie 3 minuty.</value></data>
+  <data name="WarningCard" xml:space="preserve"><value>Karta w rogu</value></data>
+  <data name="WarningCardHint" xml:space="preserve"><value>Karta na kilka sekund 3, 2 i 1 minutę przed przerwą.</value></data>
+  <data name="WarningGlow" xml:space="preserve"><value>Poświata na krawędziach</value></data>
+  <data name="WarningGlowHint" xml:space="preserve"><value>W ostatniej minucie krawędzie ekranu powoli stają się pomarańczowe.</value></data>
+  <data name="WarningCardThenCountdown" xml:space="preserve"><value>Karta, potem minutnik</value></data>
+  <data name="WarningCardThenCountdownHint" xml:space="preserve"><value>Karta 3 i 2 minuty przed przerwą, a w ostatniej minucie minutnik.</value></data>
   <data name="Cancel" xml:space="preserve"><value>_Anuluj</value></data>
   <data name="Save" xml:space="preserve"><value>_Zapisz</value></data>
 </root>

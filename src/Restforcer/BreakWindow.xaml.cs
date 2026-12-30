@@ -60,7 +60,7 @@ public partial class BreakWindow : Window
         Info.BeginAnimation(OpacityProperty, Ease(opacity, duration));
     }
 
-    private static DoubleAnimation Ease(double to, TimeSpan duration) => new(to, duration)
+    internal static DoubleAnimation Ease(double to, TimeSpan duration) => new(to, duration)
     {
         EasingFunction = new CubicEase { EasingMode = EasingMode.EaseInOut },
     };
@@ -68,12 +68,9 @@ public partial class BreakWindow : Window
     /// <summary>Called every second: puts the window back on top if something got above it or moved it.</summary>
     public void Cover(System.Drawing.Rectangle bounds, DateTimeOffset until, DateTimeOffset now)
     {
-        var left = TimeSpan.FromSeconds(Math.Ceiling((until - now).TotalSeconds));
-        Countdown.Text = $"{(int)left.TotalMinutes}:{left.Seconds:00}";
-        var share = Math.Clamp((until - now) / _length, 0, 1);
-        // Dashes are measured in stroke widths
-        var around = Math.PI * (560 - Ring.StrokeThickness) / Ring.StrokeThickness;
-        Ring.StrokeDashArray = [share * around, around];
+        var left = until - now;
+        Countdown.Text = Clock(left);
+        Ring.StrokeDashArray = Dashes(Ring.StrokeThickness, 560, left / _length);
         EndTime.Text = string.Format(Strings.Until, until.LocalDateTime);
 
         ShowIdea(PickIdea(_ideas, until, left));
@@ -89,6 +86,21 @@ public partial class BreakWindow : Window
             BeginAnimation(CoverageProperty, Ease(1, FadeIn));
         }
         Native.PinTopmost(handle, bounds);
+    }
+
+    /// <summary>Rounds up, so it shows zero only when time is up.</summary>
+    internal static string Clock(TimeSpan left)
+    {
+        left = TimeSpan.FromSeconds(Math.Ceiling(left.TotalSeconds));
+        return $"{(int)left.TotalMinutes}:{left.Seconds:00}";
+    }
+
+    /// <summary>Makes an outline of a circle a ring with only a share of it drawn.</summary>
+    internal static DoubleCollection Dashes(double thickness, double diameter, double share)
+    {
+        // Dashes are measured in stroke widths
+        var around = Math.PI * (diameter - thickness) / thickness;
+        return [Math.Clamp(share, 0, 1) * around, around];
     }
 
     /// <summary>A new idea every minute, without repeats in a break. Seeded, so all monitors show the same one.</summary>

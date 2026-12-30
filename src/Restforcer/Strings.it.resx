@@ -55,6 +55,15 @@
   <data name="LanguageOfWindows" xml:space="preserve"><value>Come il sistema</value></data>
   <data name="OledFriendly" xml:space="preserve"><value>Schermata di pausa adatta agli _OLED</value></data>
   <data name="OledHint" xml:space="preserve"><value>Sfondo nero e testo attenuato. Se muovi il mouse, diventa più luminoso per un momento.</value></data>
+  <data name="WarningTitle" xml:space="preserve"><value>A_vviso prima della pausa</value></data>
+  <data name="WarningCountdown" xml:space="preserve"><value>Timer in alto</value></data>
+  <data name="WarningCountdownHint" xml:space="preserve"><value>Un piccolo timer in alto sullo schermo negli ultimi 3 minuti.</value></data>
+  <data name="WarningCard" xml:space="preserve"><value>Scheda nell’angolo</value></data>
+  <data name="WarningCardHint" xml:space="preserve"><value>Una scheda per qualche secondo, 3, 2 e 1 minuto prima della pausa.</value></data>
+  <data name="WarningGlow" xml:space="preserve"><value>Bagliore ai bordi</value></data>
+  <data name="WarningGlowHint" xml:space="preserve"><value>I bordi dello schermo diventano lentamente arancioni nell’ultimo minuto.</value></data>
+  <data name="WarningCardThenCountdown" xml:space="preserve"><value>Scheda, poi timer</value></data>
+  <data name="WarningCardThenCountdownHint" xml:space="preserve"><value>Una scheda 3 e 2 minuti prima della pausa, poi un timer nell’ultimo minuto.</value></data>
   <data name="Cancel" xml:space="preserve"><value>A_nnulla</value></data>
   <data name="Save" xml:space="preserve"><value>_Salva</value></data>
 </root>

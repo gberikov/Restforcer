@@ -55,6 +55,15 @@
   <data name="LanguageOfWindows" xml:space="preserve"><value>Identique au système</value></data>
   <data name="OledFriendly" xml:space="preserve"><value>Écran de pause adapté aux écrans _OLED</value></data>
   <data name="OledHint" xml:space="preserve"><value>Fond noir et texte atténué. Bougez la souris pour l’éclaircir un instant.</value></data>
+  <data name="WarningTitle" xml:space="preserve"><value>A_vertissement avant la pause</value></data>
+  <data name="WarningCountdown" xml:space="preserve"><value>Minuteur en haut</value></data>
+  <data name="WarningCountdownHint" xml:space="preserve"><value>Un petit minuteur en haut de l’écran pendant les 3 dernières minutes.</value></data>
+  <data name="WarningCard" xml:space="preserve"><value>Carte dans le coin</value></data>
+  <data name="WarningCardHint" xml:space="preserve"><value>Une carte pendant quelques secondes, 3, 2 et 1 minute avant la pause.</value></data>
+  <data name="WarningGlow" xml:space="preserve"><value>Lueur sur les bords</value></data>
+  <data name="WarningGlowHint" xml:space="preserve"><value>Les bords de l’écran deviennent peu à peu orange pendant la dernière minute.</value></data>
+  <data name="WarningCardThenCountdown" xml:space="preserve"><value>Carte, puis minuteur</value></data>
+  <data name="WarningCardThenCountdownHint" xml:space="preserve"><value>Une carte 3 et 2 minutes avant la pause, puis un minuteur pendant la dernière minute.</value></data>
   <data name="Cancel" xml:space="preserve"><value>A_nnuler</value></data>
   <data name="Save" xml:space="preserve"><value>_Enregistrer</value></data>
 </root>

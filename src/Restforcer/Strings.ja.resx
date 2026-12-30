@@ -55,6 +55,15 @@
   <data name="LanguageOfWindows" xml:space="preserve"><value>システムと同じ</value></data>
   <data name="OledFriendly" xml:space="preserve"><value>OLED にやさしい休憩画面(_O)</value></data>
   <data name="OledHint" xml:space="preserve"><value>黒い背景に暗めの文字を表示します。マウスを動かすと、少しの間明るくなります。</value></data>
+  <data name="WarningTitle" xml:space="preserve"><value>休憩前のお知らせ(_W)</value></data>
+  <data name="WarningCountdown" xml:space="preserve"><value>上部のタイマー</value></data>
+  <data name="WarningCountdownHint" xml:space="preserve"><value>最後の 3 分間、画面の上部に小さなタイマーを表示します。</value></data>
+  <data name="WarningCard" xml:space="preserve"><value>隅のカード</value></data>
+  <data name="WarningCardHint" xml:space="preserve"><value>休憩の 3 分前、2 分前、1 分前に、カードを数秒間表示します。</value></data>
+  <data name="WarningGlow" xml:space="preserve"><value>画面の縁の光</value></data>
+  <data name="WarningGlowHint" xml:space="preserve"><value>最後の 1 分間、画面の縁が少しずつオレンジ色になります。</value></data>
+  <data name="WarningCardThenCountdown" xml:space="preserve"><value>カードの後にタイマー</value></data>
+  <data name="WarningCardThenCountdownHint" xml:space="preserve"><value>休憩の 3 分前と 2 分前にカードを、最後の 1 分間はタイマーを表示します。</value></data>
   <data name="Cancel" xml:space="preserve"><value>キャンセル(_N)</value></data>
   <data name="Save" xml:space="preserve"><value>保存(_S)</value></data>
 </root>

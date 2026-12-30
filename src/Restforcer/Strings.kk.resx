@@ -55,6 +55,15 @@
   <data name="LanguageOfWindows" xml:space="preserve"><value>Жүйедегідей</value></data>
   <data name="OledFriendly" xml:space="preserve"><value>OLED-ке зиянсыз үзіліс _экраны</value></data>
   <data name="OledHint" xml:space="preserve"><value>Қара фон және күңгірт мәтін. Тінтуірді қозғасаңыз, мәтін аз уақытқа жарығырақ болады.</value></data>
+  <data name="WarningTitle" xml:space="preserve"><value>Үзіліс алдындағы _ескерту</value></data>
+  <data name="WarningCountdown" xml:space="preserve"><value>Жоғарыдағы таймер</value></data>
+  <data name="WarningCountdownHint" xml:space="preserve"><value>Соңғы 3 минутта экранның жоғарғы жағында шағын таймер тұрады.</value></data>
+  <data name="WarningCard" xml:space="preserve"><value>Бұрыштағы карточка</value></data>
+  <data name="WarningCardHint" xml:space="preserve"><value>Үзіліске 3, 2 және 1 минут қалғанда бірнеше секундқа карточка шығады.</value></data>
+  <data name="WarningGlow" xml:space="preserve"><value>Шеттердегі жарық</value></data>
+  <data name="WarningGlowHint" xml:space="preserve"><value>Соңғы минутта экранның шеттері біртіндеп қызғылт сары түске боялады.</value></data>
+  <data name="WarningCardThenCountdown" xml:space="preserve"><value>Карточка, сосын таймер</value></data>
+  <data name="WarningCardThenCountdownHint" xml:space="preserve"><value>Үзіліске 3 және 2 минут қалғанда карточка, соңғы минутта таймер шығады.</value></data>
   <data name="Cancel" xml:space="preserve"><value>_Болдырмау</value></data>
   <data name="Save" xml:space="preserve"><value>С_ақтау</value></data>
 </root>

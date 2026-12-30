@@ -13,7 +13,6 @@ namespace Restforcer;
 
 public partial class App : Application
 {
-    private static readonly TimeSpan[] Warnings = [TimeSpan.FromMinutes(2), TimeSpan.FromSeconds(10)];
     private static readonly TimeSpan SaveEvery = TimeSpan.FromSeconds(30), RefreshIdeasEvery = TimeSpan.FromHours(1),
         CheckUpdatesEvery = TimeSpan.FromHours(6);
 
@@ -23,6 +22,7 @@ public partial class App : Application
     private readonly Scheduler _scheduler;
     private readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromSeconds(1) };
     private readonly List<BreakWindow> _breakWindows = [];
+    private readonly List<WarningWindow> _warningWindows = [];
     private readonly InputBlocker _blocker = new();
 
     private TaskbarIcon _tray = null!;
@@ -31,7 +31,7 @@ public partial class App : Application
     private Process _guard = null!;
     private DateTimeOffset _savedAt, _ideasRefreshedAt, _updatesCheckedAt;
     private volatile string? _downloadedVersion;
-    private TimeSpan _left = TimeSpan.MaxValue;
+    private Warning _warning;
     private bool _blocking;
 
     public App(EventWaitHandle quit)
@@ -85,12 +85,9 @@ public partial class App : Application
 
         var left = status.Until - now;
         UpdateTray(status, left);
-        if (!status.Blocking && !status.InCall)
-        {
-            Warn(left);
-            TellAboutUpdate();
-        }
-        _left = left;
+        var free = !status.Blocking && !status.InCall;
+        Warn(free ? WarningWindow.At(_state.WarningStyle, left) : Warning.None, left);
+        if (free) TellAboutUpdate();
 
         if (status.Blocking != _blocking || now - _savedAt >= SaveEvery || status.Quit)
         {
@@ -140,15 +137,19 @@ public partial class App : Application
         SystemSounds.Asterisk.Play();
     }
 
-    private void Warn(TimeSpan left)
+    /// <summary>In windows of its own: "Do not disturb" hides the notifications of Windows.</summary>
+    private void Warn(Warning warning, TimeSpan left)
     {
-        foreach (var threshold in Warnings)
+        var screens = warning == Warning.None ? [] : Native.Monitors();
+        if (warning != _warning || screens.Count != _warningWindows.Count)
         {
-            if (_left <= threshold || left > threshold || left <= TimeSpan.Zero) continue;
-            SystemSounds.Exclamation.Play();
-            WithTaskbar(() => _tray.ShowNotification(Strings.BreakSoonTitle, string.Format(Strings.BreakSoonText, Format(left)),
-                NotificationIcon.Info, sound: false, respectQuietTime: false));
+            foreach (var window in _warningWindows) window.FadeAway();
+            _warningWindows.Clear();
+            foreach (var _ in screens) _warningWindows.Add(new WarningWindow(warning));
+            _warning = warning;
         }
+        for (var i = 0; i < screens.Count; i++)
+            _warningWindows[i].Update(screens[i], left, string.Format(Strings.BreakSoonText, Format(left)));
     }
 
     private void TellAboutUpdate()

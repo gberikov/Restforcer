@@ -55,6 +55,15 @@
   <data name="LanguageOfWindows" xml:space="preserve"><value>Sama dengan sistem</value></data>
   <data name="OledFriendly" xml:space="preserve"><value>Layar istirahat ramah _OLED</value></data>
   <data name="OledHint" xml:space="preserve"><value>Latar belakang hitam dan teks redup. Gerakkan mouse untuk membuatnya lebih terang sejenak.</value></data>
+  <data name="WarningTitle" xml:space="preserve"><value>Pe_ringatan sebelum istirahat</value></data>
+  <data name="WarningCountdown" xml:space="preserve"><value>Timer di atas</value></data>
+  <data name="WarningCountdownHint" xml:space="preserve"><value>Timer kecil di bagian atas layar selama 3 menit terakhir.</value></data>
+  <data name="WarningCard" xml:space="preserve"><value>Kartu di sudut</value></data>
+  <data name="WarningCardHint" xml:space="preserve"><value>Kartu selama beberapa detik, 3, 2, dan 1 menit sebelum istirahat.</value></data>
+  <data name="WarningGlow" xml:space="preserve"><value>Cahaya di tepi</value></data>
+  <data name="WarningGlowHint" xml:space="preserve"><value>Tepi layar perlahan menjadi oranye pada menit terakhir.</value></data>
+  <data name="WarningCardThenCountdown" xml:space="preserve"><value>Kartu, lalu timer</value></data>
+  <data name="WarningCardThenCountdownHint" xml:space="preserve"><value>Kartu 3 dan 2 menit sebelum istirahat, lalu timer pada menit terakhir.</value></data>
   <data name="Cancel" xml:space="preserve"><value>_Batal</value></data>
   <data name="Save" xml:space="preserve"><value>_Simpan</value></data>
 </root>

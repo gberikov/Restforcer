@@ -1,0 +1,101 @@
+<Window x:Class="Restforcer.WarningWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Restforcer"
+        Title="{x:Static local:Strings.BreakSoonTitle}" FontFamily="Segoe UI"
+        WindowStyle="None" ResizeMode="NoResize" ShowInTaskbar="False" Topmost="True" ShowActivated="False" Focusable="False"
+        AllowsTransparency="True" Background="Transparent" WindowStartupLocation="Manual">
+    <Window.Resources>
+        <ResourceDictionary Source="/Restforcer;component/Cup.xaml" />
+    </Window.Resources>
+    <Grid x:Name="Root">
+        <!-- Fixed sizes, scaled to the window, which App places in physical pixels -->
+        <Viewbox x:Name="Countdown" Visibility="Collapsed">
+            <Grid Width="200" Height="84">
+                <Border Background="#F0151210" CornerRadius="26" Height="52" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="16" ShadowDepth="3" Opacity="0.35" />
+                    </Border.Effect>
+                    <StackPanel Orientation="Horizontal" Margin="8,0,20,0" FlowDirection="LeftToRight">
+                        <Grid Width="36" Height="36">
+                            <Ellipse Stroke="#3A302A" StrokeThickness="4" />
+                            <Ellipse x:Name="CountdownRing" Stroke="#FF7A30" StrokeThickness="4" StrokeDashCap="Round" RenderTransformOrigin="0.5,0.5">
+                                <Ellipse.RenderTransform>
+                                    <TransformGroup>
+                                        <RotateTransform Angle="-90" />
+                                        <ScaleTransform ScaleX="-1" />
+                                    </TransformGroup>
+                                </Ellipse.RenderTransform>
+                            </Ellipse>
+                            <Image Source="{StaticResource Cup}" Width="18" Margin="3,0,0,0" />
+                        </Grid>
+                        <TextBlock x:Name="CountdownText" FontSize="22" FontWeight="SemiBold" Foreground="#F7EFE8" Margin="12,0,0,2"
+                                   VerticalAlignment="Center" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Viewbox>
+        <Viewbox x:Name="Card" Visibility="Collapsed">
+            <Grid Width="420" Height="180">
+                <Border Background="#F5151210" CornerRadius="16" Padding="18,14,24,14" Margin="16" VerticalAlignment="Bottom">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="20" ShadowDepth="4" Opacity="0.35" />
+                    </Border.Effect>
+                    <DockPanel>
+                        <Grid Width="68" Height="68" Margin="0,0,18,0" FlowDirection="LeftToRight">
+                            <Ellipse Stroke="#3A302A" StrokeThickness="6" />
+                            <Ellipse x:Name="CardRing" Stroke="#FF7A30" StrokeThickness="6" StrokeDashCap="Round" RenderTransformOrigin="0.5,0.5">
+                                <Ellipse.RenderTransform>
+                                    <TransformGroup>
+                                        <RotateTransform Angle="-90" />
+                                        <ScaleTransform ScaleX="-1" />
+                                    </TransformGroup>
+                                </Ellipse.RenderTransform>
+                            </Ellipse>
+                            <Image Source="{StaticResource Cup}" Width="34" Margin="6,0,0,0" />
+                        </Grid>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="{x:Static local:Strings.BreakSoonTitle}" FontSize="19" FontWeight="SemiBold" Foreground="#F7EFE8"
+                                       TextWrapping="Wrap" />
+                            <TextBlock x:Name="CardText" FontSize="14" Foreground="#B3A69B" TextWrapping="Wrap" Margin="0,2,0,0" />
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+            </Grid>
+        </Viewbox>
+        <Grid x:Name="Glow" Visibility="Collapsed">
+            <Rectangle Width="150" HorizontalAlignment="Left">
+                <Rectangle.Fill>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Offset="0" Color="#FFFF7A30" />
+                        <GradientStop Offset="1" Color="#00FF7A30" />
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+            <Rectangle Width="150" HorizontalAlignment="Right">
+                <Rectangle.Fill>
+                    <LinearGradientBrush StartPoint="1,0" EndPoint="0,0">
+                        <GradientStop Offset="0" Color="#FFFF7A30" />
+                        <GradientStop Offset="1" Color="#00FF7A30" />
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+            <Rectangle Height="150" VerticalAlignment="Top">
+                <Rectangle.Fill>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Offset="0" Color="#FFFF7A30" />
+                        <GradientStop Offset="1" Color="#00FF7A30" />
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+            <Rectangle Height="150" VerticalAlignment="Bottom">
+                <Rectangle.Fill>
+                    <LinearGradientBrush StartPoint="0,1" EndPoint="0,0">
+                        <GradientStop Offset="0" Color="#FFFF7A30" />
+                        <GradientStop Offset="1" Color="#00FF7A30" />
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+        </Grid>
+    </Grid>
+</Window>

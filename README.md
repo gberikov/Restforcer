@@ -3,8 +3,8 @@
 A Windows tray app that makes you take breaks. When it's time to rest, it covers every monitor and blocks the
 keyboard and mouse until the break is over. The interface is in 20 languages.
 
-> **There is no way out of a break.** No skip, no postpone, no emergency exit. You get a warning 2 minutes and
-> 10 seconds before: save your work.
+> **There is no way out of a break.** No skip, no postpone, no emergency exit. You are warned in advance: save
+> your work.
 
 ## Install
 
@@ -29,12 +29,15 @@ Version 0.1.0 can't update itself and has a different setup: [remove](#remove) i
   from the ones you have installed (browsers, Zoom, Teams, Telegram, WhatsApp, WeChat, LINE and others) or add your own.
 - **Ideas for the break.** Below the countdown there is a new suggestion every minute: water the plants, stretch, call
   a friend. The lists are in [ideas](ideas); see [Suggest an idea](#suggest-an-idea).
+- **A gentle warning.** You choose how it looks: a small timer at the top of the screen for the last 3 minutes, a card in the
+  corner 3, 2 and 1 minute before, a glow at the edges in the last minute, or a card followed by a timer. It is seen in "Do not
+  disturb" too and doesn't get in the way of the mouse and the keyboard.
 - **OLED-friendly mode.** The break screen is black and its text is dim. Moving the mouse makes the text brighter for a few
   seconds.
 - **Works without a mouse.** Win+B goes to the tray, Enter on the icon opens the settings. There, Alt shows the keys, in any
   keyboard layout, and Enter saves.
 - **Changes wait.** New settings and "quit" take effect after the next break. Only the first setup, the
-  interface language and OLED mode apply at once.
+  interface language, the warning and OLED mode apply at once.
 - **It comes back.** Killing the process or rebooting doesn't end a break. The app starts with Windows.
 
 It doesn't need administrator rights, so it can't block Ctrl+Alt+Del or Win+L, and ending both of its processes in

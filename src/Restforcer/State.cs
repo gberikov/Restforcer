@@ -49,6 +49,8 @@ public sealed class State
     /// <summary>Keeps the break screen black and dim, to protect OLED monitors from burn-in.</summary>
     public bool OledFriendly { get; set; }
 
+    public WarningStyle WarningStyle { get; set; }
+
     /// <summary>False until the user saves settings for the first time; the first save applies at once.</summary>
     public bool Configured { get; set; }
 

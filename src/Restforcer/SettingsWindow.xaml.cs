@@ -27,8 +27,25 @@ public sealed record ScheduleCard(int Work, int Break, string Name, string Clock
     public string Description => string.Format(Strings.ScheduleItem, Work, Break) + (Recommended ? ". " + Strings.Recommended : "");
 }
 
+/// <summary>A way to warn before a break, drawn as a small screen.</summary>
+public sealed record WarningCard(WarningStyle Style, string Name, string Hint)
+{
+    public bool Selected { get; set; }
+    public bool HasTimer => Style is WarningStyle.Countdown or WarningStyle.CardThenCountdown;
+    public bool HasCard => Style is WarningStyle.Card or WarningStyle.CardThenCountdown;
+    public bool HasGlow => Style == WarningStyle.Glow;
+}
+
 public partial class SettingsWindow : Window
 {
+    private readonly WarningCard[] _warnings =
+    [
+        new(WarningStyle.Countdown, Strings.WarningCountdown, Strings.WarningCountdownHint),
+        new(WarningStyle.Card, Strings.WarningCard, Strings.WarningCardHint),
+        new(WarningStyle.Glow, Strings.WarningGlow, Strings.WarningGlowHint),
+        new(WarningStyle.CardThenCountdown, Strings.WarningCardThenCountdown, Strings.WarningCardThenCountdownHint),
+    ];
+
     private readonly ScheduleCard[] _schedules =
     [
         new(25, 5, Strings.ScheduleShort, Strings.ClockHint25),
@@ -82,6 +99,8 @@ public partial class SettingsWindow : Window
         LanguageChoice.SelectedIndex = Array.IndexOf(Strings.Languages, state.Language) + 1;
 
         OledFriendly.IsChecked = state.OledFriendly;
+        (_warnings.FirstOrDefault(w => w.Style == state.WarningStyle) ?? _warnings[0]).Selected = true;
+        WarningCards.ItemsSource = _warnings;
 
         BreaksNote.Text = CallsNote.Text = state.Configured
             ? Strings.AppliesAfterBreak
@@ -104,6 +123,7 @@ public partial class SettingsWindow : Window
         _state.Language = LanguageChoice.SelectedIndex > 0 ? Strings.Languages[LanguageChoice.SelectedIndex - 1] : null;
         Strings.Use(_state.Language);
         _state.OledFriendly = OledFriendly.IsChecked == true;
+        _state.WarningStyle = _warnings.Single(w => w.Selected).Style;
         _save();
         Close();
     }
@@ -112,6 +132,15 @@ public partial class SettingsWindow : Window
 
     private void ScheduleChosen(object sender, RoutedEventArgs e) =>
         ClockHint.Text = ((ScheduleCard)((RadioButton)sender).DataContext).Clock;
+
+    private void WarningChosen(object sender, RoutedEventArgs e)
+    {
+        var button = (RadioButton)sender;
+        // Also called when a tile is loaded, because the first choice is made before the events are connected
+        if (button.IsChecked != true) return;
+        WarningHint.Text = ((WarningCard)button.DataContext).Hint;
+        WarningTitle.Target = button;
+    }
 
     private void OpenAddMenu(object sender, RoutedEventArgs e)
     {

@@ -55,6 +55,15 @@
   <data name="LanguageOfWindows" xml:space="preserve"><value>Как в системе</value></data>
   <data name="OledFriendly" xml:space="preserve"><value>_Беречь OLED-экран от выгорания</value></data>
   <data name="OledHint" xml:space="preserve"><value>Чёрный фон и тусклый текст. От движения мыши он ненадолго становится ярче.</value></data>
+  <data name="WarningTitle" xml:space="preserve"><value>_Предупреждение перед перерывом</value></data>
+  <data name="WarningCountdown" xml:space="preserve"><value>Таймер сверху</value></data>
+  <data name="WarningCountdownHint" xml:space="preserve"><value>Маленький таймер вверху экрана последние 3 минуты.</value></data>
+  <data name="WarningCard" xml:space="preserve"><value>Карточка в углу</value></data>
+  <data name="WarningCardHint" xml:space="preserve"><value>Карточка на несколько секунд за 3, 2 и 1 минуту до перерыва.</value></data>
+  <data name="WarningGlow" xml:space="preserve"><value>Свечение по краям</value></data>
+  <data name="WarningGlowHint" xml:space="preserve"><value>В последнюю минуту края экрана постепенно становятся оранжевыми.</value></data>
+  <data name="WarningCardThenCountdown" xml:space="preserve"><value>Карточка, затем таймер</value></data>
+  <data name="WarningCardThenCountdownHint" xml:space="preserve"><value>Карточка за 3 и 2 минуты до перерыва, в последнюю минуту таймер.</value></data>
   <data name="Cancel" xml:space="preserve"><value>_Отмена</value></data>
   <data name="Save" xml:space="preserve"><value>_Сохранить</value></data>
 </root>

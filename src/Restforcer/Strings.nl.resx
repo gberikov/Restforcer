@@ -55,6 +55,15 @@
   <data name="LanguageOfWindows" xml:space="preserve"><value>Zelfde als het systeem</value></data>
   <data name="OledFriendly" xml:space="preserve"><value>OLED-_vriendelijk pauzescherm</value></data>
   <data name="OledHint" xml:space="preserve"><value>Zwarte achtergrond en gedimde tekst. Als je de muis beweegt, wordt de tekst even helderder.</value></data>
+  <data name="WarningTitle" xml:space="preserve"><value>_Waarschuwing voor de pauze</value></data>
+  <data name="WarningCountdown" xml:space="preserve"><value>Timer bovenaan</value></data>
+  <data name="WarningCountdownHint" xml:space="preserve"><value>Een kleine timer boven aan het scherm in de laatste 3 minuten.</value></data>
+  <data name="WarningCard" xml:space="preserve"><value>Kaart in de hoek</value></data>
+  <data name="WarningCardHint" xml:space="preserve"><value>Een kaart gedurende een paar seconden, 3, 2 en 1 minuut voor de pauze.</value></data>
+  <data name="WarningGlow" xml:space="preserve"><value>Gloed langs de randen</value></data>
+  <data name="WarningGlowHint" xml:space="preserve"><value>De randen van het scherm worden in de laatste minuut langzaam oranje.</value></data>
+  <data name="WarningCardThenCountdown" xml:space="preserve"><value>Kaart, dan timer</value></data>
+  <data name="WarningCardThenCountdownHint" xml:space="preserve"><value>Een kaart 3 en 2 minuten voor de pauze, daarna een timer in de laatste minuut.</value></data>
   <data name="Cancel" xml:space="preserve"><value>_Annuleren</value></data>
   <data name="Save" xml:space="preserve"><value>Op_slaan</value></data>
 </root>

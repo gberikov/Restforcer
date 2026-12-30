@@ -32,13 +32,14 @@ Pushing a tag runs the workflow; it can also be started by hand. Download `store
 > Restforcer makes you take breaks. When it's time to rest, it covers every monitor and blocks the keyboard and mouse until the
 > break is over.
 >
-> THERE IS NO WAY OUT OF A BREAK: no skip, no postpone, no emergency exit. You get a warning 2 minutes and 10 seconds before, so
-> that you can save your work. If you may need the computer at any moment, this app is not for you.
+> THERE IS NO WAY OUT OF A BREAK: no skip, no postpone, no emergency exit. You are warned in advance, so that you can save your
+> work. If you may need the computer at any moment, this app is not for you.
 >
 > • 25/5, 50/10 or 100/20 minutes of work and rest
 > • Counts continuous work, where time away is rest, or goes strictly by the clock
 > • Doesn't interrupt calls in the apps you choose
 > • Suggests what to do in the break
+> • Warns before a break in the way you choose: a timer, a card or a glow at the edges of the screen
 > • OLED-friendly break screen
 > • Starts with Windows. You can turn this off in Windows Settings, under Apps, Startup
 > • New settings and "quit" take effect after the next break
@@ -57,7 +58,7 @@ Pushing a tag runs the workflow; it can also be started by hand. Download `store
 > Win+L always work.
 >
 > To see a break soonest: at the first start choose 25/5 and "Strictly by the clock", then Save. The breaks are at :25 and :55 of every
-> hour and last 5 minutes. The app warns 2 minutes and 10 seconds before.
+> hour and last 5 minutes. A small timer appears at the top of the screen 3 minutes before.
 >
 > To quit: right-click the tray icon, choose "Quit after the next break" and wait for the break to end. The app starts a second process
 > of its own, which starts it again if it crashes or is killed. Removing the app stops both at once and leaves nothing behind.

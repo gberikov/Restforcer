@@ -55,6 +55,15 @@
   <data name="LanguageOfWindows" xml:space="preserve"><value>Giống hệ thống</value></data>
   <data name="OledFriendly" xml:space="preserve"><value>Màn hình nghỉ thân thiện với _OLED</value></data>
   <data name="OledHint" xml:space="preserve"><value>Nền đen và chữ mờ. Khi bạn di chuyển chuột, chữ sẽ sáng lên trong giây lát.</value></data>
+  <data name="WarningTitle" xml:space="preserve"><value>Cảnh _báo trước giờ nghỉ</value></data>
+  <data name="WarningCountdown" xml:space="preserve"><value>Đồng hồ ở trên cùng</value></data>
+  <data name="WarningCountdownHint" xml:space="preserve"><value>Đồng hồ đếm ngược nhỏ ở đầu màn hình trong 3 phút cuối.</value></data>
+  <data name="WarningCard" xml:space="preserve"><value>Thẻ ở góc</value></data>
+  <data name="WarningCardHint" xml:space="preserve"><value>Thẻ hiện vài giây khi còn 3, 2 và 1 phút đến giờ nghỉ.</value></data>
+  <data name="WarningGlow" xml:space="preserve"><value>Viền phát sáng</value></data>
+  <data name="WarningGlowHint" xml:space="preserve"><value>Các cạnh màn hình dần chuyển sang màu cam trong phút cuối.</value></data>
+  <data name="WarningCardThenCountdown" xml:space="preserve"><value>Thẻ, rồi đồng hồ</value></data>
+  <data name="WarningCardThenCountdownHint" xml:space="preserve"><value>Thẻ hiện khi còn 3 và 2 phút, đồng hồ đếm ngược hiện trong phút cuối.</value></data>
   <data name="Cancel" xml:space="preserve"><value>_Hủy</value></data>
   <data name="Save" xml:space="preserve"><value>_Lưu</value></data>
 </root>

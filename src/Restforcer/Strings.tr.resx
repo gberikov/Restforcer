@@ -55,6 +55,15 @@
   <data name="LanguageOfWindows" xml:space="preserve"><value>Sistemle aynı</value></data>
   <data name="OledFriendly" xml:space="preserve"><value>_OLED dostu mola ekranı</value></data>
   <data name="OledHint" xml:space="preserve"><value>Siyah arka plan ve soluk metin. Fareyi hareket ettirince metin kısa süreliğine parlaklaşır.</value></data>
+  <data name="WarningTitle" xml:space="preserve"><value>Moladan önce _uyarı</value></data>
+  <data name="WarningCountdown" xml:space="preserve"><value>Üstte sayaç</value></data>
+  <data name="WarningCountdownHint" xml:space="preserve"><value>Son 3 dakika boyunca ekranın üstünde küçük bir sayaç.</value></data>
+  <data name="WarningCard" xml:space="preserve"><value>Köşede kart</value></data>
+  <data name="WarningCardHint" xml:space="preserve"><value>Moladan 3, 2 ve 1 dakika önce birkaç saniyeliğine bir kart.</value></data>
+  <data name="WarningGlow" xml:space="preserve"><value>Kenarlarda ışıltı</value></data>
+  <data name="WarningGlowHint" xml:space="preserve"><value>Son dakikada ekranın kenarları yavaşça turuncuya döner.</value></data>
+  <data name="WarningCardThenCountdown" xml:space="preserve"><value>Önce kart, sonra sayaç</value></data>
+  <data name="WarningCardThenCountdownHint" xml:space="preserve"><value>Moladan 3 ve 2 dakika önce kart, son dakikada sayaç.</value></data>
   <data name="Cancel" xml:space="preserve"><value>İ_ptal</value></data>
   <data name="Save" xml:space="preserve"><value>_Kaydet</value></data>
 </root>
