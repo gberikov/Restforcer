@@ -4,19 +4,30 @@ using System.Text;
 
 namespace Restforcer;
 
-/// <summary>A few bell notes. Made here, so there are no sound files to ship or to license.</summary>
-public sealed record Chime(double Volume, params (double At, double Pitch)[] Notes)
+/// <summary>
+/// Electric chirps (notes that slide to another pitch) and soft waves (notes that hold theirs), with an echo.
+/// Made here, so there are no sound files to ship or to license.
+/// </summary>
+public sealed record Chime(double Volume, params (double At, double Length, double From, double To)[] Notes)
 {
     private const int Rate = 44100;
-    private const double Ring = 1.8;
-    private const double C5 = 523.25, E5 = 659.25, G5 = 783.99, C6 = 1046.5;
+    private const double Echo = 0.13, Tail = 1;
 
-    public static readonly Chime Warning = new(0.4, (0, G5), (0.18, C6));
-    public static readonly Chime BreakStart = new(0.5, (0, C6), (0.3, G5), (0.6, E5), (0.9, C5));
+    /// <summary>For 1, 2 and 3 minutes before a break: one more chirp each time, and a more uneasy wave.</summary>
+    public static readonly Chime[] Warnings =
+    [
+        new(0.32, (0, 0.13, 240, 520), (0.17, 0.13, 240, 520), (0.34, 0.13, 260, 620), (0.42, 0.7, 311, 311), (0.42, 0.7, 440, 440)),
+        new(0.27, (0, 0.13, 220, 440), (0.18, 0.13, 220, 440), (0.26, 0.7, 294, 294), (0.26, 0.7, 349, 349)),
+        new(0.22, (0, 0.14, 196, 392), (0.08, 0.7, 294, 294), (0.08, 0.7, 392, 392))
+    ];
 
-    /// <summary>Loud, and played twice, to be heard from another room.</summary>
-    public static readonly Chime BreakEnd = new(0.9,
-        (0, C5), (0.18, E5), (0.36, G5), (0.54, C6), (1.5, C5), (1.68, E5), (1.86, G5), (2.04, C6));
+    /// <summary>A device powering down.</summary>
+    public static readonly Chime BreakStart = new(0.38,
+        (0, 0.5, 392, 392), (0, 0.5, 262, 262), (0.35, 0.16, 520, 240), (0.45, 1.2, 262, 87), (0.45, 0.9, 131, 87));
+
+    /// <summary>A device put on charge. The loudest, to be heard from another room.</summary>
+    public static readonly Chime BreakEnd = new(0.8,
+        (0, 0.22, 160, 640), (0.14, 1.2, 262, 262), (0.14, 1.2, 392, 392), (0.32, 1.8, 523.25, 523.25), (0.32, 1.8, 330, 330));
 
     /// <summary>Ends when the sound does.</summary>
     public Task Play() => Task.Run(() =>
@@ -28,19 +39,25 @@ public sealed record Chime(double Volume, params (double At, double Pitch)[] Not
     /// <summary>A mono 16-bit WAV file.</summary>
     public byte[] Wave()
     {
-        var samples = new double[(int)((Notes.Max(n => n.At) + Ring) * Rate)];
-        foreach (var (at, pitch) in Notes)
+        var samples = new double[(int)((Notes.Max(n => n.At + n.Length) + Tail) * Rate)];
+        foreach (var (at, length, from, to) in Notes)
         {
             var start = (int)(at * Rate);
-            for (var i = 0; i < Ring * Rate && start + i < samples.Length; i++)
+            var angle = 0.0;
+            for (var i = 0; i < length * Rate; i++)
             {
                 var t = (double)i / Rate;
-                var angle = 2 * Math.PI * pitch * t;
                 // Starts and ends at silence, because a jump is heard as a click
-                var envelope = Math.Min(1, t / 0.005) * Math.Exp(-3 * t) * (1 - t / Ring);
-                samples[start + i] += envelope * (Math.Sin(angle) + 0.35 * Math.Sin(2 * angle) + 0.12 * Math.Sin(3 * angle));
+                var envelope = Math.Pow(Math.Sin(Math.PI * Math.Min(0.5, Math.Min(t / Math.Min(0.24, length * 0.5), (length - t) / length))), 2);
+                // The tremolo makes a chirp electric, two close pitches make a wave soft
+                samples[start + i] += envelope * (from == to
+                    ? 0.5 * (Math.Sin(angle) + Math.Sin(1.004 * angle)) + 0.1 * Math.Sin(2 * angle)
+                    : 0.7 * (1 + 0.3 * Math.Sin(2 * Math.PI * 60 * t)) * Math.Sin(angle + 0.3 * Math.Sin(angle)));
+                angle += 2 * Math.PI * from * Math.Pow(to / from, t / length) / Rate;
             }
         }
+        var delay = (int)(Echo * Rate);
+        for (var i = delay; i < samples.Length; i++) samples[i] += 0.3 * samples[i - delay];
         var scale = Volume * short.MaxValue / samples.Max(Math.Abs);
 
         var stream = new MemoryStream();

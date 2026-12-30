@@ -146,7 +146,7 @@ public partial class App : Application
         var minute = (int)Math.Ceiling(left.TotalMinutes);
         var nudge = warning != Warning.None && (warning != _warning || minute != _warnedMinute);
         _warnedMinute = minute;
-        if (nudge) Play(Chime.Warning);
+        if (nudge) Play(Chime.Warnings[Math.Clamp(minute, 1, 3) - 1]);
 
         var screens = warning == Warning.None ? [] : Native.Monitors();
         if (warning != _warning || screens.Count != _warningWindows.Count)

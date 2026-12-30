@@ -6,7 +6,7 @@ public class ChimeTests
     [Fact]
     public void Chimes_are_valid_quiet_at_both_ends_and_not_clipped()
     {
-        foreach (var chime in new[] { Chime.Warning, Chime.BreakStart, Chime.BreakEnd })
+        foreach (var chime in (Chime[])[.. Chime.Warnings, Chime.BreakStart, Chime.BreakEnd])
         {
             var wave = chime.Wave();
             Assert.Equal(wave.Length - 8, BitConverter.ToInt32(wave, 4));

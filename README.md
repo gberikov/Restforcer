@@ -33,7 +33,8 @@ Version 0.1.0 can't update itself and has a different setup: [remove](#remove) i
   corner 3, 2 and 1 minute before, a glow at the edges in the last minute, or a card followed by a timer. The timer and the card
   shake and flash at every full minute, to be noticed. They are seen in "Do not disturb" too and don't get in the way of the
   mouse and the keyboard.
-- **Sounds.** A chime before a break, when it starts and, to be heard from another room, when it ends. You can turn them off.
+- **Sounds.** Chimes 3, 2 and 1 minute before a break, each more uneasy than the last, a device powering down when it starts and,
+  loud enough for another room, a device put on charge when it ends. You can turn them off.
 - **OLED-friendly mode.** The break screen is black and its text is barely visible. Moving the mouse or pressing a key makes the
   text brighter for a few seconds.
 - **Works without a mouse.** Win+B goes to the tray, Enter on the icon opens the settings. There, Alt shows the keys, in any
