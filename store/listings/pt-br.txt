@@ -10,7 +10,7 @@ NÃO HÁ COMO SAIR DE UMA PAUSA: não dá para pular nem adiar, e não existe sa
 • Sons antes da pausa, no início e no fim. Escolha um dos oito temas, use seus próprios arquivos ou desative os sons
 • Tela de pausa ideal para OLED
 • Inicia com o Windows. Você pode desativar isso nas Configurações do Windows, em Aplicativos, Inicialização
-• As novas configurações e a opção de sair valem após a próxima pausa
+• As mudanças nos horários e nas chamadas e a opção de sair valem após a próxima pausa
 • 20 idiomas, gratuito e de código aberto, sem anúncios e sem contas
 ---
 Hora de descansar: a tela, o teclado e o mouse ficam bloqueados até a pausa terminar

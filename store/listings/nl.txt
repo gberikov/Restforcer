@@ -10,7 +10,7 @@ ER IS GEEN UITWEG UIT EEN PAUZE: niet overslaan, niet uitstellen, geen nooduitga
 • Geluiden voor de pauze, aan het begin en aan het einde. Kies een van de acht thema’s, gebruik je eigen bestanden of zet ze uit
 • OLED-vriendelijk pauzescherm
 • Start met Windows. Je kunt dit uitzetten in de Windows-instellingen, onder Apps, Opstarten
-• Nieuwe instellingen en afsluiten gaan in na de volgende pauze
+• Wijzigingen in het schema en de oproepen, en afsluiten, gaan in na de volgende pauze
 • 20 talen, gratis en open source, geen advertenties, geen accounts
 ---
 Tijd voor rust: scherm, toetsenbord en muis zijn vergrendeld tot de pauze voorbij is

@@ -10,7 +10,7 @@ NON C’È MODO DI USCIRE DA UNA PAUSA: non si può saltare né rimandare, e non
 • Suoni prima della pausa, all’inizio e alla fine. Scegli uno degli otto temi, usa i tuoi file o disattivali
 • Schermata di pausa adatta agli OLED
 • Si avvia con Windows. Puoi disattivarlo nelle Impostazioni di Windows, in App, Avvio
-• Le nuove impostazioni e l’uscita hanno effetto dopo la prossima pausa
+• Le modifiche agli orari e alle chiamate e l’uscita hanno effetto dopo la prossima pausa
 • 20 lingue, gratuita e open source, senza pubblicità né account
 ---
 È ora di riposare: schermo, tastiera e mouse restano bloccati fino alla fine della pausa

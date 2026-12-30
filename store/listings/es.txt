@@ -10,7 +10,7 @@ NO HAY FORMA DE SALIR DE UN DESCANSO: no se puede omitir ni aplazar, y no hay sa
 • Sonidos antes del descanso, al empezar y al terminar. Elige uno de los ocho temas, usa tus propios archivos o desactívalos
 • Pantalla de descanso apta para OLED
 • Se inicia con Windows. Puedes desactivarlo en la Configuración de Windows, en Aplicaciones, Inicio
-• Los nuevos ajustes y la opción de salir se aplican después del próximo descanso
+• Los cambios en el horario y en las llamadas, y la opción de salir, se aplican después del próximo descanso
 • 20 idiomas, gratis y de código abierto, sin anuncios ni cuentas
 ---
 Hora de descansar: la pantalla, el teclado y el mouse quedan bloqueados hasta que termine el descanso

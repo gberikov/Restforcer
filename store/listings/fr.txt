@@ -10,7 +10,7 @@ IL N’Y A AUCUN MOYEN DE SORTIR D’UNE PAUSE : impossible de la passer ou de l
 • Des sons avant la pause, à son début et à sa fin. Choisissez l’un des huit thèmes, utilisez vos propres fichiers ou désactivez-les
 • Écran de pause adapté aux écrans OLED
 • Démarre avec Windows. Vous pouvez désactiver cela dans les Paramètres de Windows, sous Applications, Démarrage
-• Les nouveaux réglages et la fermeture prennent effet après la prochaine pause
+• Les changements d’horaire et d’appels, ainsi que la fermeture, prennent effet après la prochaine pause
 • 20 langues, gratuit et open source, sans publicité ni compte
 ---
 C’est l’heure de la pause : écran, clavier et souris sont bloqués jusqu’à la fin

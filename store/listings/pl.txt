@@ -10,7 +10,7 @@ Z PRZERWY NIE MA WYJŚCIA: nie można jej pominąć ani odłożyć, nie ma też 
 • Dźwięki przed przerwą, na jej początku i na końcu. Wybierz jeden z ośmiu motywów, użyj własnych plików albo je wyłącz
 • Ekran przerwy przyjazny dla OLED
 • Uruchamia się razem z systemem Windows. Można to wyłączyć w Ustawieniach systemu Windows, w sekcji Aplikacje, Autostart
-• Nowe ustawienia i zakończenie programu działają dopiero po następnej przerwie
+• Zmiany harmonogramu i ustawień rozmów oraz zakończenie programu działają dopiero po następnej przerwie
 • 20 języków, bezpłatna i otwartoźródłowa, bez reklam i bez kont
 ---
 Pora na odpoczynek: ekran, klawiatura i mysz są zablokowane do końca przerwy

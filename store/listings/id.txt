@@ -10,7 +10,7 @@ TIDAK ADA JALAN KELUAR DARI ISTIRAHAT: tidak bisa dilewati, tidak bisa ditunda, 
 • Suara sebelum istirahat, saat mulai, dan saat selesai. Pilih satu dari delapan tema, gunakan file Anda sendiri, atau matikan
 • Layar istirahat ramah OLED
 • Dimulai bersama Windows. Anda dapat mematikannya di Pengaturan Windows, di bagian Aplikasi, Startup
-• Pengaturan baru dan perintah keluar berlaku setelah istirahat berikutnya
+• Perubahan jadwal dan panggilan serta perintah keluar berlaku setelah istirahat berikutnya
 • 20 bahasa, gratis dan sumber terbuka, tanpa iklan, tanpa akun
 ---
 Waktunya istirahat: layar, keyboard, dan mouse terkunci sampai istirahat selesai

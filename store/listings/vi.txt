@@ -10,7 +10,7 @@ KHÔNG CÓ CÁCH NÀO THOÁT KHỎI GIỜ NGHỈ: không bỏ qua, không hoãn 
 • Âm thanh trước giờ nghỉ, khi bắt đầu và khi kết thúc. Chọn một trong tám chủ đề, dùng tệp của bạn hoặc tắt đi
 • Màn hình nghỉ thân thiện với OLED
 • Khởi động cùng Windows. Bạn có thể tắt trong Cài đặt Windows, mục Ứng dụng, Khởi động
-• Cài đặt mới và lệnh thoát có hiệu lực sau lần nghỉ tới
+• Thay đổi về lịch và cuộc gọi, cùng lệnh thoát, có hiệu lực sau lần nghỉ tới
 • 20 ngôn ngữ, miễn phí và mã nguồn mở, không quảng cáo, không cần tài khoản
 ---
 Đến giờ nghỉ: màn hình, bàn phím và chuột bị khóa cho đến khi hết giờ nghỉ

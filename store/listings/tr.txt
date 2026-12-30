@@ -10,7 +10,7 @@ MOLADAN ÇIKIŞ YOKTUR: atlamak, ertelemek veya acil çıkış yapmak mümkün d
 • Moladan önce, mola başlarken ve biterken sesler. Sekiz temadan birini seçin, kendi dosyalarınızı kullanın veya sesleri kapatın
 • OLED dostu mola ekranı
 • Windows ile birlikte başlar. Bunu Windows Ayarları'nda Uygulamalar, Başlangıç bölümünden kapatabilirsiniz
-• Yeni ayarlar ve çıkış, sonraki molanın ardından geçerli olur
+• Program ve görüşme ayarlarındaki değişiklikler ile çıkış, sonraki molanın ardından geçerli olur
 • 20 dil, ücretsiz ve açık kaynak, reklam yok, hesap yok
 ---
 Dinlenme zamanı: ekran, klavye ve fare mola bitene kadar kilitli

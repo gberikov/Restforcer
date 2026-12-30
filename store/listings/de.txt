@@ -10,7 +10,7 @@ AUS EINER PAUSE GIBT ES KEINEN AUSWEG: kein Überspringen, kein Verschieben, kei
 • Töne vor der Pause, zu ihrem Beginn und an ihrem Ende. Wählen Sie eines von acht Klangschemas, nehmen Sie eigene Dateien oder schalten Sie die Töne aus
 • OLED-schonender Pausenbildschirm
 • Startet mit Windows. Sie können das in den Windows-Einstellungen unter „Apps“, „Autostart“ ausschalten
-• Neue Einstellungen und das Beenden gelten erst nach der nächsten Pause
+• Änderungen am Zeitplan und an den Anrufen sowie das Beenden gelten erst nach der nächsten Pause
 • 20 Sprachen, kostenlos und quelloffen, keine Werbung, keine Konten
 ---
 Zeit für eine Pause: Bildschirm, Tastatur und Maus sind gesperrt, bis sie vorbei ist

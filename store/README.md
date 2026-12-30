@@ -43,7 +43,7 @@ Pushing a tag runs the workflow; it can also be started by hand. Download `store
 > • Sounds before a break, when it starts and when it ends. Choose one of eight themes, use your own files or turn them off
 > • OLED-friendly break screen
 > • Starts with Windows. You can turn this off in Windows Settings, under Apps, Startup
-> • New settings and "quit" take effect after the next break
+> • Changes to the schedule and calls, and "quit", take effect after the next break
 > • 20 languages, free and open source, no ads, no accounts
 
 **Screenshot captions**
