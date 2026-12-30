@@ -64,8 +64,15 @@
   <data name="WarningGlowHint" xml:space="preserve"><value>Tepi layar perlahan menjadi oranye pada menit terakhir.</value></data>
   <data name="WarningCardThenCountdown" xml:space="preserve"><value>Kartu, lalu timer</value></data>
   <data name="WarningCardThenCountdownHint" xml:space="preserve"><value>Kartu 3 dan 2 menit sebelum istirahat, lalu timer pada menit terakhir.</value></data>
-  <data name="Sounds" xml:space="preserve"><value>S_uara</value></data>
-  <data name="SoundsHint" xml:space="preserve"><value>Sebelum istirahat, saat dimulai, dan saat berakhir.</value></data>
+  <data name="SectionSounds" xml:space="preserve"><value>S_uara</value></data>
+  <data name="SoundTheme" xml:space="preserve"><value>T_ema suara</value></data>
+  <data name="SoundCustom" xml:space="preserve"><value>Kustom</value></data>
+  <data name="SoundBefore" xml:space="preserve"><value>{0} mnt sebelum istirahat</value></data>
+  <data name="SoundStart" xml:space="preserve"><value>Istirahat dimulai</value></data>
+  <data name="SoundEnd" xml:space="preserve"><value>Istirahat berakhir</value></data>
+  <data name="ChooseFile" xml:space="preserve"><value>Pilih file…</value></data>
+  <data name="AudioFiles" xml:space="preserve"><value>File audio</value></data>
+  <data name="SoundCustomHint" xml:space="preserve"><value>File diputar hingga 15 detik. Jika tidak ditemukan, Anda mendengar suara elektrik.</value></data>
   <data name="SoundElectric" xml:space="preserve"><value>Elektrik</value></data>
   <data name="SoundDrops" xml:space="preserve"><value>Tetesan</value></data>
   <data name="SoundSynthesizer" xml:space="preserve"><value>Synthesizer</value></data>

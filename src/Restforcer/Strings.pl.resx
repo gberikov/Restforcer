@@ -64,8 +64,15 @@
   <data name="WarningGlowHint" xml:space="preserve"><value>W ostatniej minucie krawędzie ekranu powoli stają się pomarańczowe.</value></data>
   <data name="WarningCardThenCountdown" xml:space="preserve"><value>Karta, potem minutnik</value></data>
   <data name="WarningCardThenCountdownHint" xml:space="preserve"><value>Karta 3 i 2 minuty przed przerwą, a w ostatniej minucie minutnik.</value></data>
-  <data name="Sounds" xml:space="preserve"><value>_Dźwięki</value></data>
-  <data name="SoundsHint" xml:space="preserve"><value>Przed przerwą, na jej początku i na końcu.</value></data>
+  <data name="SectionSounds" xml:space="preserve"><value>D_źwięki</value></data>
+  <data name="SoundTheme" xml:space="preserve"><value>_Motyw dźwiękowy</value></data>
+  <data name="SoundCustom" xml:space="preserve"><value>Własne</value></data>
+  <data name="SoundBefore" xml:space="preserve"><value>{0} min przed przerwą</value></data>
+  <data name="SoundStart" xml:space="preserve"><value>Początek przerwy</value></data>
+  <data name="SoundEnd" xml:space="preserve"><value>Koniec przerwy</value></data>
+  <data name="ChooseFile" xml:space="preserve"><value>Wybierz plik…</value></data>
+  <data name="AudioFiles" xml:space="preserve"><value>Pliki dźwiękowe</value></data>
+  <data name="SoundCustomHint" xml:space="preserve"><value>Odtwarzane jest do 15 sekund pliku. Jeśli go brakuje, usłyszysz dźwięk elektryczny.</value></data>
   <data name="SoundElectric" xml:space="preserve"><value>Elektryczne</value></data>
   <data name="SoundDrops" xml:space="preserve"><value>Krople</value></data>
   <data name="SoundSynthesizer" xml:space="preserve"><value>Syntezator</value></data>

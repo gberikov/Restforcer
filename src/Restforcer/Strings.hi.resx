@@ -64,8 +64,15 @@
   <data name="WarningGlowHint" xml:space="preserve"><value>आखिरी मिनट में स्क्रीन के किनारे धीरे-धीरे नारंगी हो जाते हैं।</value></data>
   <data name="WarningCardThenCountdown" xml:space="preserve"><value>पहले कार्ड, फिर टाइमर</value></data>
   <data name="WarningCardThenCountdownHint" xml:space="preserve"><value>ब्रेक से 3 और 2 मिनट पहले कार्ड, फिर आखिरी मिनट में टाइमर।</value></data>
-  <data name="Sounds" xml:space="preserve"><value>ध्वनियाँ(_U)</value></data>
-  <data name="SoundsHint" xml:space="preserve"><value>ब्रेक से पहले, उसके शुरू होने पर और खत्म होने पर।</value></data>
+  <data name="SectionSounds" xml:space="preserve"><value>ध्वनियाँ(_U)</value></data>
+  <data name="SoundTheme" xml:space="preserve"><value>ध्वनि थीम(_T)</value></data>
+  <data name="SoundCustom" xml:space="preserve"><value>कस्टम</value></data>
+  <data name="SoundBefore" xml:space="preserve"><value>ब्रेक से {0} मिनट पहले</value></data>
+  <data name="SoundStart" xml:space="preserve"><value>ब्रेक शुरू</value></data>
+  <data name="SoundEnd" xml:space="preserve"><value>ब्रेक खत्म</value></data>
+  <data name="ChooseFile" xml:space="preserve"><value>फ़ाइल चुनें…</value></data>
+  <data name="AudioFiles" xml:space="preserve"><value>ऑडियो फ़ाइलें</value></data>
+  <data name="SoundCustomHint" xml:space="preserve"><value>फ़ाइल के अधिकतम 15 सेकंड चलते हैं। फ़ाइल न मिलने पर इलेक्ट्रिक ध्वनि सुनाई देती है।</value></data>
   <data name="SoundElectric" xml:space="preserve"><value>इलेक्ट्रिक</value></data>
   <data name="SoundDrops" xml:space="preserve"><value>बूँदें</value></data>
   <data name="SoundSynthesizer" xml:space="preserve"><value>सिंथेसाइज़र</value></data>

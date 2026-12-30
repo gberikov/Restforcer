@@ -54,6 +54,9 @@ public sealed class State
     /// <summary>Before a break, when it starts and when it ends.</summary>
     public SoundStyle SoundStyle { get; set; }
 
+    /// <summary>One per <see cref="SoundMoment"/>, used when the style is custom.</summary>
+    public CustomSound[] CustomSounds { get; set; } = Sounds.DefaultCustom;
+
     /// <summary>False until the user saves settings for the first time; the first save applies at once.</summary>
     public bool Configured { get; set; }
 
@@ -74,6 +77,7 @@ public sealed class State
             var state = JsonSerializer.Deserialize<State>(File.ReadAllText(path), Json) ?? new State();
             state.Active = Repair(state.Active) ?? new Settings();
             state.Pending = Repair(state.Pending);
+            if (state.CustomSounds?.Length != Sounds.DefaultCustom.Length || state.CustomSounds.Contains(null)) state.CustomSounds = Sounds.DefaultCustom;
             return state;
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException)

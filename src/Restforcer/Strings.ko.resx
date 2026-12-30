@@ -64,8 +64,15 @@
   <data name="WarningGlowHint" xml:space="preserve"><value>마지막 1분 동안 화면 가장자리가 서서히 주황색으로 변합니다.</value></data>
   <data name="WarningCardThenCountdown" xml:space="preserve"><value>카드 후 타이머</value></data>
   <data name="WarningCardThenCountdownHint" xml:space="preserve"><value>휴식 3분 전과 2분 전에는 카드, 마지막 1분에는 타이머가 표시됩니다.</value></data>
-  <data name="Sounds" xml:space="preserve"><value>소리(_U)</value></data>
-  <data name="SoundsHint" xml:space="preserve"><value>휴식 전, 휴식이 시작될 때와 끝날 때 울립니다.</value></data>
+  <data name="SectionSounds" xml:space="preserve"><value>소리(_U)</value></data>
+  <data name="SoundTheme" xml:space="preserve"><value>소리 테마(_T)</value></data>
+  <data name="SoundCustom" xml:space="preserve"><value>사용자 지정</value></data>
+  <data name="SoundBefore" xml:space="preserve"><value>휴식 {0}분 전</value></data>
+  <data name="SoundStart" xml:space="preserve"><value>휴식 시작</value></data>
+  <data name="SoundEnd" xml:space="preserve"><value>휴식 종료</value></data>
+  <data name="ChooseFile" xml:space="preserve"><value>파일 선택…</value></data>
+  <data name="AudioFiles" xml:space="preserve"><value>오디오 파일</value></data>
+  <data name="SoundCustomHint" xml:space="preserve"><value>파일은 최대 15초까지 재생됩니다. 파일이 없으면 전기음이 울립니다.</value></data>
   <data name="SoundElectric" xml:space="preserve"><value>전기음</value></data>
   <data name="SoundDrops" xml:space="preserve"><value>물방울</value></data>
   <data name="SoundSynthesizer" xml:space="preserve"><value>신시사이저</value></data>

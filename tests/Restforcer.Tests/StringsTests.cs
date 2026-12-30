@@ -37,12 +37,13 @@ public class StringsTests
     [Fact]
     public void Access_keys_do_not_repeat_on_a_settings_page()
     {
-        string[] everywhere = ["SectionBreaks", "SectionCalls", "SectionAppearance", "Cancel", "Save"];
+        string[] everywhere = ["SectionBreaks", "SectionCalls", "SectionAppearance", "SectionSounds", "Cancel", "Save"];
         string[][] pages =
         [
             ["ScheduleShort", "ScheduleHourly", "ScheduleLong", "IdleCounting", "ClockCounting"],
             ["AddApp"],
-            ["Language", "OledFriendly", "WarningTitle", "Sounds"],
+            ["Language", "OledFriendly", "WarningTitle"],
+            ["SoundTheme"],
         ];
         string[][] menus = [["OpenSettings", "QuitAfterBreak"], ["Rename", "Remove"]];
         foreach (var language in Strings.Languages)

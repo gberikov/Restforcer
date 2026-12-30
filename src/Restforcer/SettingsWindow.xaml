@@ -166,6 +166,12 @@
                     <Label Style="{StaticResource SectionLabel}" Content="{x:Static local:Strings.SectionAppearance}" />
                 </StackPanel>
             </ListBoxItem>
+            <ListBoxItem>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource Glyph}" Text="&#xE767;" />
+                    <Label Style="{StaticResource SectionLabel}" Content="{x:Static local:Strings.SectionSounds}" />
+                </StackPanel>
+            </ListBoxItem>
         </ListBox>
 
         <!-- One page per item of Sections, in the same order -->
@@ -315,15 +321,51 @@
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
                 <TextBlock x:Name="WarningHint" Style="{StaticResource Hint}" />
-                <DockPanel Margin="0,20,0,0">
-                    <Button x:Name="Listen" DockPanel.Dock="Right" Click="ListenToSounds" Content="&#xE768;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
-                            Margin="8,0,0,0" VerticalAlignment="Center" ToolTip="{x:Static local:Strings.Listen}" AutomationProperties.Name="{x:Static local:Strings.Listen}" />
-                    <ComboBox x:Name="SoundChoice" DockPanel.Dock="Right" Width="170" Margin="16,0,0,0" VerticalAlignment="Center" />
-                    <StackPanel VerticalAlignment="Center">
-                        <Label Target="{Binding ElementName=SoundChoice}" Content="{x:Static local:Strings.Sounds}" Padding="0" />
-                        <TextBlock Style="{StaticResource Hint}" Text="{x:Static local:Strings.SoundsHint}" Margin="0,2,0,0" />
-                    </StackPanel>
-                </DockPanel>
+            </StackPanel>
+            <StackPanel>
+                <Label x:Name="SoundTitle" Content="{x:Static local:Strings.SoundTheme}" Padding="0,0,0,10" />
+                <ItemsControl x:Name="SoundCards" KeyboardNavigation.TabNavigation="Once" Focusable="False" Margin="0,0,-8,0">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Columns="3" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <RadioButton GroupName="Sound" Style="{StaticResource Tile}" IsChecked="{Binding Selected}" Checked="SoundChosen" Loaded="SoundChosen"
+                                         AutomationProperties.Name="{Binding Name}" Height="84" Margin="0,0,8,8">
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Glyph}" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="26" Foreground="#F0702A"
+                                               HorizontalAlignment="Center" />
+                                    <TextBlock Text="{Binding Name}" HorizontalAlignment="Center" Margin="4,8,4,0" />
+                                </StackPanel>
+                            </RadioButton>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <!-- The tag tells whether the sounds can be changed -->
+                <ItemsControl x:Name="SoundRows" Focusable="False" Margin="0,12,0,0">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <DockPanel Margin="0,0,0,4">
+                                <Button DockPanel.Dock="Right" Tag="{Binding}" Click="Listen" Content="&#xE768;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                        Margin="8,0,0,0" ToolTip="{x:Static local:Strings.Listen}" AutomationProperties.Name="{x:Static local:Strings.Listen}"
+                                        AutomationProperties.HelpText="{Binding Name}" />
+                                <Button DockPanel.Dock="Right" Tag="{Binding}" Click="OpenSoundMenu" Width="170" Margin="8,0,0,0" HorizontalContentAlignment="Stretch"
+                                        AutomationProperties.Name="{Binding Source}" AutomationProperties.HelpText="{Binding Name}"
+                                        Visibility="{Binding Tag, RelativeSource={RelativeSource AncestorType=ItemsControl}, Converter={StaticResource VisibleIf}}">
+                                    <DockPanel>
+                                        <TextBlock DockPanel.Dock="Right" Text="&#xE70D;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="10"
+                                                   VerticalAlignment="Center" Margin="8,0,0,0" />
+                                        <TextBlock Text="{Binding Source}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Source}" />
+                                    </DockPanel>
+                                </Button>
+                                <TextBlock Text="{Binding Name}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                            </DockPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <TextBlock x:Name="CustomHint" Style="{StaticResource Hint}" Text="{x:Static local:Strings.SoundCustomHint}" Margin="0,8,0,0" />
             </StackPanel>
         </Grid>
     </DockPanel>

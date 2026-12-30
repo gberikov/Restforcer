@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Globalization;
 using System.IO;
 using System.Windows;
@@ -36,6 +37,32 @@ public sealed record WarningCard(WarningStyle Style, string Name, string Hint)
     public bool HasGlow => Style == WarningStyle.Glow;
 }
 
+/// <summary>A sound theme in the settings window.</summary>
+public sealed record SoundCard(SoundStyle Style, string Name, string Glyph)
+{
+    public bool Selected { get; set; }
+}
+
+/// <summary>A moment that has a sound, and the sound it has in the custom theme.</summary>
+public sealed class SoundRow(SoundMoment moment, string name, CustomSound sound) : INotifyPropertyChanged
+{
+    public event PropertyChangedEventHandler? PropertyChanged;
+
+    public SoundMoment Moment => moment;
+    public string Name => name;
+    public string Source => sound.File is { } file ? Path.GetFileName(file) : SettingsWindow.NameOf(sound.Style);
+
+    public CustomSound Sound
+    {
+        get => sound;
+        set
+        {
+            sound = value;
+            PropertyChanged?.Invoke(this, new(nameof(Source)));
+        }
+    }
+}
+
 public partial class SettingsWindow : Window
 {
     private readonly WarningCard[] _warnings =
@@ -53,9 +80,17 @@ public partial class SettingsWindow : Window
         new(100, 20, Strings.ScheduleLong, Strings.ClockHint100),
     ];
 
-    // In the order of SoundStyle
-    private readonly string[] _sounds = [Strings.SoundElectric, Strings.SoundDrops, Strings.SoundSynthesizer, Strings.SoundOff];
-    private int _listening;
+    private readonly SoundCard[] _sounds =
+    [
+        new(SoundStyle.Electric, NameOf(SoundStyle.Electric), "\uE945"),
+        new(SoundStyle.Drops, NameOf(SoundStyle.Drops), "\uEB42"),
+        new(SoundStyle.Synthesizer, NameOf(SoundStyle.Synthesizer), "\uEC4F"),
+        new(SoundStyle.Custom, NameOf(SoundStyle.Custom), "\uE70F"),
+        new(SoundStyle.Off, NameOf(SoundStyle.Off), "\uE74F"),
+    ];
+    private readonly SoundRow[] _soundRows;
+    private SoundStyle _soundStyle;
+    private CancellationTokenSource _listening = new();
 
     private const int IconSize = 72; // Twice the size on the screen, for scaled displays
 
@@ -81,7 +116,7 @@ public partial class SettingsWindow : Window
         };
         Sections.SelectedIndex = 0;
         // For screen readers, without the access key marks
-        string[] names = [Strings.SectionBreaks, Strings.SectionCalls, Strings.SectionAppearance];
+        string[] names = [Strings.SectionBreaks, Strings.SectionCalls, Strings.SectionAppearance, Strings.SectionSounds];
         for (var i = 0; i < names.Length; i++)
             AutomationProperties.SetName((ListBoxItem)Sections.Items[i], Strings.Spoken(names[i]));
         Loaded += (_, _) => ((ListBoxItem)Sections.SelectedItem).Focus();
@@ -103,11 +138,18 @@ public partial class SettingsWindow : Window
         LanguageChoice.SelectedIndex = Array.IndexOf(Strings.Languages, state.Language) + 1;
 
         OledFriendly.IsChecked = state.OledFriendly;
-        SoundChoice.ItemsSource = _sounds;
-        SoundChoice.SelectedIndex = Enum.IsDefined(state.SoundStyle) ? (int)state.SoundStyle : 0;
-        Listen.IsEnabled = state.SoundStyle != SoundStyle.Off;
-        SoundChoice.SelectionChanged += ListenToSounds;
-        Closed += (_, _) => _listening++;
+        var sounds = _sounds.FirstOrDefault(s => s.Style == state.SoundStyle) ?? _sounds[0];
+        sounds.Selected = true;
+        _soundStyle = sounds.Style;
+        SoundCards.ItemsSource = _sounds;
+        string[] moments =
+        [
+            string.Format(Strings.SoundBefore, 3), string.Format(Strings.SoundBefore, 2), string.Format(Strings.SoundBefore, 1),
+            Strings.SoundStart, Strings.SoundEnd,
+        ];
+        SoundRows.ItemsSource = _soundRows = [.. moments.Select((name, i) => new SoundRow((SoundMoment)i, name, state.CustomSounds[i]))];
+        ShowSoundRows();
+        Closed += (_, _) => _listening.Cancel();
         (_warnings.FirstOrDefault(w => w.Style == state.WarningStyle) ?? _warnings[0]).Selected = true;
         WarningCards.ItemsSource = _warnings;
 
@@ -132,7 +174,8 @@ public partial class SettingsWindow : Window
         _state.Language = LanguageChoice.SelectedIndex > 0 ? Strings.Languages[LanguageChoice.SelectedIndex - 1] : null;
         Strings.Use(_state.Language);
         _state.OledFriendly = OledFriendly.IsChecked == true;
-        _state.SoundStyle = (SoundStyle)SoundChoice.SelectedIndex;
+        _state.SoundStyle = _soundStyle;
+        _state.CustomSounds = [.. _soundRows.Select(row => row.Sound)];
         _state.WarningStyle = _warnings.Single(w => w.Selected).Style;
         _save();
         Close();
@@ -152,17 +195,78 @@ public partial class SettingsWindow : Window
         WarningTitle.Target = button;
     }
 
-    /// <summary>Plays the whole chosen set. Another choice or closing the window stops it after the current sound.</summary>
-    private async void ListenToSounds(object sender, RoutedEventArgs e)
+    public static string NameOf(SoundStyle style) => style switch
     {
-        var listening = ++_listening;
-        var sounds = SoundSet.Of((SoundStyle)SoundChoice.SelectedIndex);
-        Listen.IsEnabled = sounds is not null;
-        foreach (var chime in sounds?.All ?? [])
+        SoundStyle.Drops => Strings.SoundDrops,
+        SoundStyle.Synthesizer => Strings.SoundSynthesizer,
+        SoundStyle.Custom => Strings.SoundCustom,
+        SoundStyle.Off => Strings.SoundOff,
+        _ => Strings.SoundElectric,
+    };
+
+    private void SoundChosen(object sender, RoutedEventArgs e)
+    {
+        var button = (RadioButton)sender;
+        if (button.IsChecked != true) return;
+        SoundTitle.Target = button;
+        var style = ((SoundCard)button.DataContext).Style;
+        // Also called when a tile is loaded: be silent then
+        if (style == _soundStyle) return;
+        _soundStyle = style;
+        ShowSoundRows();
+        // Files can be long, so they are played one by one
+        PlaySounds(style is SoundStyle.Custom or SoundStyle.Off ? [] : _soundRows);
+    }
+
+    private void ShowSoundRows()
+    {
+        SoundRows.Visibility = _soundStyle == SoundStyle.Off ? Visibility.Collapsed : Visibility.Visible;
+        SoundRows.Tag = _soundStyle == SoundStyle.Custom;
+        CustomHint.Visibility = _soundStyle == SoundStyle.Custom ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private void Listen(object sender, RoutedEventArgs e) => PlaySounds((SoundRow)((Button)sender).Tag);
+
+    /// <summary>Takes the place of what is playing, but a sound of a theme ends first.</summary>
+    private async void PlaySounds(params SoundRow[] rows)
+    {
+        _listening.Cancel();
+        var stop = (_listening = new()).Token;
+        var style = _soundStyle;
+        foreach (var row in rows)
         {
-            if (listening != _listening) return;
-            await chime.Play();
+            if (stop.IsCancellationRequested) return;
+            await Sounds.Play(style == SoundStyle.Custom ? row.Sound : new CustomSound(style), row.Moment, stop);
         }
+    }
+
+    private void OpenSoundMenu(object sender, RoutedEventArgs e)
+    {
+        var button = (Button)sender;
+        var row = (SoundRow)button.Tag;
+        var menu = new ContextMenu { PlacementTarget = button, Placement = PlacementMode.Bottom };
+        void Choose(CustomSound sound)
+        {
+            row.Sound = sound;
+            PlaySounds(row);
+        }
+        foreach (var style in _sounds.Select(s => s.Style).Where(s => s != SoundStyle.Custom))
+        {
+            var item = new MenuItem { Header = NameOf(style), IsChecked = row.Sound == new CustomSound(style) };
+            item.Click += (_, _) => Choose(new CustomSound(style));
+            menu.Items.Add(item);
+        }
+        menu.Items.Add(new Separator());
+        var choose = new MenuItem { Header = Strings.ChooseFile, IsChecked = row.Sound.File is not null };
+        choose.Click += (_, _) =>
+        {
+            var dialog = new OpenFileDialog { Filter = Strings.AudioFiles + "|*.wav;*.mp3;*.m4a;*.aac;*.wma;*.flac", FileName = row.Sound.File ?? "" };
+            if (dialog.ShowDialog(this) == true) Choose(new CustomSound(SoundStyle.Electric, dialog.FileName));
+        };
+        menu.Items.Add(choose);
+        Strings.ApplyTo(menu);
+        AccessKeys.Attach(menu);
+        menu.IsOpen = true;
     }
 
     private void OpenAddMenu(object sender, RoutedEventArgs e)

@@ -64,8 +64,15 @@
   <data name="WarningGlowHint" xml:space="preserve"><value>В последнюю минуту края экрана постепенно становятся оранжевыми.</value></data>
   <data name="WarningCardThenCountdown" xml:space="preserve"><value>Карточка, затем таймер</value></data>
   <data name="WarningCardThenCountdownHint" xml:space="preserve"><value>Карточка за 3 и 2 минуты до перерыва, в последнюю минуту таймер.</value></data>
-  <data name="Sounds" xml:space="preserve"><value>Зв_уковые сигналы</value></data>
-  <data name="SoundsHint" xml:space="preserve"><value>Перед перерывом, в его начале и в конце.</value></data>
+  <data name="SectionSounds" xml:space="preserve"><value>Зв_уки</value></data>
+  <data name="SoundTheme" xml:space="preserve"><value>_Тема звуков</value></data>
+  <data name="SoundCustom" xml:space="preserve"><value>Своя</value></data>
+  <data name="SoundBefore" xml:space="preserve"><value>За {0} мин до перерыва</value></data>
+  <data name="SoundStart" xml:space="preserve"><value>Начало перерыва</value></data>
+  <data name="SoundEnd" xml:space="preserve"><value>Конец перерыва</value></data>
+  <data name="ChooseFile" xml:space="preserve"><value>Выбрать файл…</value></data>
+  <data name="AudioFiles" xml:space="preserve"><value>Звуковые файлы</value></data>
+  <data name="SoundCustomHint" xml:space="preserve"><value>Из файла звучат первые 15 секунд. Если файл пропал, вы услышите электрический сигнал.</value></data>
   <data name="SoundElectric" xml:space="preserve"><value>Электрические</value></data>
   <data name="SoundDrops" xml:space="preserve"><value>Капли</value></data>
   <data name="SoundSynthesizer" xml:space="preserve"><value>Синтезатор</value></data>

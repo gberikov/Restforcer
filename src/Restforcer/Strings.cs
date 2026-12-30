@@ -106,8 +106,15 @@ public static class Strings
     public static string WarningGlowHint => Get();
     public static string WarningCardThenCountdown => Get();
     public static string WarningCardThenCountdownHint => Get();
-    public static string Sounds => Get();
-    public static string SoundsHint => Get();
+    public static string SectionSounds => Get();
+    public static string SoundTheme => Get();
+    public static string SoundCustom => Get();
+    public static string SoundBefore => Get();
+    public static string SoundStart => Get();
+    public static string SoundEnd => Get();
+    public static string ChooseFile => Get();
+    public static string AudioFiles => Get();
+    public static string SoundCustomHint => Get();
     public static string SoundElectric => Get();
     public static string SoundDrops => Get();
     public static string SoundSynthesizer => Get();

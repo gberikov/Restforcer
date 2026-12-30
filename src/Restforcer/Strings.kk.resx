@@ -64,8 +64,15 @@
   <data name="WarningGlowHint" xml:space="preserve"><value>Соңғы минутта экранның шеттері біртіндеп қызғылт сары түске боялады.</value></data>
   <data name="WarningCardThenCountdown" xml:space="preserve"><value>Карточка, сосын таймер</value></data>
   <data name="WarningCardThenCountdownHint" xml:space="preserve"><value>Үзіліске 3 және 2 минут қалғанда карточка, соңғы минутта таймер шығады.</value></data>
-  <data name="Sounds" xml:space="preserve"><value>_Дыбыстық белгілер</value></data>
-  <data name="SoundsHint" xml:space="preserve"><value>Үзіліс алдында, басталғанда және аяқталғанда.</value></data>
+  <data name="SectionSounds" xml:space="preserve"><value>Д_ыбыстар</value></data>
+  <data name="SoundTheme" xml:space="preserve"><value>_Дыбыс тақырыбы</value></data>
+  <data name="SoundCustom" xml:space="preserve"><value>Өз таңдауым</value></data>
+  <data name="SoundBefore" xml:space="preserve"><value>Үзіліске {0} мин қалғанда</value></data>
+  <data name="SoundStart" xml:space="preserve"><value>Үзіліс басталғанда</value></data>
+  <data name="SoundEnd" xml:space="preserve"><value>Үзіліс аяқталғанда</value></data>
+  <data name="ChooseFile" xml:space="preserve"><value>Файл таңдау…</value></data>
+  <data name="AudioFiles" xml:space="preserve"><value>Аудио файлдар</value></data>
+  <data name="SoundCustomHint" xml:space="preserve"><value>Файлдың ең көбі 15 секунды ойнатылады. Файл табылмаса, электрлік дыбыс естіледі.</value></data>
   <data name="SoundElectric" xml:space="preserve"><value>Электрлік</value></data>
   <data name="SoundDrops" xml:space="preserve"><value>Тамшылар</value></data>
   <data name="SoundSynthesizer" xml:space="preserve"><value>Синтезатор</value></data>

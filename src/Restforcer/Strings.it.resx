@@ -64,8 +64,15 @@
   <data name="WarningGlowHint" xml:space="preserve"><value>I bordi dello schermo diventano lentamente arancioni nell’ultimo minuto.</value></data>
   <data name="WarningCardThenCountdown" xml:space="preserve"><value>Scheda, poi timer</value></data>
   <data name="WarningCardThenCountdownHint" xml:space="preserve"><value>Una scheda 3 e 2 minuti prima della pausa, poi un timer nell’ultimo minuto.</value></data>
-  <data name="Sounds" xml:space="preserve"><value>S_uoni</value></data>
-  <data name="SoundsHint" xml:space="preserve"><value>Prima di una pausa, quando inizia e quando finisce.</value></data>
+  <data name="SectionSounds" xml:space="preserve"><value>Suon_i</value></data>
+  <data name="SoundTheme" xml:space="preserve"><value>_Tema dei suoni</value></data>
+  <data name="SoundCustom" xml:space="preserve"><value>Personalizzato</value></data>
+  <data name="SoundBefore" xml:space="preserve"><value>{0} min prima di una pausa</value></data>
+  <data name="SoundStart" xml:space="preserve"><value>Inizio della pausa</value></data>
+  <data name="SoundEnd" xml:space="preserve"><value>Fine della pausa</value></data>
+  <data name="ChooseFile" xml:space="preserve"><value>Scegli un file…</value></data>
+  <data name="AudioFiles" xml:space="preserve"><value>File audio</value></data>
+  <data name="SoundCustomHint" xml:space="preserve"><value>Del file si sentono fino a 15 secondi. Se manca, si sente il suono elettrico.</value></data>
   <data name="SoundElectric" xml:space="preserve"><value>Elettrico</value></data>
   <data name="SoundDrops" xml:space="preserve"><value>Gocce</value></data>
   <data name="SoundSynthesizer" xml:space="preserve"><value>Sintetizzatore</value></data>
