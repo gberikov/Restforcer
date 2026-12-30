@@ -40,7 +40,7 @@ Pushing a tag runs the workflow; it can also be started by hand. Download `store
 > • Doesn't interrupt calls in the apps you choose
 > • Suggests what to do in the break
 > • Warns before a break in the way you choose: a timer, a card or a glow at the edges of the screen
-> • Sounds before a break, when it starts and when it ends. You can turn them off
+> • Sounds before a break, when it starts and when it ends. Choose one of three sets or turn them off
 > • OLED-friendly break screen
 > • Starts with Windows. You can turn this off in Windows Settings, under Apps, Startup
 > • New settings and "quit" take effect after the next break

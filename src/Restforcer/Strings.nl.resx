@@ -66,6 +66,11 @@
   <data name="WarningCardThenCountdownHint" xml:space="preserve"><value>Een kaart 3 en 2 minuten voor de pauze, daarna een timer in de laatste minuut.</value></data>
   <data name="Sounds" xml:space="preserve"><value>_Geluiden</value></data>
   <data name="SoundsHint" xml:space="preserve"><value>Voor een pauze, bij het begin en aan het einde.</value></data>
+  <data name="SoundElectric" xml:space="preserve"><value>Elektrisch</value></data>
+  <data name="SoundDrops" xml:space="preserve"><value>Druppels</value></data>
+  <data name="SoundSynthesizer" xml:space="preserve"><value>Synthesizer</value></data>
+  <data name="SoundOff" xml:space="preserve"><value>Uit</value></data>
+  <data name="Listen" xml:space="preserve"><value>Beluisteren</value></data>
   <data name="Cancel" xml:space="preserve"><value>_Annuleren</value></data>
   <data name="Save" xml:space="preserve"><value>Op_slaan</value></data>
 </root>

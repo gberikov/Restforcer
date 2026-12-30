@@ -53,6 +53,10 @@ public partial class SettingsWindow : Window
         new(100, 20, Strings.ScheduleLong, Strings.ClockHint100),
     ];
 
+    // In the order of SoundStyle
+    private readonly string[] _sounds = [Strings.SoundElectric, Strings.SoundDrops, Strings.SoundSynthesizer, Strings.SoundOff];
+    private int _listening;
+
     private const int IconSize = 72; // Twice the size on the screen, for scaled displays
 
     public static string RenameSpoken => Strings.Spoken(Strings.Rename);
@@ -99,7 +103,11 @@ public partial class SettingsWindow : Window
         LanguageChoice.SelectedIndex = Array.IndexOf(Strings.Languages, state.Language) + 1;
 
         OledFriendly.IsChecked = state.OledFriendly;
-        Sounds.IsChecked = state.Sounds;
+        SoundChoice.ItemsSource = _sounds;
+        SoundChoice.SelectedIndex = Enum.IsDefined(state.SoundStyle) ? (int)state.SoundStyle : 0;
+        Listen.IsEnabled = state.SoundStyle != SoundStyle.Off;
+        SoundChoice.SelectionChanged += ListenToSounds;
+        Closed += (_, _) => _listening++;
         (_warnings.FirstOrDefault(w => w.Style == state.WarningStyle) ?? _warnings[0]).Selected = true;
         WarningCards.ItemsSource = _warnings;
 
@@ -124,7 +132,7 @@ public partial class SettingsWindow : Window
         _state.Language = LanguageChoice.SelectedIndex > 0 ? Strings.Languages[LanguageChoice.SelectedIndex - 1] : null;
         Strings.Use(_state.Language);
         _state.OledFriendly = OledFriendly.IsChecked == true;
-        _state.Sounds = Sounds.IsChecked == true;
+        _state.SoundStyle = (SoundStyle)SoundChoice.SelectedIndex;
         _state.WarningStyle = _warnings.Single(w => w.Selected).Style;
         _save();
         Close();
@@ -142,6 +150,19 @@ public partial class SettingsWindow : Window
         if (button.IsChecked != true) return;
         WarningHint.Text = ((WarningCard)button.DataContext).Hint;
         WarningTitle.Target = button;
+    }
+
+    /// <summary>Plays the whole chosen set. Another choice or closing the window stops it after the current sound.</summary>
+    private async void ListenToSounds(object sender, RoutedEventArgs e)
+    {
+        var listening = ++_listening;
+        var sounds = SoundSet.Of((SoundStyle)SoundChoice.SelectedIndex);
+        Listen.IsEnabled = sounds is not null;
+        foreach (var chime in sounds?.All ?? [])
+        {
+            if (listening != _listening) return;
+            await chime.Play();
+        }
     }
 
     private void OpenAddMenu(object sender, RoutedEventArgs e)

@@ -82,7 +82,7 @@ public partial class App : Application
         var recording = Microphone.Users();
         var status = _scheduler.Tick(now, now - Native.IdleTime(), _state.Active.CallApps.Any(recording.Contains));
 
-        if (status.Blocking && !_blocking) Play(Chime.BreakStart);
+        if (status.Blocking && !_blocking) Play(sounds => sounds.BreakStart);
         if (status.Blocking) ShowBreak(status.Until, now);
         else if (_blocking) EndBreak();
 
@@ -137,7 +137,7 @@ public partial class App : Application
         _blocker.Dispose();
         foreach (var window in _breakWindows) window.FadeAway();
         _breakWindows.Clear();
-        Play(Chime.BreakEnd);
+        Play(sounds => sounds.BreakEnd);
     }
 
     /// <summary>In windows of its own: "Do not disturb" hides the notifications of Windows.</summary>
@@ -146,7 +146,7 @@ public partial class App : Application
         var minute = (int)Math.Ceiling(left.TotalMinutes);
         var nudge = warning != Warning.None && (warning != _warning || minute != _warnedMinute);
         _warnedMinute = minute;
-        if (nudge) Play(Chime.Warnings[Math.Clamp(minute, 1, 3) - 1]);
+        if (nudge) Play(sounds => sounds.Warnings[Math.Clamp(minute, 1, 3) - 1]);
 
         var screens = warning == Warning.None ? [] : Native.Monitors();
         if (warning != _warning || screens.Count != _warningWindows.Count)
@@ -160,9 +160,9 @@ public partial class App : Application
             _warningWindows[i].Update(screens[i], left, string.Format(Strings.BreakSoonText, Format(left)), nudge);
     }
 
-    private void Play(Chime chime)
+    private void Play(Func<SoundSet, Chime> choose)
     {
-        if (_state.Sounds) _sound = chime.Play();
+        if (SoundSet.Of(_state.SoundStyle) is { } sounds) _sound = choose(sounds).Play();
     }
 
     private void TellAboutUpdate()

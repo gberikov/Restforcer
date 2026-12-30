@@ -108,6 +108,11 @@ public static class Strings
     public static string WarningCardThenCountdownHint => Get();
     public static string Sounds => Get();
     public static string SoundsHint => Get();
+    public static string SoundElectric => Get();
+    public static string SoundDrops => Get();
+    public static string SoundSynthesizer => Get();
+    public static string SoundOff => Get();
+    public static string Listen => Get();
     public static string Cancel => Get();
     public static string Save => Get();
 

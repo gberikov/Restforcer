@@ -66,6 +66,11 @@
   <data name="WarningCardThenCountdownHint" xml:space="preserve"><value>休息前 3 分鐘和 2 分鐘顯示卡片，最後一分鐘顯示計時器。</value></data>
   <data name="Sounds" xml:space="preserve"><value>聲音(_U)</value></data>
   <data name="SoundsHint" xml:space="preserve"><value>在休息前、休息開始和結束時播放。</value></data>
+  <data name="SoundElectric" xml:space="preserve"><value>電流</value></data>
+  <data name="SoundDrops" xml:space="preserve"><value>水滴</value></data>
+  <data name="SoundSynthesizer" xml:space="preserve"><value>合成器</value></data>
+  <data name="SoundOff" xml:space="preserve"><value>關閉</value></data>
+  <data name="Listen" xml:space="preserve"><value>試聽</value></data>
   <data name="Cancel" xml:space="preserve"><value>取消(_N)</value></data>
   <data name="Save" xml:space="preserve"><value>儲存(_S)</value></data>
 </root>

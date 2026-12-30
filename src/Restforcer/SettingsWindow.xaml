@@ -315,8 +315,15 @@
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
                 <TextBlock x:Name="WarningHint" Style="{StaticResource Hint}" />
-                <CheckBox x:Name="Sounds" Style="{StaticResource Switch}" Content="{x:Static local:Strings.Sounds}" Margin="0,20,0,0" />
-                <TextBlock Style="{StaticResource Hint}" Text="{x:Static local:Strings.SoundsHint}" Margin="0,4,56,0" />
+                <DockPanel Margin="0,20,0,0">
+                    <Button x:Name="Listen" DockPanel.Dock="Right" Click="ListenToSounds" Content="&#xE768;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                            Margin="8,0,0,0" VerticalAlignment="Center" ToolTip="{x:Static local:Strings.Listen}" AutomationProperties.Name="{x:Static local:Strings.Listen}" />
+                    <ComboBox x:Name="SoundChoice" DockPanel.Dock="Right" Width="170" Margin="16,0,0,0" VerticalAlignment="Center" />
+                    <StackPanel VerticalAlignment="Center">
+                        <Label Target="{Binding ElementName=SoundChoice}" Content="{x:Static local:Strings.Sounds}" Padding="0" />
+                        <TextBlock Style="{StaticResource Hint}" Text="{x:Static local:Strings.SoundsHint}" Margin="0,2,0,0" />
+                    </StackPanel>
+                </DockPanel>
             </StackPanel>
         </Grid>
     </DockPanel>

@@ -66,6 +66,11 @@
   <data name="WarningCardThenCountdownHint" xml:space="preserve"><value>ब्रेक से 3 और 2 मिनट पहले कार्ड, फिर आखिरी मिनट में टाइमर।</value></data>
   <data name="Sounds" xml:space="preserve"><value>ध्वनियाँ(_U)</value></data>
   <data name="SoundsHint" xml:space="preserve"><value>ब्रेक से पहले, उसके शुरू होने पर और खत्म होने पर।</value></data>
+  <data name="SoundElectric" xml:space="preserve"><value>इलेक्ट्रिक</value></data>
+  <data name="SoundDrops" xml:space="preserve"><value>बूँदें</value></data>
+  <data name="SoundSynthesizer" xml:space="preserve"><value>सिंथेसाइज़र</value></data>
+  <data name="SoundOff" xml:space="preserve"><value>बंद</value></data>
+  <data name="Listen" xml:space="preserve"><value>सुनें</value></data>
   <data name="Cancel" xml:space="preserve"><value>रद्द करें(_N)</value></data>
   <data name="Save" xml:space="preserve"><value>सहेजें(_S)</value></data>
 </root>

@@ -66,6 +66,11 @@
   <data name="WarningCardThenCountdownHint" xml:space="preserve"><value>A card 3 and 2 minutes before the break, then a timer in the last minute.</value></data>
   <data name="Sounds" xml:space="preserve"><value>So_unds</value></data>
   <data name="SoundsHint" xml:space="preserve"><value>Before a break, when it starts and when it ends.</value></data>
+  <data name="SoundElectric" xml:space="preserve"><value>Electric</value></data>
+  <data name="SoundDrops" xml:space="preserve"><value>Drops</value></data>
+  <data name="SoundSynthesizer" xml:space="preserve"><value>Synthesizer</value></data>
+  <data name="SoundOff" xml:space="preserve"><value>Off</value></data>
+  <data name="Listen" xml:space="preserve"><value>Listen</value></data>
   <data name="Cancel" xml:space="preserve"><value>Ca_ncel</value></data>
   <data name="Save" xml:space="preserve"><value>_Save</value></data>
 </root>

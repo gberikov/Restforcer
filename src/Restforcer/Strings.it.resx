@@ -66,6 +66,11 @@
   <data name="WarningCardThenCountdownHint" xml:space="preserve"><value>Una scheda 3 e 2 minuti prima della pausa, poi un timer nell’ultimo minuto.</value></data>
   <data name="Sounds" xml:space="preserve"><value>S_uoni</value></data>
   <data name="SoundsHint" xml:space="preserve"><value>Prima di una pausa, quando inizia e quando finisce.</value></data>
+  <data name="SoundElectric" xml:space="preserve"><value>Elettrico</value></data>
+  <data name="SoundDrops" xml:space="preserve"><value>Gocce</value></data>
+  <data name="SoundSynthesizer" xml:space="preserve"><value>Sintetizzatore</value></data>
+  <data name="SoundOff" xml:space="preserve"><value>Disattivati</value></data>
+  <data name="Listen" xml:space="preserve"><value>Ascolta</value></data>
   <data name="Cancel" xml:space="preserve"><value>A_nnulla</value></data>
   <data name="Save" xml:space="preserve"><value>_Salva</value></data>
 </root>
